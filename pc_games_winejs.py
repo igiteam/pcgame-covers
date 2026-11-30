@@ -1,6 +1,6 @@
 import json
 
-JSON_FILE = "pc_games_winejs.json"
+JSON_FILE = "pcgames.json"
 
 def add_cover_url_to_json():
     try:
@@ -11,7 +11,7 @@ def add_cover_url_to_json():
         # Add cover_url field to each item if it doesn't exist
         for item in data:
             if "cover_url" not in item:
-                item["cover_url"] = "https://cdn.gitgpt.chat/rtx/images/pc-no-cover.png"
+                item["cover_url"] = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
         
         # Save the updated JSON back to the file
         with open(JSON_FILE, 'w', encoding='utf-8') as file:
