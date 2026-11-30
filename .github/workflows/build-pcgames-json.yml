@@ -14,15 +14,15 @@ on:
       batch_size:
         description: 'Max missing-cover titles to query per run (0 = all remaining)'
         required: false
-        default: '300'
+        default: '500'
       save_every:
-        description: 'Commit and push pcgames.json to GitHub every N queries'
+        description: 'Commit and push full pcgames.json + matched.txt + missing.txt every N queries'
         required: false
-        default: '50'
+        default: '10'
       sleep_seconds:
-        description: 'Delay between MobyGames API calls in seconds'
+        description: 'Delay between MobyGames API calls in seconds (~1 req/s limit)'
         required: false
-        default: '1.5'
+        default: '1.1'
 
 permissions:
   contents: write
@@ -44,18 +44,19 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Match PC games against MobyGames API v2
+      - name: Match PC games against MobyGames API (live full-list saves + matched.txt/missing.txt)
         env:
           MOBY_API_KEY: ${{ secrets.MOBY_API_KEY }}
           SOURCE_URL: ${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}
-          BATCH_SIZE: ${{ github.event.inputs.batch_size || '300' }}
-          SAVE_EVERY: ${{ github.event.inputs.save_every || '50' }}
-          SLEEP_SECONDS: ${{ github.event.inputs.sleep_seconds || '1.5' }}
+          BATCH_SIZE: ${{ github.event.inputs.batch_size || '500' }}
+          SAVE_EVERY: ${{ github.event.inputs.save_every || '10' }}
+          SLEEP_SECONDS: ${{ github.event.inputs.sleep_seconds || '1.1' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           python3 -u - <<'EOF'
+          import copy
           import json
           import os
           import re
@@ -71,9 +72,9 @@ jobs:
 
           default_raw_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json"
           source = (os.environ.get("SOURCE_URL") or default_raw_url).strip()
-          batch_size = int(os.environ.get("BATCH_SIZE", "300") or "0")
-          save_every = int(os.environ.get("SAVE_EVERY", "50") or "50")
-          sleep_sec = float(os.environ.get("SLEEP_SECONDS", "1.5") or "1.5")
+          batch_size = int(os.environ.get("BATCH_SIZE", "500") or "0")
+          save_every = int(os.environ.get("SAVE_EVERY", "10") or "10")
+          sleep_sec = float(os.environ.get("SLEEP_SECONDS", "1.1") or "1.1")
           placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
           pc_platform_id = 3
 
@@ -94,9 +95,9 @@ jobs:
           def fetch_json(url: str, retries: int = 3):
               headers = {
                   "Accept": "application/json",
-                  "User-Agent": "igiteam-pcgames-matcher/2.0",
+                  "User-Agent": "igiteam-pcgames-matcher/2.2",
               }
-              fallback_waits = [3.0, 8.0, 15.0]
+              fallback_waits = [2.0, 5.0, 10.0]
               saw_429 = False
               for attempt in range(retries):
                   req = urllib.request.Request(url, headers=headers)
@@ -140,93 +141,91 @@ jobs:
           def norm_title(s: str) -> str:
               return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
-          def build_query_variants(title: str) -> list:
-              variants = []
-              seen = set()
-
-              def add(q: str):
-                  q = re.sub(r"\s+", " ", q).strip()
-                  if q and q.lower() not in seen:
-                      seen.add(q.lower())
-                      variants.append(q)
-
-              add(title)
-              stripped_syms = re.sub(r"^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$", "", title)
-              add(stripped_syms)
-              alnum_only = re.sub(r"[^a-zA-Z0-9\s]+", " ", title)
-              add(alnum_only)
-              return variants
+          def cleaned_variant(title: str) -> str:
+              cleaned = re.sub(r"[^a-zA-Z0-9\s]+", " ", title)
+              cleaned = re.sub(r"\s+", " ", cleaned).strip()
+              return cleaned if cleaned and cleaned.lower() != title.lower() else ""
 
           def has_real_cover(item: dict) -> bool:
               url = str(item.get("cover_url") or "").strip()
               return bool(url) and url != placeholder_url and url.startswith(("http://", "https://"))
 
-          def save_and_push(games_list: list, label: str):
+          def save_and_push(full_list: list, label: str):
+              matched_titles = []
               missing_titles = []
+              seen_matched = set()
               seen_missing = set()
-              total_with_covers = 0
 
-              for it in games_list:
+              for it in full_list:
                   if not isinstance(it, dict):
                       continue
+                  t = str(it.get("title") or "").strip()
+                  if not t:
+                      continue
+                  key = t.lower()
                   if has_real_cover(it):
-                      total_with_covers += 1
+                      if key not in seen_matched:
+                          seen_matched.add(key)
+                          matched_titles.append(t)
                   else:
-                      t = str(it.get("title") or "").strip()
-                      if t and t.lower() not in seen_missing:
-                          seen_missing.add(t.lower())
+                      if key not in seen_missing:
+                          seen_missing.add(key)
                           missing_titles.append(t)
 
+              # Always write the full catalog list with updated cover_url fields
               with open("pcgames.json", "w", encoding="utf-8") as f:
-                  json.dump(games_list, f, indent=2, ensure_ascii=False)
+                  json.dump(full_list, f, indent=2, ensure_ascii=False)
 
-              with open("missing-covers.txt", "w", encoding="utf-8") as f:
+              with open("matched.txt", "w", encoding="utf-8") as f:
+                  if matched_titles:
+                      f.write("\n".join(matched_titles) + "\n")
+
+              with open("missing.txt", "w", encoding="utf-8") as f:
                   if missing_titles:
                       f.write("\n".join(missing_titles) + "\n")
 
-              subprocess.run(["git", "add", "pcgames.json", "missing-covers.txt"], check=True)
+              subprocess.run(["git", "add", "pcgames.json", "matched.txt", "missing.txt"], check=True)
               diff_check = subprocess.run(["git", "diff", "--staged", "--quiet"])
               if diff_check.returncode == 0:
                   print(f"[{label}] No changes to push.", flush=True)
                   return
 
-              msg = f"Update pcgames.json ({total_with_covers}/{len(games_list)} covers) [{label}]"
+              msg = f"Update pcgames.json ({len(matched_titles)} matched / {len(missing_titles)} missing) [{label}]"
               subprocess.run(["git", "commit", "-m", msg], check=True)
               subprocess.run(["git", "fetch", "origin", "main"], check=True)
               rebase = subprocess.run(["git", "rebase", "origin/main"])
               if rebase.returncode != 0:
-                  subprocess.run(["git", "checkout", "--ours", "--", "pcgames.json", "missing-covers.txt"])
-                  subprocess.run(["git", "add", "pcgames.json", "missing-covers.txt"], check=True)
+                  subprocess.run(["git", "checkout", "--ours", "--", "pcgames.json", "matched.txt", "missing.txt"])
+                  subprocess.run(["git", "add", "pcgames.json", "matched.txt", "missing.txt"], check=True)
                   subprocess.run(["git", "rebase", "--continue"], check=True)
               subprocess.run(["git", "push", "origin", "main"], check=True)
               print(
-                  f"[{label}] Pushed pcgames.json — {total_with_covers}/{len(games_list)} with covers, "
-                  f"{len(missing_titles)} missing.",
+                  f"[{label}] Pushed full pcgames.json ({len(full_list)} items) — "
+                  f"matched.txt: {len(matched_titles)}, missing.txt: {len(missing_titles)}.",
                   flush=True,
               )
 
-          # 1. Load catalog
-          games = try_load_local_json("pcgames.json")
-          if games is not None:
-              print(f"Resuming from local pcgames.json ({len(games)} items)", flush=True)
+          # 1. Load catalog & keep a copy of the full list
+          loaded_games = try_load_local_json("pcgames.json")
+          if loaded_games is not None:
+              print(f"Resuming from local pcgames.json ({len(loaded_games)} items)", flush=True)
           else:
               if not source.startswith(("http://", "https://")):
-                  games = try_load_local_json(source)
-              if games is None:
+                  loaded_games = try_load_local_json(source)
+              if loaded_games is None:
                   url_to_fetch = source if source.startswith(("http://", "https://")) else default_raw_url
-                  games = fetch_json(url_to_fetch)
-                  print(f"Fetched catalog from {url_to_fetch} ({len(games)} items)", flush=True)
+                  loaded_games = fetch_json(url_to_fetch)
+                  print(f"Fetched catalog from {url_to_fetch} ({len(loaded_games)} items)", flush=True)
 
-          if not isinstance(games, list):
+          if not isinstance(loaded_games, list):
               raise ValueError("Expected top-level JSON array of game objects.")
 
-          # 2. Extract cover URL from MobyGames v2 covers[].images[]
+          full_games = copy.deepcopy(loaded_games)
+
           def extract_cover_from_v2(game_obj: dict) -> str:
               groups = game_obj.get("covers")
               if not isinstance(groups, list):
                   return ""
-
-              candidates = []
               for grp in groups:
                   if not isinstance(grp, dict):
                       continue
@@ -239,10 +238,8 @@ jobs:
                       for key in ("original_url", "image_url", "thumbnail_url"):
                           val = img.get(key)
                           if isinstance(val, str) and val.startswith(("http://", "https://")):
-                              candidates.append(val)
-                              break
-
-              return candidates[0] if candidates else ""
+                              return val
+              return ""
 
           def query_moby_v2(query_title: str) -> list:
               params = {
@@ -259,68 +256,71 @@ jobs:
 
           def search_moby_cover(title: str) -> str:
               target_norm = norm_title(title)
+              results = query_moby_v2(title)
 
-              for idx, q_title in enumerate(build_query_variants(title)):
-                  if idx > 0 and sleep_sec > 0:
-                      time.sleep(sleep_sec)
+              if not results:
+                  alt = cleaned_variant(title)
+                  if alt:
+                      if sleep_sec > 0:
+                          time.sleep(sleep_sec)
+                      results = query_moby_v2(alt)
 
-                  results = query_moby_v2(q_title)
-                  if not results:
-                      continue
+              if not results:
+                  return ""
 
-                  exact = [g for g in results if norm_title(str(g.get("title", ""))) == target_norm]
-                  ordered = exact + [g for g in results if g not in exact]
+              exact = [g for g in results if norm_title(str(g.get("title", ""))) == target_norm]
+              ordered = exact + [g for g in results if g not in exact]
 
-                  for cand in ordered:
-                      cover = extract_cover_from_v2(cand)
-                      if cover:
-                          return cover
-
+              for cand in ordered:
+                  cover = extract_cover_from_v2(cand)
+                  if cover:
+                      return cover
               return ""
 
-          # 3. Process missing covers with live output and incremental git pushes
+          if not os.path.exists("pcgames.json"):
+              save_and_push(full_games, "initial full catalog")
+
           processed_this_run = 0
           matched_this_run = 0
-          stopped_by_429 = False
+          status_tag = "batch complete"
 
-          for item in games:
-              if not isinstance(item, dict):
-                  continue
-              if has_real_cover(item):
-                  continue
+          try:
+              for item in full_games:
+                  if not isinstance(item, dict):
+                      continue
+                  if has_real_cover(item):
+                      continue
 
-              if batch_size > 0 and processed_this_run >= batch_size:
-                  break
+                  if batch_size > 0 and processed_this_run >= batch_size:
+                      break
 
-              title = str(item.get("title") or "").strip()
-              if not title:
-                  continue
+                  title = str(item.get("title") or "").strip()
+                  if not title:
+                      continue
 
-              try:
-                  found_cover = search_moby_cover(title)
-              except RateLimitExhausted:
-                  print("Rate limit active — pausing 15s and saving progress...", flush=True)
-                  time.sleep(15)
-                  stopped_by_429 = True
-                  break
+                  try:
+                      found_cover = search_moby_cover(title)
+                  except RateLimitExhausted:
+                      print("Rate limit pause — saving full list + matched.txt + missing.txt...", flush=True)
+                      status_tag = "rate-limited pause"
+                      break
 
-              processed_this_run += 1
+                  processed_this_run += 1
 
-              if found_cover:
-                  item["cover_url"] = found_cover
-                  matched_this_run += 1
-                  print(f"[{processed_this_run}] {title} -> MATCHED: {found_cover}", flush=True)
-              else:
-                  item["cover_url"] = placeholder_url
-                  print(f"[{processed_this_run}] {title} -> no cover", flush=True)
+                  if found_cover:
+                      item["cover_url"] = found_cover
+                      matched_this_run += 1
+                      print(f"[{processed_this_run}] {title} -> MATCHED: {found_cover}", flush=True)
+                  else:
+                      if not item.get("cover_url"):
+                          item["cover_url"] = placeholder_url
+                      print(f"[{processed_this_run}] {title} -> no cover", flush=True)
 
-              if save_every > 0 and processed_this_run % save_every == 0:
-                  save_and_push(games, f"checkpoint {processed_this_run}")
+                  if save_every > 0 and processed_this_run % save_every == 0:
+                      save_and_push(full_games, f"live checkpoint {processed_this_run}")
 
-              if sleep_sec > 0:
-                  time.sleep(sleep_sec)
-
-          # 4. Save & push progress at end of run
-          status_tag = "rate-limited pause" if stopped_by_429 else "batch complete"
-          save_and_push(games, f"{status_tag} ({processed_this_run} queried, {matched_this_run} matched)")
+                  if sleep_sec > 0:
+                      time.sleep(sleep_sec)
+          finally:
+              save_and_push(full_games, f"{status_tag} ({processed_this_run} queried, {matched_this_run} matched)")
           EOF
