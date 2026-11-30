@@ -60,7 +60,8 @@ jobs:
           if not api_key:
               raise RuntimeError("Missing MOBY_API_KEY secret.")
 
-          source = os.environ["SOURCE_URL"].strip()
+          default_raw_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json"
+          source = (os.environ.get("SOURCE_URL") or default_raw_url).strip()
           batch_size = int(os.environ.get("BATCH_SIZE", "1500") or "0")
           sleep_sec = float(os.environ.get("SLEEP_SECONDS", "1.1") or "1.0")
           placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
@@ -84,6 +85,28 @@ jobs:
                       raise
               raise RuntimeError(f"Failed after {retries} retries: {url}")
 
+          def try_load_local_json(path: str):
+              if not os.path.exists(path):
+                  return None
+              with open(path, "r", encoding="utf-8", errors="replace") as f:
+                  raw = f.read()
+              stripped = raw.lstrip()
+              if not stripped:
+                  print(f"Warning: {path} is empty.")
+                  return None
+              if stripped.startswith("version https://git-lfs.github.com"):
+                  print(f"Warning: {path} is a Git LFS pointer, not raw JSON.")
+                  return None
+              try:
+                  parsed = json.loads(stripped)
+              except Exception as exc:
+                  print(f"Warning: {path} is invalid JSON ({exc}).")
+                  return None
+              if isinstance(parsed, list) and len(parsed) > 0:
+                  return parsed
+              print(f"Warning: {path} JSON is not a non-empty list.")
+              return None
+
           def norm_title(s: str) -> str:
               return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
@@ -91,18 +114,19 @@ jobs:
               url = str(item.get("cover_url") or "").strip()
               return bool(url) and url != placeholder_url and url.startswith(("http://", "https://"))
 
-          # 1. Resume from local pcgames.json if already built; otherwise load source catalog
-          if os.path.exists("pcgames.json"):
-              with open("pcgames.json", "r", encoding="utf-8") as f:
-                  games = json.load(f)
+          # 1. Resume from valid local pcgames.json; else try local source; else fetch raw URL
+          games = try_load_local_json("pcgames.json")
+          if games is not None:
               print(f"Resuming from local pcgames.json ({len(games)} items)")
-          elif source.startswith(("http://", "https://")):
-              games = fetch_json(source)
-              print(f"Fetched source catalog from URL ({len(games)} items)")
           else:
-              with open(source, "r", encoding="utf-8") as f:
-                  games = json.load(f)
-              print(f"Loaded local source catalog ({len(games)} items)")
+              if not source.startswith(("http://", "https://")):
+                  games = try_load_local_json(source)
+                  if games is not None:
+                      print(f"Loaded local source catalog {source} ({len(games)} items)")
+              if games is None:
+                  url_to_fetch = source if source.startswith(("http://", "https://")) else default_raw_url
+                  games = fetch_json(url_to_fetch)
+                  print(f"Fetched catalog from {url_to_fetch} ({len(games)} items)")
 
           if not isinstance(games, list):
               raise ValueError("Expected top-level JSON array of game objects.")
