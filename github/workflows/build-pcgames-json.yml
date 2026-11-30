@@ -1,0 +1,227 @@
+name: Build PC Games JSON
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-pcgames-json.yml'
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: 'Raw JSON URL or local path to PC games JSON'
+        required: false
+        default: 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json'
+      batch_size:
+        description: 'Max missing-cover titles to query per run (0 = all remaining)'
+        required: false
+        default: '1500'
+      sleep_seconds:
+        description: 'Delay between MobyGames API calls in seconds'
+        required: false
+        default: '1.1'
+
+permissions:
+  contents: write
+
+jobs:
+  build-pcgames-json:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Match PC games against MobyGames API
+        env:
+          MOBY_API_KEY: ${{ secrets.MOBY_API_KEY }}
+          SOURCE_URL: ${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}
+          BATCH_SIZE: ${{ github.event.inputs.batch_size || '1500' }}
+          SLEEP_SECONDS: ${{ github.event.inputs.sleep_seconds || '1.1' }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import re
+          import time
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlencode
+
+          api_key = os.environ.get("MOBY_API_KEY", "").strip()
+          if not api_key:
+              raise RuntimeError("Missing MOBY_API_KEY secret.")
+
+          source = os.environ["SOURCE_URL"].strip()
+          batch_size = int(os.environ.get("BATCH_SIZE", "1500") or "0")
+          sleep_sec = float(os.environ.get("SLEEP_SECONDS", "1.1") or "1.0")
+          placeholder_url = "https://cdn.gitgpt.chat/rtx/images/pc-no-cover.png"
+
+          def fetch_json(url: str, retries: int = 4):
+              headers = {
+                  "Accept": "application/json",
+                  "User-Agent": "igiteam-pcgames-matcher/1.0",
+              }
+              for attempt in range(retries):
+                  req = urllib.request.Request(url, headers=headers)
+                  try:
+                      with urllib.request.urlopen(req, timeout=60) as resp:
+                          return json.loads(resp.read().decode("utf-8"))
+                  except urllib.error.HTTPError as exc:
+                      if exc.code == 429 or exc.code >= 500:
+                          wait = (2 ** attempt) + 1
+                          print(f"HTTP {exc.code} — backing off {wait}s...")
+                          time.sleep(wait)
+                          continue
+                      raise
+              raise RuntimeError(f"Failed after {retries} retries: {url}")
+
+          def norm_title(s: str) -> str:
+              return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+          def has_real_cover(item: dict) -> bool:
+              url = str(item.get("cover_url") or "").strip()
+              return bool(url) and url != placeholder_url and url.startswith(("http://", "https://"))
+
+          # 1. Resume from local pcgames.json if already built; otherwise load source catalog
+          if os.path.exists("pcgames.json"):
+              with open("pcgames.json", "r", encoding="utf-8") as f:
+                  games = json.load(f)
+              print(f"Resuming from local pcgames.json ({len(games)} items)")
+          elif source.startswith(("http://", "https://")):
+              games = fetch_json(source)
+              print(f"Fetched source catalog from URL ({len(games)} items)")
+          else:
+              with open(source, "r", encoding="utf-8") as f:
+                  games = json.load(f)
+              print(f"Loaded local source catalog ({len(games)} items)")
+
+          if not isinstance(games, list):
+              raise ValueError("Expected top-level JSON array of game objects.")
+
+          # 2. Resolve PC platform ID once
+          platforms_data = fetch_json(
+              "https://api.mobygames.com/v2/platforms?" + urlencode({"api_key": api_key})
+          )
+          pc_platform_id = None
+          for p in platforms_data.get("platforms", []):
+              pname = str(p.get("platform_name", "")).lower()
+              if pname == "pc" or "pc" in pname or pname in {"windows", "dos"}:
+                  pc_platform_id = p.get("platform_id")
+                  if pname == "pc":
+                      break
+
+          def extract_cover(game_obj: dict) -> str:
+              covers = game_obj.get("covers") or game_obj.get("sample_cover") or []
+              if isinstance(covers, dict):
+                  covers = [covers]
+              for entry in covers:
+                  if not isinstance(entry, dict):
+                      continue
+                  for key in ("image", "url", "cover_url", "thumbnail_image"):
+                      val = entry.get(key)
+                      if isinstance(val, str) and val.startswith("http"):
+                          return val
+                  for sub in entry.values():
+                      if isinstance(sub, list):
+                          for s in sub:
+                              if isinstance(s, dict):
+                                  for k in ("image", "url", "cover_url"):
+                                      if isinstance(s.get(k), str) and s[k].startswith("http"):
+                                          return s[k]
+              return ""
+
+          def search_moby_cover(title: str) -> str:
+              params = {
+                  "title": title,
+                  "limit": 5,
+                  "offset": 0,
+                  "include": "id,title,covers",
+                  "api_key": api_key,
+              }
+              if pc_platform_id is not None:
+                  params["platform"] = pc_platform_id
+
+              data = fetch_json("https://api.mobygames.com/v2/games?" + urlencode(params))
+              results = data.get("games") or data.get("results") or []
+              if not results:
+                  return ""
+
+              target_norm = norm_title(title)
+              exact = [g for g in results if norm_title(str(g.get("title", ""))) == target_norm]
+              picked = exact[0] if exact else results[0]
+              return extract_cover(picked)
+
+          # 3. Process missing covers up to BATCH_SIZE
+          processed_this_run = 0
+          matched_this_run = 0
+
+          for item in games:
+              if not isinstance(item, dict):
+                  continue
+              if has_real_cover(item):
+                  continue
+
+              if batch_size > 0 and processed_this_run >= batch_size:
+                  break
+
+              title = str(item.get("title") or "").strip()
+              if not title:
+                  continue
+
+              found_cover = search_moby_cover(title)
+              if found_cover:
+                  item["cover_url"] = found_cover
+                  matched_this_run += 1
+              elif not item.get("cover_url"):
+                  item["cover_url"] = placeholder_url
+
+              processed_this_run += 1
+              if sleep_sec > 0:
+                  time.sleep(sleep_sec)
+
+          # 4. Collect remaining missing titles and write outputs
+          missing_titles = []
+          seen_missing = set()
+          total_with_covers = 0
+
+          for item in games:
+              if not isinstance(item, dict):
+                  continue
+              if has_real_cover(item):
+                  total_with_covers += 1
+              else:
+                  t = str(item.get("title") or "").strip()
+                  if t and t.lower() not in seen_missing:
+                      seen_missing.add(t.lower())
+                      missing_titles.append(t)
+
+          with open("pcgames.json", "w", encoding="utf-8") as f:
+              json.dump(games, f, indent=2, ensure_ascii=False)
+
+          with open("missing-covers.txt", "w", encoding="utf-8") as f:
+              if missing_titles:
+                  f.write("\n".join(missing_titles) + "\n")
+
+          print(
+              f"Queried {processed_this_run} missing titles ({matched_this_run} newly matched). "
+              f"Total: {len(games)} games, {total_with_covers} with covers, "
+              f"{len(missing_titles)} without covers."
+          )
+          EOF
+
+      - name: Commit updated pcgames.json and missing-covers.txt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pcgames.json missing-covers.txt
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update pcgames.json and missing-covers.txt"
+            git push
+          fi
