@@ -1079,5 +1079,20 @@ battleship 2
 battleship thunder
 battleship: pirates of the caribbean
 battlestar 2000
+battlestar galactica
+battlestar galactica: deadlock
+battlestar mazay
+battlestations: midway
+battlestations: pacific
+battlestorm
+battlestrike: der widerstand
+battlestrike: force of resistance
+battlestrike: secret weapons
+battlestrike: shadow of stalingrad
+battlestrike: the road to berlin
+battlestrike: the siege
+battletech
+battletoads
+battlevoid: sector siege
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
