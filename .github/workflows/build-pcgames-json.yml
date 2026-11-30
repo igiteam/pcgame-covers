@@ -129,7 +129,7 @@ jobs:
           def fetch_json(url: str, retries: int = 3):
               headers = {
                   "Accept": "application/json",
-                  "User-Agent": "igiteam-pcgames-matcher/4.2",
+                  "User-Agent": "igiteam-pcgames-matcher/4.3",
               }
               fallback_waits = [15.0, 30.0, 60.0]
               saw_429 = False
@@ -189,8 +189,8 @@ jobs:
               return re.sub(r"[^a-z0-9]+", " ", strip_leading_junk(s).lower()).strip()
 
           def split_aka_parts(raw_title: str) -> list:
-              """Split title around a.k.a. / aka / aka: markers into candidate parts."""
-              parts = re.split(r"\b(?:a\.?k\.?a\.?|aka)\b[:\s-]*", raw_title, flags=re.IGNORECASE)
+              """Split title around a.k.a. / aka / ' / ' markers into candidate parts."""
+              parts = re.split(r"\b(?:a\.?k\.?a\.?|aka)\b[:\s-]*|\s+/\s+", raw_title, flags=re.IGNORECASE)
               cleaned_parts = []
               for p in parts:
                   p_clean = strip_leading_junk(re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", p))
@@ -200,7 +200,7 @@ jobs:
               return cleaned_parts
 
           def build_search_query(raw_title: str) -> str:
-              """Produce a clean single search query for MobyGames (handles a.k.a., tags, leading junk, subtitles)."""
+              """Produce a clean single search query for MobyGames (handles a.k.a., '/', tags, leading junk, subtitles)."""
               aka_parts = split_aka_parts(raw_title)
               q = aka_parts[0] if aka_parts else raw_title.strip()
               q = re.sub(r"^\s*\[[^\]]+\]\s*", "", q)
