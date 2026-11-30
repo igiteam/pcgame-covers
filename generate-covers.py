@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-pc_games_wine Games Grid Generator - OPTIMIZED for 16K+ games
+pc Games Grid Generator - OPTIMIZED for 16K+ games
 Uses virtual scrolling to only render visible items
 """
 
