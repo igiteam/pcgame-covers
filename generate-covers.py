@@ -427,10 +427,31 @@ def generate_html(games):
       }}
     }}
 
+    // Keep ?search= synced with the input bar in real time
+    function syncSearchParamToUrl(rawValue) {{
+      try {{
+        const url = new URL(window.location.href);
+        const trimmed = rawValue.trim();
+        if (trimmed) {{
+          url.searchParams.set('search', trimmed);
+        }} else {{
+          url.searchParams.delete('search');
+        }}
+        window.history.replaceState(null, '', url.toString());
+      }} catch (err) {{
+        // Ignore history restrictions if opened via restricted file/sandboxed context
+      }}
+    }}
+
     // Filter games based on search term
-    function filterGames() {{
-      const term = searchInput.value.toLowerCase().trim();
+    function filterGames(updateUrl = true) {{
+      const rawVal = searchInput.value;
+      const term = rawVal.toLowerCase().trim();
       searchTerm = term;
+
+      if (updateUrl) {{
+        syncSearchParamToUrl(rawVal);
+      }}
 
       if (!term) {{
         filteredGames = [...allGames];
@@ -452,18 +473,10 @@ def generate_html(games):
       const initialSearch = params.get('search');
       if (initialSearch && initialSearch.trim() !== '') {{
         searchInput.value = initialSearch;
-        filterGames();
+        filterGames(false);
         return true;
       }}
       return false;
-    }}
-
-    function clearSearchParamFromUrl() {{
-      const url = new URL(window.location.href);
-      if (url.searchParams.has('search')) {{
-        url.searchParams.delete('search');
-        history.replaceState(null, '', url.toString());
-      }}
     }}
 
     // Infinite scroll detection
@@ -494,7 +507,7 @@ def generate_html(games):
 
     // Event listeners
     searchInput.addEventListener('input', () => {{
-      filterGames();
+      filterGames(true);
     }});
 
     window.addEventListener('scroll', handleScroll);
@@ -508,8 +521,7 @@ def generate_html(games):
       }}
       if (e.key === 'Escape' && document.activeElement === searchInput) {{
         searchInput.value = '';
-        clearSearchParamFromUrl();
-        filterGames();
+        filterGames(true);
         searchInput.blur();
       }}
     }});
