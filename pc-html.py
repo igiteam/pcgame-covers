@@ -8,9 +8,9 @@ import json
 import os
 import re
 # Configuration
-JSON_FILE = "pc_games_winejs.json"
-OUTPUT_HTML = "pc_games_winejs.html"
-PLACEHOLDER_IMAGE = "https://cdn.gitgpt.chat/rtx/images/pc-no-cover.png"
+JSON_FILE = "pcgames.json"
+OUTPUT_HTML = "index.html"
+PLACEHOLDER_IMAGE = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
 ITEMS_PER_PAGE = 100  # Load 100 games at a time
 
 def load_games_data():
@@ -58,7 +58,7 @@ def generate_html(games):
         slug = re.sub(r'-+', '-', slug)
         # Remove leading/trailing hyphens
         slug = slug.strip('-')
-        game['search_url'] = f"https://meyt.netlify.app/search/{slug}%20pc"
+        game['search_url'] = f"https://meyt.macosxjs.com/search/{slug}%20pc"
 
     # Convert games data to JSON for JavaScript
     games_json = json.dumps(games, ensure_ascii=False)
@@ -71,8 +71,8 @@ def generate_html(games):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PC Games Collection - {total_games} Games</title>
 
-  <link rel="icon" href="https://cdn.gitgpt.chat/rtx/images/gcw_logo_icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="https://cdn.gitgpt.chat/rtx/images/gcw_logo_icon.png" sizes="180x180">
+  <link rel="icon" href="https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/gcw_logo_icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/gcw_logo_icon.png" sizes="180x180">
 
   <style>
     body {{
@@ -295,13 +295,13 @@ def generate_html(games):
 <body>
   <div id="saved-search-container">
     <div class="search-row">
-      <img src="https://cdn.gitgpt.chat/rtx/images/gcw_logo_icon.png" class="icon" alt="GCW logo">
+      <img src="https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/gcw_logo_icon.png" class="icon" alt="GCW logo">
       <input type="text" id="saved-search-input" placeholder="Search {total_games} games... (Press '/' to focus)">
-      <a href="https://igiteam.github.io/winejs/" target="_blank">
-        <img src="https://cdn.gitgpt.chat/rtx/images/pcmouse.png" class="icon" alt="PC">
+      <a href="https://www.ebay.co.uk/sch/i.html?_nkw=pc+mouse" target="_blank">
+        <img src="https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcmouse.png" class="icon" alt="PC">
       </a>
-      <a href="https://cdn.gitgpt.chat/rtx/pczone_magazine.html" target="_blank">
-        <img src="https://cdn.gitgpt.chat/rtx/images/PCZONE%20-%20065%20(July%20'98)_Page_001.jpg" class="icon" alt="PC Magazine">
+      <a href="https://igiteam.github.io/pczonemagazines" target="_blank">
+        <img src="https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pczone-magazine.png" class="icon" alt="PC Magazine">
       </a>
     </div>
     <div id="saved-results-count">📊 Loading games... ({total_games} total)</div>
