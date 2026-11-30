@@ -1049,6 +1049,7 @@ battle: los angeles
 battleblock theater
 battleborn
 battlecruiser millenium
+battlefield 1
 battlefield 1942
 battlefield 2
 battlefield 2142
@@ -1057,5 +1058,11 @@ battlefield 2: euro force
 battlefield 2: special forces
 battlefield 3
 battlefield 4
+battlefield 6
+battlefield hardline
+battlefield v
+battlefield vietnam
+battlefield: bad company 2
+battlefleet gothic: armada
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
