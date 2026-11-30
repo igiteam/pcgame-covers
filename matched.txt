@@ -330,28 +330,40 @@ Agarest: Generations of War
 Agarest: Generations of War Zero
 Agarest: Generations of War 2
 Agatha Christie: Murder On The Orient Express
+Agatha Christie: Das Böse unter der Sonne
 Agatha Christie: Evil under the Sun
 Agatha Christie: Death on the Nile
+Agatha Christie: 4:50 from Paddington
 Agatha Christie: The ABC Murders
+Agatha Christie: Death on the Nile [2025]
 Age of Darkness: Final Stand
 Age of Alexander
 Age of Barbarian: Extended Cut
 Age of Booty
 Age of Conan: Hyborian Adventures
 Age of Empires
+Ages of Empires 2
+Age of Empires II - HD Edition
+Age Of Empires 3
+Age of Empires 3: The WarChiefs
+Age of Empires 3: The Asian Dynasties
 Age of Empires IV
 Age of Farming
 Age of Fear 3: The Legend
+Age of Fear: The Undead King GOLD
 Age Of Gladiators
 Age of Gladiators II
 Age of Gladiators II: Rome
 Age of Mythology
+Age of Mythology: Titans
 Age of Mythology: Extended Edition
 Age of Mythology: Retold
 Age of Pirates
 Age of Pirates 2
 Age of Reforging: The Freelands
+Age of Sails 2
 Age of Wonders
+Age of Wonders 2
 Age of Wonders III
 Age of Wonders 4
 Age of Wonders: Shadow Magic
@@ -361,6 +373,7 @@ Agent 9
 Agent Awesome
 Agent Hugo
 Agent Hugo: RoboRumble
+Agent Hugo: Operation Lemoon Twist
 Agent Hugo: Hula Holiday
 Agent Intercept
 Agent Walker: Secret Journey
