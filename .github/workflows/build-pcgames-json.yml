@@ -5,6 +5,9 @@ on:
     branches: [ main ]
     paths:
       - '.github/workflows/build-pcgames-json.yml'
+    paths-ignore:
+      - 'pcgames.json'
+      - 'missing-covers.txt'
   workflow_dispatch:
     inputs:
       source_url:
@@ -22,6 +25,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: build-pcgames-json-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-pcgames-json:
@@ -59,7 +66,7 @@ jobs:
           source = os.environ["SOURCE_URL"].strip()
           batch_size = int(os.environ.get("BATCH_SIZE", "1500") or "0")
           sleep_sec = float(os.environ.get("SLEEP_SECONDS", "1.1") or "1.0")
-          placeholder_url = "https://cdn.gitgpt.chat/rtx/images/pc-no-cover.png"
+          placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
 
           def fetch_json(url: str, retries: int = 4):
               headers = {
@@ -221,7 +228,15 @@ jobs:
           git add pcgames.json missing-covers.txt
           if git diff --staged --quiet; then
             echo "No changes to commit"
-          else
-            git commit -m "Update pcgames.json and missing-covers.txt"
-            git push
+            exit 0
           fi
+          git commit -m "Update pcgames.json and missing-covers.txt"
+
+          git fetch origin main
+          if ! git rebase origin/main; then
+            git checkout --ours -- pcgames.json missing-covers.txt 2>/dev/null || true
+            git add pcgames.json missing-covers.txt
+            git rebase --continue
+          fi
+
+          git push origin main
