@@ -11,7 +11,7 @@ import re
 # Configuration
 JSON_FILE = "pcgames.json"
 OUTPUT_HTML = "index.html"
-PLACEHOLDER_IMAGE = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
+PLACEHOLDER_IMAGE = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgame-cover-default.png"
 ITEMS_PER_PAGE = 100  # Load 100 games at a time
 
 
