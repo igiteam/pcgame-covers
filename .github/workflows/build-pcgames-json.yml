@@ -184,7 +184,7 @@ jobs:
               if found_cover:
                   item["cover_url"] = found_cover
                   matched_this_run += 1
-              elif not item.get("cover_url"):
+              else:
                   item["cover_url"] = placeholder_url
 
               processed_this_run += 1
