@@ -92,9 +92,12 @@ $1 Ride
 7554
 7 Days to Die
 7 Sins
+7.62 mm
+7.62 Hard Life
 7'scarlet
 7th Legion
 7th Sector
+8 Ball Pool
 80 Days
 8-bit Armies
 8-Bit Hordes
@@ -107,6 +110,7 @@ $1 Ride
 9: The Last Resort
 9 Years of Shadows
 9-Bit Armies: A Bit Too Far
+9-nine-:NewEpisode
 911: Fire & Rescue
 911: First Responders
 911 Operator
@@ -117,6 +121,7 @@ $1 Ride
 A Boy and His Blob
 A Butterfly's Dream
 A City Sleeps
+A Demon's Game
 A Druid's Duel
 A Farewell to Dragons
 A Fisherman's Tale
@@ -128,8 +133,10 @@ A Hat in Time
 A Hole New World
 A Juggler's Tale
 A Kiss For The Petals: Remembering How We Met
+A Knights Quest
 A Legend of Luca
 A Legionary's Life
+A Lenda do Herói: O Jogo
 A Light in the Dark
 A New Beginning
 A Plague Tale: Innocence
