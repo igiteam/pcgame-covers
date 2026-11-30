@@ -14,23 +14,31 @@ on:
         required: false
         default: 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json'
       batch_size:
-        description: 'Max missing-cover titles to query per run (0 = unlimited within time window)'
+        description: 'Max titles to query per run (0 = unlimited within 28m window)'
         required: false
         default: '0'
       max_minutes:
-        description: 'Max runtime in minutes before saving, stopping, and auto-rerunning (default 28m for 30m batches)'
+        description: 'Max runtime in minutes before saving, stopping, and auto-rerunning'
         required: false
         default: '28'
       save_every:
-        description: 'Commit and push full pcgames.json + matched.txt + missing.txt every N queries'
+        description: 'Commit and push pcgames.json + matched.txt + missing.txt every N queries'
         required: false
         default: '15'
       sleep_seconds:
-        description: 'Delay between MobyGames API calls in seconds (~1 req/s limit)'
+        description: 'Delay between MobyGames API calls (Hobbyist tier = 360/hr -> 10.5s safe)'
         required: false
-        default: '1.1'
+        default: '10.5'
+      use_fuzzy:
+        description: 'Pass fuzzy=true to MobyGames /v2/games title search (true/false)'
+        required: false
+        default: 'true'
+      reset_progress:
+        description: 'Set true to re-check previously checked missing titles from the beginning'
+        required: false
+        default: 'false'
       auto_rerun:
-        description: 'Automatically trigger the next 30-minute batch if unmatched games remain (true/false)'
+        description: 'Automatically trigger the next 30-minute batch if unchecked games remain'
         required: false
         default: 'true'
 
@@ -56,7 +64,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Match PC games against MobyGames API (30-min auto-batching + live saves)
+      - name: Match PC games against MobyGames API (rate-safe 30-min batches)
         id: matcher
         env:
           MOBY_API_KEY: ${{ secrets.MOBY_API_KEY }}
@@ -64,7 +72,9 @@ jobs:
           BATCH_SIZE: ${{ github.event.inputs.batch_size || '0' }}
           MAX_MINUTES: ${{ github.event.inputs.max_minutes || '28' }}
           SAVE_EVERY: ${{ github.event.inputs.save_every || '15' }}
-          SLEEP_SECONDS: ${{ github.event.inputs.sleep_seconds || '1.1' }}
+          SLEEP_SECONDS: ${{ github.event.inputs.sleep_seconds || '10.5' }}
+          USE_FUZZY: ${{ github.event.inputs.use_fuzzy || 'true' }}
+          RESET_PROGRESS: ${{ github.event.inputs.reset_progress || 'false' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -92,7 +102,9 @@ jobs:
           max_minutes = float(os.environ.get("MAX_MINUTES", "28") or "28")
           max_seconds = max(60.0, max_minutes * 60.0)
           save_every = int(os.environ.get("SAVE_EVERY", "15") or "15")
-          sleep_sec = float(os.environ.get("SLEEP_SECONDS", "1.1") or "1.1")
+          sleep_sec = float(os.environ.get("SLEEP_SECONDS", "10.5") or "10.5")
+          use_fuzzy = (os.environ.get("USE_FUZZY") or "true").strip().lower() == "true"
+          reset_progress = (os.environ.get("RESET_PROGRESS") or "false").strip().lower() == "true"
           placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
 
           PC_PLATFORM_NAMES = {"windows", "dos", "windows 3.x", "pc booter"}
@@ -117,9 +129,9 @@ jobs:
           def fetch_json(url: str, retries: int = 3):
               headers = {
                   "Accept": "application/json",
-                  "User-Agent": "igiteam-pcgames-matcher/3.0",
+                  "User-Agent": "igiteam-pcgames-matcher/4.2",
               }
-              fallback_waits = [2.0, 5.0, 10.0]
+              fallback_waits = [15.0, 30.0, 60.0]
               saw_429 = False
               for attempt in range(retries):
                   if time_exceeded():
@@ -134,6 +146,8 @@ jobs:
                           retry_after = parse_retry_after(exc)
                           wait = retry_after if retry_after > 0 else fallback_waits[min(attempt, len(fallback_waits) - 1)]
                           print(f"HTTP 429 — backing off {wait:.1f}s (attempt {attempt + 1}/{retries})...", flush=True)
+                          if (time.monotonic() - start_ts + wait) >= max_seconds:
+                              raise RateLimitExhausted("30-minute batch window reached while backing off 429.")
                           time.sleep(wait)
                           continue
                       if exc.code >= 500:
@@ -167,20 +181,58 @@ jobs:
                   return parsed
               return None
 
-          def norm_title(s: str) -> str:
-              return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+          def strip_leading_junk(s: str) -> str:
+              """Remove leading symbols/punctuation like ., #, :, -, _, etc."""
+              return re.sub(r"^[^a-zA-Z0-9]+", "", s or "").strip()
 
-          def cleaned_variant(title: str) -> str:
-              cleaned = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", title)
-              cleaned = re.sub(r"[^a-zA-Z0-9\s]+", " ", cleaned)
-              cleaned = re.sub(r"\s+", " ", cleaned).strip()
-              return cleaned if cleaned and cleaned.lower() != title.lower() else ""
+          def norm_title(s: str) -> str:
+              return re.sub(r"[^a-z0-9]+", " ", strip_leading_junk(s).lower()).strip()
+
+          def split_aka_parts(raw_title: str) -> list:
+              """Split title around a.k.a. / aka / aka: markers into candidate parts."""
+              parts = re.split(r"\b(?:a\.?k\.?a\.?|aka)\b[:\s-]*", raw_title, flags=re.IGNORECASE)
+              cleaned_parts = []
+              for p in parts:
+                  p_clean = strip_leading_junk(re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", p))
+                  p_clean = re.sub(r"\s+", " ", p_clean).strip()
+                  if p_clean and p_clean.lower() not in {x.lower() for x in cleaned_parts}:
+                      cleaned_parts.append(p_clean)
+              return cleaned_parts
+
+          def build_search_query(raw_title: str) -> str:
+              """Produce a clean single search query for MobyGames (handles a.k.a., tags, leading junk, subtitles)."""
+              aka_parts = split_aka_parts(raw_title)
+              q = aka_parts[0] if aka_parts else raw_title.strip()
+              q = re.sub(r"^\s*\[[^\]]+\]\s*", "", q)
+              q = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", q)
+              q = strip_leading_junk(q)
+              if ":" in q:
+                  left = strip_leading_junk(q.split(":", 1)[0])
+                  if len(left) >= 3:
+                      q = left
+              elif " - " in q:
+                  left = strip_leading_junk(q.split(" - ", 1)[0])
+                  if len(left) >= 3:
+                      q = left
+              q = re.sub(r"\s+", " ", q).strip()
+              return q or strip_leading_junk(raw_title) or raw_title.strip()
 
           def has_real_cover(item: dict) -> bool:
               url = str(item.get("cover_url") or "").strip()
               return bool(url) and url != placeholder_url and url.startswith(("http://", "https://"))
 
-          def save_and_push(full_list: list, label: str):
+          def load_checked_set() -> set:
+              if reset_progress or not os.path.exists("checked.txt"):
+                  return set()
+              checked = set()
+              with open("checked.txt", "r", encoding="utf-8", errors="replace") as f:
+                  for line in f:
+                      val = line.strip().lower()
+                      if val:
+                          checked.add(val)
+              return checked
+
+          def save_and_push(full_list: list, checked_set: set, label: str):
               matched_titles = []
               missing_titles = []
               seen_matched = set()
@@ -213,29 +265,31 @@ jobs:
                   if missing_titles:
                       f.write("\n".join(missing_titles) + "\n")
 
-              subprocess.run(["git", "add", "pcgames.json", "matched.txt", "missing.txt"], check=True)
+              with open("checked.txt", "w", encoding="utf-8") as f:
+                  if checked_set:
+                      f.write("\n".join(sorted(checked_set)) + "\n")
+
+              subprocess.run(["git", "add", "pcgames.json", "matched.txt", "missing.txt", "checked.txt"], check=True)
               diff_check = subprocess.run(["git", "diff", "--staged", "--quiet"])
               if diff_check.returncode == 0:
                   print(f"[{label}] No changes to push.", flush=True)
-                  return len(missing_titles)
+                  return
 
               msg = f"Update pcgames.json ({len(matched_titles)} matched / {len(missing_titles)} missing) [{label}]"
               subprocess.run(["git", "commit", "-m", msg], check=True)
               subprocess.run(["git", "fetch", "origin", "main"], check=True)
               rebase = subprocess.run(["git", "rebase", "origin/main"])
               if rebase.returncode != 0:
-                  subprocess.run(["git", "checkout", "--ours", "--", "pcgames.json", "matched.txt", "missing.txt"])
-                  subprocess.run(["git", "add", "pcgames.json", "matched.txt", "missing.txt"], check=True)
+                  subprocess.run(["git", "checkout", "--ours", "--", "pcgames.json", "matched.txt", "missing.txt", "checked.txt"])
+                  subprocess.run(["git", "add", "pcgames.json", "matched.txt", "missing.txt", "checked.txt"], check=True)
                   subprocess.run(["git", "rebase", "--continue"], check=True)
               subprocess.run(["git", "push", "origin", "main"], check=True)
               print(
-                  f"[{label}] Pushed full pcgames.json ({len(full_list)} items) — "
-                  f"matched.txt: {len(matched_titles)}, missing.txt: {len(missing_titles)}.",
+                  f"[{label}] Pushed pcgames.json — matched: {len(matched_titles)}, missing: {len(missing_titles)}, checked: {len(checked_set)}.",
                   flush=True,
               )
-              return len(missing_titles)
 
-          # 1. Load catalog & keep a copy of the full list
+          # 1. Load catalog & checked progress
           loaded_games = try_load_local_json("pcgames.json")
           if loaded_games is not None:
               print(f"Resuming from local pcgames.json ({len(loaded_games)} items)", flush=True)
@@ -251,22 +305,13 @@ jobs:
               raise ValueError("Expected top-level JSON array of game objects.")
 
           full_games = copy.deepcopy(loaded_games)
-
-          # Load checked-but-unmatched titles from previous batches so 30-min reruns advance forward
-          checked_missing_cache = set()
-          if os.path.exists("missing.txt"):
-              with open("missing.txt", "r", encoding="utf-8", errors="replace") as f:
-                  for line in f:
-                      val = line.strip().lower()
-                      if val:
-                          checked_missing_cache.add(val)
+          checked_set = load_checked_set()
 
           def extract_cover_from_v2(game_obj: dict) -> str:
               groups = game_obj.get("covers")
               if not isinstance(groups, list):
                   return ""
 
-              # Prefer PC/Windows/DOS cover groups first, then fall back to any cover group
               pc_groups = []
               other_groups = []
               for grp in groups:
@@ -282,7 +327,6 @@ jobs:
                   images = grp.get("images")
                   if not isinstance(images, list):
                       continue
-                  # Prefer front cover image first
                   front_imgs = [im for im in images if isinstance(im, dict) and "front" in str(im.get("type", "")).lower()]
                   ordered_imgs = front_imgs + [im for im in images if isinstance(im, dict) and im not in front_imgs]
                   for img in ordered_imgs:
@@ -292,45 +336,40 @@ jobs:
                               return val
               return ""
 
-          def query_moby_v2(query_title: str, platform_id=None) -> list:
-              # Per MobyGames v2 docs: Hobbyist fields are game_id, title, covers, platforms
+          def search_moby_cover(raw_title: str) -> str:
+              query_title = build_search_query(raw_title)
               params = {
                   "include": "game_id,title,covers,platforms",
                   "limit": 10,
                   "offset": 0,
                   "title": query_title,
+                  "fuzzy": "true" if use_fuzzy else "false",
                   "api_key": api_key,
               }
-              if platform_id is not None:
-                  params["platform"] = platform_id
               url = "https://api.mobygames.com/v2/games?" + urlencode(params)
               data = fetch_json(url)
-              return data.get("games") or []
-
-          def search_moby_cover(title: str) -> str:
-              target_norm = norm_title(title)
-              # Query across all platforms first so Windows (3), DOS (2), Windows 3.x (5) all match
-              results = query_moby_v2(title)
-
-              if not results:
-                  alt = cleaned_variant(title)
-                  if alt and not time_exceeded():
-                      if sleep_sec > 0:
-                          time.sleep(sleep_sec)
-                      results = query_moby_v2(alt)
-
+              results = data.get("games") or []
               if not results:
                   return ""
 
+              candidate_norms = {norm_title(raw_title), norm_title(query_title)}
+              for part in split_aka_parts(raw_title):
+                  n = norm_title(part)
+                  if n:
+                      candidate_norms.add(n)
+                  if ":" in part:
+                      left_n = norm_title(part.split(":", 1)[0])
+                      if len(left_n) >= 3:
+                          candidate_norms.add(left_n)
+
               def score_candidate(g: dict) -> tuple:
                   g_norm = norm_title(str(g.get("title", "")))
-                  is_exact = 1 if g_norm == target_norm else 0
+                  is_exact = 1 if g_norm in candidate_norms else 0
                   g_plats = [str(p.get("name", "")).lower() for p in (g.get("platforms") or []) if isinstance(p, dict)]
                   is_pc = 1 if any(p in PC_PLATFORM_NAMES for p in g_plats) else 0
                   return (is_exact, is_pc)
 
               ordered = sorted(results, key=score_candidate, reverse=True)
-
               for cand in ordered:
                   cover = extract_cover_from_v2(cand)
                   if cover:
@@ -338,26 +377,20 @@ jobs:
               return ""
 
           if not os.path.exists("pcgames.json"):
-              save_and_push(full_games, "initial full catalog")
+              save_and_push(full_games, checked_set, "initial full catalog")
 
-          # Build queue: prioritize titles not yet checked in missing.txt, then retry older missing ones
-          unseen_queue = []
-          retry_queue = []
+          work_queue = []
           for item in full_games:
               if not isinstance(item, dict) or has_real_cover(item):
                   continue
               t = str(item.get("title") or "").strip()
-              if not t:
+              if not t or t.lower() in checked_set:
                   continue
-              if t.lower() in checked_missing_cache:
-                  retry_queue.append(item)
-              else:
-                  unseen_queue.append(item)
+              work_queue.append(item)
 
-          work_queue = unseen_queue + retry_queue
           print(
-              f"Queue ready: {len(unseen_queue)} new unchecked + {len(retry_queue)} previously checked missing "
-              f"(max runtime: {max_minutes:.1f}m)",
+              f"Unchecked queue remaining: {len(work_queue)} games "
+              f"(already checked: {len(checked_set)}, fuzzy={use_fuzzy}, sleep: {sleep_sec}s, max runtime: {max_minutes:.1f}m)",
               flush=True,
           )
 
@@ -380,11 +413,12 @@ jobs:
                   try:
                       found_cover = search_moby_cover(title)
                   except RateLimitExhausted:
-                      print("Rate limit / time pause — saving full list + matched.txt + missing.txt...", flush=True)
+                      print("Rate limit / time pause — saving progress without marking current item checked...", flush=True)
                       status_tag = "rate-limit pause"
                       break
 
                   processed_this_run += 1
+                  checked_set.add(title.lower())
 
                   if found_cover:
                       item["cover_url"] = found_cover
@@ -393,27 +427,35 @@ jobs:
                   else:
                       if not item.get("cover_url"):
                           item["cover_url"] = placeholder_url
-                      print(f"[{processed_this_run}] {title} -> no cover", flush=True)
+                      print(f"[{processed_this_run}] {title} (query: '{build_search_query(title)}') -> no cover", flush=True)
 
                   if save_every > 0 and processed_this_run % save_every == 0:
-                      save_and_push(full_games, f"live checkpoint {processed_this_run}")
+                      save_and_push(full_games, checked_set, f"live checkpoint {processed_this_run}")
 
-                  if sleep_sec > 0:
+                  if sleep_sec > 0 and not time_exceeded():
                       time.sleep(sleep_sec)
           finally:
-              remaining_missing = save_and_push(
+              save_and_push(
                   full_games,
+                  checked_set,
                   f"{status_tag} ({processed_this_run} queried, {matched_this_run} matched)",
               )
-              should_rerun = "true" if (remaining_missing > 0 and status_tag != "all complete") else "false"
+              remaining_unchecked = sum(
+                  1
+                  for it in full_games
+                  if isinstance(it, dict)
+                  and not has_real_cover(it)
+                  and str(it.get("title") or "").strip().lower() not in checked_set
+              )
+              should_rerun = "true" if (remaining_unchecked > 0 and status_tag != "all complete") else "false"
               gh_out = os.environ.get("GITHUB_OUTPUT")
               if gh_out:
                   with open(gh_out, "a", encoding="utf-8") as out_f:
                       out_f.write(f"should_rerun={should_rerun}\n")
-                      out_f.write(f"remaining_missing={remaining_missing}\n")
+                      out_f.write(f"remaining_unchecked={remaining_unchecked}\n")
           EOF
 
-      - name: Trigger next 30-minute batch if games remain
+      - name: Trigger next 30-minute batch if unchecked games remain
         if: >-
           always() &&
           steps.matcher.outputs.should_rerun == 'true' &&
@@ -421,12 +463,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "Remaining unmatched games: ${{ steps.matcher.outputs.remaining_missing }} — dispatching next 30-minute batch..."
+          echo "Remaining unchecked games: ${{ steps.matcher.outputs.remaining_unchecked }} — dispatching next 30-minute batch..."
           gh workflow run "build-pcgames-json.yml" \
             --ref main \
             -f source_url="${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}" \
             -f batch_size="${{ github.event.inputs.batch_size || '0' }}" \
             -f max_minutes="${{ github.event.inputs.max_minutes || '28' }}" \
             -f save_every="${{ github.event.inputs.save_every || '15' }}" \
-            -f sleep_seconds="${{ github.event.inputs.sleep_seconds || '1.1' }}" \
+            -f sleep_seconds="${{ github.event.inputs.sleep_seconds || '10.5' }}" \
+            -f use_fuzzy="${{ github.event.inputs.use_fuzzy || 'true' }}" \
+            -f reset_progress="false" \
             -f auto_rerun="${{ github.event.inputs.auto_rerun || 'true' }}"
