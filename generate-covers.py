@@ -7,11 +7,13 @@ Uses virtual scrolling to only render visible items
 import json
 import os
 import re
+
 # Configuration
 JSON_FILE = "pcgames.json"
 OUTPUT_HTML = "index.html"
 PLACEHOLDER_IMAGE = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
 ITEMS_PER_PAGE = 100  # Load 100 games at a time
+
 
 def load_games_data():
     """Load games from JSON file and remove duplicates by TITLE"""
@@ -19,50 +21,51 @@ def load_games_data():
         print(f"❌ Error: {JSON_FILE} not found!")
         print("Please run the cover downloader first to generate the JSON file.")
         return None
-    
-    with open(JSON_FILE, 'r', encoding='utf-8') as f:
+
+    with open(JSON_FILE, "r", encoding="utf-8") as f:
         games = json.load(f)
-    
+
     # Remove duplicates by TITLE (keep first occurrence)
     seen_titles = set()
     unique_games = []
     for game in games:
-        title = game['title'].lower().strip()
+        title = game["title"].lower().strip()
         if title not in seen_titles:
             seen_titles.add(title)
             unique_games.append(game)
-    
+
     if len(unique_games) < len(games):
         print(f"✅ Removed {len(games) - len(unique_games)} duplicates by title")
-    
+
     print(f"✅ Loaded {len(unique_games)} unique games from {JSON_FILE}")
     return unique_games
 
+
 def generate_html(games):
     """Generate the grid website HTML with virtual scrolling"""
-    
-    games.sort(key=lambda x: x['title'].lower())
-    
+
+    games.sort(key=lambda x: x["title"].lower())
+
     total_games = len(games)
-    with_covers = sum(1 for g in games if g.get('cover_url') and g['cover_url'] != PLACEHOLDER_IMAGE)
-    
+    with_covers = sum(1 for g in games if g.get("cover_url") and g["cover_url"] != PLACEHOLDER_IMAGE)
+
     # Pre-calculate search URLs for each game
     for game in games:
         # Create URL-friendly slug from title
-        slug = game['title'].lower()
+        slug = game["title"].lower()
         # Remove special characters (keep letters, numbers, spaces, and hyphens)
-        slug = re.sub(r'[^a-z0-9\s-]', '', slug)
+        slug = re.sub(r"[^a-z0-9\s-]", "", slug)
         # Replace spaces with hyphens
-        slug = re.sub(r'\s+', '-', slug)
+        slug = re.sub(r"\s+", "-", slug)
         # Replace multiple hyphens with single hyphen
-        slug = re.sub(r'-+', '-', slug)
+        slug = re.sub(r"-+", "-", slug)
         # Remove leading/trailing hyphens
-        slug = slug.strip('-')
-        game['search_url'] = f"https://meyt.macosxjs.com/search/{slug}%20pc"
+        slug = slug.strip("-")
+        game["search_url"] = f"https://meyt.macosxjs.com/search/{slug}%20pc"
 
     # Convert games data to JSON for JavaScript
     games_json = json.dumps(games, ensure_ascii=False)
-    
+
     html = f"""<!DOCTYPE html>
 <html lang="en">
 
@@ -315,17 +318,17 @@ def generate_html(games):
     const allGames = {games_json};
     const PLACEHOLDER_IMAGE = "{PLACEHOLDER_IMAGE}";
     const ITEMS_PER_PAGE = {ITEMS_PER_PAGE};
-    
+
     let currentIndex = 0;
     let isLoading = false;
     let searchTerm = '';
     let filteredGames = [...allGames];
-    
+
     const resultsContainer = document.getElementById('results');
     const searchInput = document.getElementById('saved-search-input');
     const resultsCount = document.getElementById('saved-results-count');
     const scrollTopBtn = document.getElementById('scroll-top');
-    
+
     // Create a game card element with its unique search URL
     function createGameCard(game, index) {{
       const title = game.title.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -333,13 +336,13 @@ def generate_html(games):
       const coverUrl = hasRealCover ? game.cover_url : PLACEHOLDER_IMAGE;
       const titleDisplay = hasRealCover ? 'none' : 'flex';
       const searchUrl = game.search_url;
-      
+
       const card = document.createElement('div');
       card.className = 'title-card';
       card.setAttribute('data-title-name', title);
       card.setAttribute('data-title-status', 'Play');
       card.setAttribute('data-original-index', index);
-      
+
       card.innerHTML = `
         <a target="_blank" rel="noopener noreferrer" href="${{searchUrl}}">
           <div class="title-card-container">
@@ -357,59 +360,64 @@ def generate_html(games):
           </div>
         </a>
       `;
-      
+
       return card;
     }}
-    
-    // Handle image loading errors
+
+    // Handle image loading errors (one-shot fallback to prevent reload loops)
     window.handleImageError = function(img) {{
+      if (!img.dataset.fallbackApplied) {{
+        img.dataset.fallbackApplied = '1';
+        if (img.src !== PLACEHOLDER_IMAGE) {{
+          img.src = PLACEHOLDER_IMAGE;
+        }}
+      }}
       const card = img.closest('.title-card');
       if (card) {{
         const fallbackDiv = card.querySelector('.fallback-title');
         if (fallbackDiv) {{
           fallbackDiv.style.display = 'flex';
         }}
-        img.style.display = 'none';
       }}
     }};
-    
+
     // Load more games
     function loadMoreGames() {{
       if (isLoading) return;
       if (currentIndex >= filteredGames.length) return;
-      
+
       isLoading = true;
-      
+
       // Show loading indicator
       const loadingDiv = document.createElement('div');
       loadingDiv.className = 'loading-indicator';
       loadingDiv.id = 'loading-indicator';
       loadingDiv.innerHTML = '<div class="loading-spinner"></div><div>Loading more games...</div>';
       resultsContainer.appendChild(loadingDiv);
-      
+
       // Use setTimeout to avoid blocking UI
       setTimeout(() => {{
         const endIndex = Math.min(currentIndex + ITEMS_PER_PAGE, filteredGames.length);
         const fragment = document.createDocumentFragment();
-        
+
         for (let i = currentIndex; i < endIndex; i++) {{
           const card = createGameCard(filteredGames[i], i);
           fragment.appendChild(card);
         }}
-        
+
         // Remove loading indicator
         const loadingElem = document.getElementById('loading-indicator');
         if (loadingElem) loadingElem.remove();
-        
+
         resultsContainer.appendChild(fragment);
         currentIndex = endIndex;
         isLoading = false;
-        
+
         // Update results count
         updateResultsCount();
       }}, 50);
     }}
-    
+
     // Update results count display
     function updateResultsCount() {{
       if (searchTerm) {{
@@ -418,26 +426,46 @@ def generate_html(games):
         resultsCount.textContent = ``;
       }}
     }}
-    
+
     // Filter games based on search term
     function filterGames() {{
       const term = searchInput.value.toLowerCase().trim();
       searchTerm = term;
-      
+
       if (!term) {{
         filteredGames = [...allGames];
       }} else {{
-        filteredGames = allGames.filter(game => 
+        filteredGames = allGames.filter(game =>
           game.title.toLowerCase().includes(term)
         );
       }}
-      
+
       // Reset and reload
       currentIndex = 0;
       resultsContainer.innerHTML = '';
       loadMoreGames();
     }}
-    
+
+    // Sync ?search= URL parameter into the search bar on load
+    function applySearchFromUrl() {{
+      const params = new URLSearchParams(window.location.search);
+      const initialSearch = params.get('search');
+      if (initialSearch && initialSearch.trim() !== '') {{
+        searchInput.value = initialSearch;
+        filterGames();
+        return true;
+      }}
+      return false;
+    }}
+
+    function clearSearchParamFromUrl() {{
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('search')) {{
+        url.searchParams.delete('search');
+        history.replaceState(null, '', url.toString());
+      }}
+    }}
+
     // Infinite scroll detection
     function handleScroll() {{
       // Show/hide scroll to top button
@@ -446,16 +474,16 @@ def generate_html(games):
       }} else {{
         scrollTopBtn.style.display = 'none';
       }}
-      
+
       // Load more when near bottom
       const scrollPosition = window.innerHeight + window.scrollY;
       const threshold = document.body.offsetHeight - 500;
-      
+
       if (scrollPosition >= threshold && !isLoading && currentIndex < filteredGames.length) {{
         loadMoreGames();
       }}
     }}
-    
+
     // Scroll to top
     function scrollToTop() {{
       window.scrollTo({{
@@ -463,15 +491,15 @@ def generate_html(games):
         behavior: 'smooth'
       }});
     }}
-    
+
     // Event listeners
     searchInput.addEventListener('input', () => {{
       filterGames();
     }});
-    
+
     window.addEventListener('scroll', handleScroll);
     scrollTopBtn.addEventListener('click', scrollToTop);
-    
+
     // Keyboard shortcut
     document.addEventListener('keydown', function(e) {{
       if (e.key === '/' && document.activeElement !== searchInput) {{
@@ -480,14 +508,17 @@ def generate_html(games):
       }}
       if (e.key === 'Escape' && document.activeElement === searchInput) {{
         searchInput.value = '';
+        clearSearchParamFromUrl();
         filterGames();
         searchInput.blur();
       }}
     }});
-    
-    // Initial load
-    loadMoreGames();
-    
+
+    // Initial load (?search= takes priority if present)
+    if (!applySearchFromUrl()) {{
+      loadMoreGames();
+    }}
+
     // Add stats in console
     console.log(`🎮 Loaded {total_games} games, ${{with_covers}} with covers`);
   </script>
@@ -498,20 +529,21 @@ def generate_html(games):
 
     return html
 
+
 def main():
     print("🎮 PC Games Grid Generator - OPTIMIZED for 16K+ games")
     print("=" * 60)
-    
+
     games = load_games_data()
     if not games:
         return
-    
+
     print("🔄 Generating optimized grid website with virtual scrolling...")
     html_content = generate_html(games)
-    
-    with open(OUTPUT_HTML, 'w', encoding='utf-8') as f:
+
+    with open(OUTPUT_HTML, "w", encoding="utf-8") as f:
         f.write(html_content)
-    
+
     file_size = os.path.getsize(OUTPUT_HTML) / (1024 * 1024)
     print(f"✅ Website generated: {OUTPUT_HTML} ({file_size:.2f} MB)")
     print(f"\n📊 Statistics:")
@@ -523,6 +555,7 @@ def main():
     print(f"   - Progressive rendering")
     print(f"   - Search doesn't require page reload")
     print(f"\n🔗 Each game has its own unique search URL!")
+
 
 if __name__ == "__main__":
     main()
