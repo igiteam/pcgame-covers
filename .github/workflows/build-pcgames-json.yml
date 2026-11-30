@@ -68,6 +68,7 @@ jobs:
         id: matcher
         env:
           MOBY_API_KEY: ${{ secrets.MOBY_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
           SOURCE_URL: ${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}
           BATCH_SIZE: ${{ github.event.inputs.batch_size || '0' }}
           MAX_MINUTES: ${{ github.event.inputs.max_minutes || '28' }}
@@ -232,6 +233,20 @@ jobs:
                           checked.add(val)
               return checked
 
+          def trigger_website_generator():
+              if not os.environ.get("GH_TOKEN"):
+                  return
+              res = subprocess.run(
+                  ["gh", "workflow", "run", "generate-covers.yml", "--ref", "main"],
+                  capture_output=True,
+                  text=True,
+                  check=False,
+              )
+              if res.returncode == 0:
+                  print("[trigger] Dispatched generate-covers.yml on main.", flush=True)
+              else:
+                  print(f"[trigger] Could not dispatch generate-covers.yml: {(res.stderr or res.stdout).strip()}", flush=True)
+
           def save_and_push(full_list: list, checked_set: set, label: str):
               matched_titles = []
               missing_titles = []
@@ -288,6 +303,7 @@ jobs:
                   f"[{label}] Pushed pcgames.json — matched: {len(matched_titles)}, missing: {len(missing_titles)}, checked: {len(checked_set)}.",
                   flush=True,
               )
+              trigger_website_generator()
 
           # 1. Load catalog & checked progress
           loaded_games = try_load_local_json("pcgames.json")
