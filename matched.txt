@@ -376,6 +376,7 @@ Agent Hugo: RoboRumble
 Agent Hugo: Operation Lemoon Twist
 Agent Hugo: Hula Holiday
 Agent Intercept
+Agent Roy: Zombie Hunt
 Agent Walker: Secret Journey
 Agents of Mayhem
 Ages of Mages: The last keeper
@@ -384,13 +385,17 @@ Aggressors: Ancient Rome
 Agharta
 AGON: The Lost Sword of Toledo
 Agony
+Agrar Simulator 2012
 Agricultural Simulator 2011
 Agricultural Simulator 2012
 Agricultural Simulator 2013
 Aground
+Ägyptens Geheimnisse
 AI: The Somnium Files
 AI: THE SOMNIUM FILES - nirvanA Initiative
 AI LIMIT
+AI War 2
+AI Wars: Fleet Command
 Air Assault Task Force
 Air Brawl
 Air Conflicts
@@ -400,15 +405,20 @@ Air Conflicts: Vietnam
 Air Hockey
 Air Missions: HIND
 Air Raid
+Air Strike 2 3D: Gulf Thunder
 Air Twister
 Airborne Assault
 Airborne Empire
+Airborn Hero
 Airborne Troops
 Aircraft Carrier Survival
 Aircraft Evolution
+Airfix DogFighter
 AIRHEART: Tales of Broken Wings
+Airline '69: Return to Casablanca
 Airline 69 II: Krasser's Revenge
 Airport CEO
+Airport Firefighters: The Simulation
 Airport Inc.
 Airport Simulator 2014
 Airport Tycoon 2
@@ -425,6 +435,7 @@ Airport Simulator 3
 AirportSim
 Airship: Kingdoms Adrift
 AirStrike 2
+AirStrike 2: Gulf War
 AirStrike 3D
 AirXonix
 Aka
