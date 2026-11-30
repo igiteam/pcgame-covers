@@ -15,6 +15,10 @@ on:
         description: 'Max missing-cover titles to query per run (0 = all remaining)'
         required: false
         default: '1500'
+      save_every:
+        description: 'Commit and push pcgames.json to GitHub every N queries'
+        required: false
+        default: '100'
       sleep_seconds:
         description: 'Delay between MobyGames API calls in seconds'
         required: false
@@ -40,17 +44,22 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Match PC games against MobyGames API
+      - name: Match PC games against MobyGames API (with live incremental saves)
         env:
           MOBY_API_KEY: ${{ secrets.MOBY_API_KEY }}
           SOURCE_URL: ${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}
           BATCH_SIZE: ${{ github.event.inputs.batch_size || '1500' }}
+          SAVE_EVERY: ${{ github.event.inputs.save_every || '100' }}
           SLEEP_SECONDS: ${{ github.event.inputs.sleep_seconds || '1.1' }}
         run: |
-          python3 - <<'EOF'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          python3 -u - <<'EOF'
           import json
           import os
           import re
+          import subprocess
           import time
           import urllib.error
           import urllib.request
@@ -63,6 +72,7 @@ jobs:
           default_raw_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json"
           source = (os.environ.get("SOURCE_URL") or default_raw_url).strip()
           batch_size = int(os.environ.get("BATCH_SIZE", "1500") or "0")
+          save_every = int(os.environ.get("SAVE_EVERY", "100") or "100")
           sleep_sec = float(os.environ.get("SLEEP_SECONDS", "1.1") or "1.0")
           placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
 
@@ -79,7 +89,7 @@ jobs:
                   except urllib.error.HTTPError as exc:
                       if exc.code == 429 or exc.code >= 500:
                           wait = (2 ** attempt) + 1
-                          print(f"HTTP {exc.code} — backing off {wait}s...")
+                          print(f"HTTP {exc.code} — backing off {wait}s...", flush=True)
                           time.sleep(wait)
                           continue
                       raise
@@ -91,20 +101,14 @@ jobs:
               with open(path, "r", encoding="utf-8", errors="replace") as f:
                   raw = f.read()
               stripped = raw.lstrip()
-              if not stripped:
-                  print(f"Warning: {path} is empty.")
-                  return None
-              if stripped.startswith("version https://git-lfs.github.com"):
-                  print(f"Warning: {path} is a Git LFS pointer, not raw JSON.")
+              if not stripped or stripped.startswith("version https://git-lfs.github.com"):
                   return None
               try:
                   parsed = json.loads(stripped)
-              except Exception as exc:
-                  print(f"Warning: {path} is invalid JSON ({exc}).")
+              except Exception:
                   return None
               if isinstance(parsed, list) and len(parsed) > 0:
                   return parsed
-              print(f"Warning: {path} JSON is not a non-empty list.")
               return None
 
           def norm_title(s: str) -> str:
@@ -114,19 +118,61 @@ jobs:
               url = str(item.get("cover_url") or "").strip()
               return bool(url) and url != placeholder_url and url.startswith(("http://", "https://"))
 
-          # 1. Resume from valid local pcgames.json; else try local source; else fetch raw URL
+          def save_and_push(games_list: list, label: str):
+              missing_titles = []
+              seen_missing = set()
+              total_with_covers = 0
+
+              for it in games_list:
+                  if not isinstance(it, dict):
+                      continue
+                  if has_real_cover(it):
+                      total_with_covers += 1
+                  else:
+                      t = str(it.get("title") or "").strip()
+                      if t and t.lower() not in seen_missing:
+                          seen_missing.add(t.lower())
+                          missing_titles.append(t)
+
+              with open("pcgames.json", "w", encoding="utf-8") as f:
+                  json.dump(games_list, f, indent=2, ensure_ascii=False)
+
+              with open("missing-covers.txt", "w", encoding="utf-8") as f:
+                  if missing_titles:
+                      f.write("\n".join(missing_titles) + "\n")
+
+              subprocess.run(["git", "add", "pcgames.json", "missing-covers.txt"], check=True)
+              diff_check = subprocess.run(["git", "diff", "--staged", "--quiet"])
+              if diff_check.returncode == 0:
+                  print(f"[{label}] No changes to push.", flush=True)
+                  return
+
+              msg = f"Update pcgames.json ({total_with_covers}/{len(games_list)} covers) [{label}]"
+              subprocess.run(["git", "commit", "-m", msg], check=True)
+              subprocess.run(["git", "fetch", "origin", "main"], check=True)
+              rebase = subprocess.run(["git", "rebase", "origin/main"])
+              if rebase.returncode != 0:
+                  subprocess.run(["git", "checkout", "--ours", "--", "pcgames.json", "missing-covers.txt"])
+                  subprocess.run(["git", "add", "pcgames.json", "missing-covers.txt"], check=True)
+                  subprocess.run(["git", "rebase", "--continue"], check=True)
+              subprocess.run(["git", "push", "origin", "main"], check=True)
+              print(
+                  f"[{label}] Pushed pcgames.json — {total_with_covers}/{len(games_list)} with covers, "
+                  f"{len(missing_titles)} missing.",
+                  flush=True,
+              )
+
+          # 1. Load catalog
           games = try_load_local_json("pcgames.json")
           if games is not None:
-              print(f"Resuming from local pcgames.json ({len(games)} items)")
+              print(f"Resuming from local pcgames.json ({len(games)} items)", flush=True)
           else:
               if not source.startswith(("http://", "https://")):
                   games = try_load_local_json(source)
-                  if games is not None:
-                      print(f"Loaded local source catalog {source} ({len(games)} items)")
               if games is None:
                   url_to_fetch = source if source.startswith(("http://", "https://")) else default_raw_url
                   games = fetch_json(url_to_fetch)
-                  print(f"Fetched catalog from {url_to_fetch} ({len(games)} items)")
+                  print(f"Fetched catalog from {url_to_fetch} ({len(games)} items)", flush=True)
 
           if not isinstance(games, list):
               raise ValueError("Expected top-level JSON array of game objects.")
@@ -142,6 +188,7 @@ jobs:
                   pc_platform_id = p.get("platform_id")
                   if pname == "pc":
                       break
+          print(f"Resolved PC platform_id={pc_platform_id}", flush=True)
 
           def extract_cover(game_obj: dict) -> str:
               covers = game_obj.get("covers") or game_obj.get("sample_cover") or []
@@ -184,7 +231,7 @@ jobs:
               picked = exact[0] if exact else results[0]
               return extract_cover(picked)
 
-          # 3. Process missing covers up to BATCH_SIZE
+          # 3. Process missing covers with live output and incremental git pushes
           processed_this_run = 0
           matched_this_run = 0
 
@@ -202,62 +249,22 @@ jobs:
                   continue
 
               found_cover = search_moby_cover(title)
+              processed_this_run += 1
+
               if found_cover:
                   item["cover_url"] = found_cover
                   matched_this_run += 1
+                  print(f"[{processed_this_run}] {title} -> MATCHED: {found_cover}", flush=True)
               else:
                   item["cover_url"] = placeholder_url
+                  print(f"[{processed_this_run}] {title} -> no cover", flush=True)
 
-              processed_this_run += 1
+              if save_every > 0 and processed_this_run % save_every == 0:
+                  save_and_push(games, f"checkpoint {processed_this_run}")
+
               if sleep_sec > 0:
                   time.sleep(sleep_sec)
 
-          # 4. Collect remaining missing titles and write outputs
-          missing_titles = []
-          seen_missing = set()
-          total_with_covers = 0
-
-          for item in games:
-              if not isinstance(item, dict):
-                  continue
-              if has_real_cover(item):
-                  total_with_covers += 1
-              else:
-                  t = str(item.get("title") or "").strip()
-                  if t and t.lower() not in seen_missing:
-                      seen_missing.add(t.lower())
-                      missing_titles.append(t)
-
-          with open("pcgames.json", "w", encoding="utf-8") as f:
-              json.dump(games, f, indent=2, ensure_ascii=False)
-
-          with open("missing-covers.txt", "w", encoding="utf-8") as f:
-              if missing_titles:
-                  f.write("\n".join(missing_titles) + "\n")
-
-          print(
-              f"Queried {processed_this_run} missing titles ({matched_this_run} newly matched). "
-              f"Total: {len(games)} games, {total_with_covers} with covers, "
-              f"{len(missing_titles)} without covers."
-          )
+          # 4. Final save & push at end of batch
+          save_and_push(games, f"batch complete ({processed_this_run} queried, {matched_this_run} matched)")
           EOF
-
-      - name: Commit updated pcgames.json and missing-covers.txt
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pcgames.json missing-covers.txt
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git commit -m "Update pcgames.json and missing-covers.txt"
-
-          git fetch origin main
-          if ! git rebase origin/main; then
-            git checkout --ours -- pcgames.json missing-covers.txt 2>/dev/null || true
-            git add pcgames.json missing-covers.txt
-            git rebase --continue
-          fi
-
-          git push origin main
