@@ -14,15 +14,15 @@ on:
       batch_size:
         description: 'Max missing-cover titles to query per run (0 = all remaining)'
         required: false
-        default: '1500'
+        default: '300'
       save_every:
         description: 'Commit and push pcgames.json to GitHub every N queries'
         required: false
-        default: '100'
+        default: '50'
       sleep_seconds:
         description: 'Delay between MobyGames API calls in seconds'
         required: false
-        default: '1.1'
+        default: '1.5'
 
 permissions:
   contents: write
@@ -44,13 +44,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Match PC games against MobyGames API (with live incremental saves)
+      - name: Match PC games against MobyGames API v2
         env:
           MOBY_API_KEY: ${{ secrets.MOBY_API_KEY }}
           SOURCE_URL: ${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}
-          BATCH_SIZE: ${{ github.event.inputs.batch_size || '1500' }}
-          SAVE_EVERY: ${{ github.event.inputs.save_every || '100' }}
-          SLEEP_SECONDS: ${{ github.event.inputs.sleep_seconds || '1.1' }}
+          BATCH_SIZE: ${{ github.event.inputs.batch_size || '300' }}
+          SAVE_EVERY: ${{ github.event.inputs.save_every || '50' }}
+          SLEEP_SECONDS: ${{ github.event.inputs.sleep_seconds || '1.5' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -71,28 +71,54 @@ jobs:
 
           default_raw_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json"
           source = (os.environ.get("SOURCE_URL") or default_raw_url).strip()
-          batch_size = int(os.environ.get("BATCH_SIZE", "1500") or "0")
-          save_every = int(os.environ.get("SAVE_EVERY", "100") or "100")
-          sleep_sec = float(os.environ.get("SLEEP_SECONDS", "1.1") or "1.0")
+          batch_size = int(os.environ.get("BATCH_SIZE", "300") or "0")
+          save_every = int(os.environ.get("SAVE_EVERY", "50") or "50")
+          sleep_sec = float(os.environ.get("SLEEP_SECONDS", "1.5") or "1.5")
           placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
+          pc_platform_id = 3
 
-          def fetch_json(url: str, retries: int = 4):
+          class RateLimitExhausted(Exception):
+              pass
+
+          def parse_retry_after(exc: urllib.error.HTTPError) -> float:
+              if not exc.headers:
+                  return 0.0
+              raw_val = (exc.headers.get("Retry-After") or "").strip()
+              if not raw_val:
+                  return 0.0
+              try:
+                  return max(0.0, float(raw_val))
+              except ValueError:
+                  return 0.0
+
+          def fetch_json(url: str, retries: int = 3):
               headers = {
                   "Accept": "application/json",
-                  "User-Agent": "igiteam-pcgames-matcher/1.0",
+                  "User-Agent": "igiteam-pcgames-matcher/2.0",
               }
+              fallback_waits = [3.0, 8.0, 15.0]
+              saw_429 = False
               for attempt in range(retries):
                   req = urllib.request.Request(url, headers=headers)
                   try:
                       with urllib.request.urlopen(req, timeout=60) as resp:
                           return json.loads(resp.read().decode("utf-8"))
                   except urllib.error.HTTPError as exc:
-                      if exc.code == 429 or exc.code >= 500:
-                          wait = (2 ** attempt) + 1
-                          print(f"HTTP {exc.code} — backing off {wait}s...", flush=True)
+                      if exc.code == 429:
+                          saw_429 = True
+                          retry_after = parse_retry_after(exc)
+                          wait = retry_after if retry_after > 0 else fallback_waits[min(attempt, len(fallback_waits) - 1)]
+                          print(f"HTTP 429 — backing off {wait:.1f}s (attempt {attempt + 1}/{retries})...", flush=True)
+                          time.sleep(wait)
+                          continue
+                      if exc.code >= 500:
+                          wait = fallback_waits[min(attempt, len(fallback_waits) - 1)]
+                          print(f"HTTP {exc.code} — backing off {wait:.1f}s (attempt {attempt + 1}/{retries})...", flush=True)
                           time.sleep(wait)
                           continue
                       raise
+              if saw_429:
+                  raise RateLimitExhausted("MobyGames rate limit still active after retries.")
               raise RuntimeError(f"Failed after {retries} retries: {url}")
 
           def try_load_local_json(path: str):
@@ -113,6 +139,23 @@ jobs:
 
           def norm_title(s: str) -> str:
               return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+          def build_query_variants(title: str) -> list:
+              variants = []
+              seen = set()
+
+              def add(q: str):
+                  q = re.sub(r"\s+", " ", q).strip()
+                  if q and q.lower() not in seen:
+                      seen.add(q.lower())
+                      variants.append(q)
+
+              add(title)
+              stripped_syms = re.sub(r"^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$", "", title)
+              add(stripped_syms)
+              alnum_only = re.sub(r"[^a-zA-Z0-9\s]+", " ", title)
+              add(alnum_only)
+              return variants
 
           def has_real_cover(item: dict) -> bool:
               url = str(item.get("cover_url") or "").strip()
@@ -177,63 +220,68 @@ jobs:
           if not isinstance(games, list):
               raise ValueError("Expected top-level JSON array of game objects.")
 
-          # 2. Resolve PC platform ID once
-          platforms_data = fetch_json(
-              "https://api.mobygames.com/v2/platforms?" + urlencode({"api_key": api_key})
-          )
-          pc_platform_id = None
-          for p in platforms_data.get("platforms", []):
-              pname = str(p.get("platform_name", "")).lower()
-              if pname == "pc" or "pc" in pname or pname in {"windows", "dos"}:
-                  pc_platform_id = p.get("platform_id")
-                  if pname == "pc":
-                      break
-          print(f"Resolved PC platform_id={pc_platform_id}", flush=True)
-
-          def extract_cover(game_obj: dict) -> str:
-              covers = game_obj.get("covers") or game_obj.get("sample_cover") or []
-              if isinstance(covers, dict):
-                  covers = [covers]
-              for entry in covers:
-                  if not isinstance(entry, dict):
-                      continue
-                  for key in ("image", "url", "cover_url", "thumbnail_image"):
-                      val = entry.get(key)
-                      if isinstance(val, str) and val.startswith("http"):
-                          return val
-                  for sub in entry.values():
-                      if isinstance(sub, list):
-                          for s in sub:
-                              if isinstance(s, dict):
-                                  for k in ("image", "url", "cover_url"):
-                                      if isinstance(s.get(k), str) and s[k].startswith("http"):
-                                          return s[k]
-              return ""
-
-          def search_moby_cover(title: str) -> str:
-              params = {
-                  "title": title,
-                  "limit": 5,
-                  "offset": 0,
-                  "include": "id,title,covers",
-                  "api_key": api_key,
-              }
-              if pc_platform_id is not None:
-                  params["platform"] = pc_platform_id
-
-              data = fetch_json("https://api.mobygames.com/v2/games?" + urlencode(params))
-              results = data.get("games") or data.get("results") or []
-              if not results:
+          # 2. Extract cover URL from MobyGames v2 covers[].images[]
+          def extract_cover_from_v2(game_obj: dict) -> str:
+              groups = game_obj.get("covers")
+              if not isinstance(groups, list):
                   return ""
 
+              candidates = []
+              for grp in groups:
+                  if not isinstance(grp, dict):
+                      continue
+                  images = grp.get("images")
+                  if not isinstance(images, list):
+                      continue
+                  for img in images:
+                      if not isinstance(img, dict):
+                          continue
+                      for key in ("original_url", "image_url", "thumbnail_url"):
+                          val = img.get(key)
+                          if isinstance(val, str) and val.startswith(("http://", "https://")):
+                              candidates.append(val)
+                              break
+
+              return candidates[0] if candidates else ""
+
+          def query_moby_v2(query_title: str) -> list:
+              params = {
+                  "include": "id,title,covers",
+                  "limit": 10,
+                  "offset": 0,
+                  "platform": pc_platform_id,
+                  "title": query_title,
+                  "api_key": api_key,
+              }
+              url = "https://api.mobygames.com/v2/games?" + urlencode(params)
+              data = fetch_json(url)
+              return data.get("games") or []
+
+          def search_moby_cover(title: str) -> str:
               target_norm = norm_title(title)
-              exact = [g for g in results if norm_title(str(g.get("title", ""))) == target_norm]
-              picked = exact[0] if exact else results[0]
-              return extract_cover(picked)
+
+              for idx, q_title in enumerate(build_query_variants(title)):
+                  if idx > 0 and sleep_sec > 0:
+                      time.sleep(sleep_sec)
+
+                  results = query_moby_v2(q_title)
+                  if not results:
+                      continue
+
+                  exact = [g for g in results if norm_title(str(g.get("title", ""))) == target_norm]
+                  ordered = exact + [g for g in results if g not in exact]
+
+                  for cand in ordered:
+                      cover = extract_cover_from_v2(cand)
+                      if cover:
+                          return cover
+
+              return ""
 
           # 3. Process missing covers with live output and incremental git pushes
           processed_this_run = 0
           matched_this_run = 0
+          stopped_by_429 = False
 
           for item in games:
               if not isinstance(item, dict):
@@ -248,7 +296,14 @@ jobs:
               if not title:
                   continue
 
-              found_cover = search_moby_cover(title)
+              try:
+                  found_cover = search_moby_cover(title)
+              except RateLimitExhausted:
+                  print("Rate limit active — pausing 15s and saving progress...", flush=True)
+                  time.sleep(15)
+                  stopped_by_429 = True
+                  break
+
               processed_this_run += 1
 
               if found_cover:
@@ -265,6 +320,7 @@ jobs:
               if sleep_sec > 0:
                   time.sleep(sleep_sec)
 
-          # 4. Final save & push at end of batch
-          save_and_push(games, f"batch complete ({processed_this_run} queried, {matched_this_run} matched)")
+          # 4. Save & push progress at end of run
+          status_tag = "rate-limited pause" if stopped_by_429 else "batch complete"
+          save_and_push(games, f"{status_tag} ({processed_this_run} queried, {matched_this_run} matched)")
           EOF
