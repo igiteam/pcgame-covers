@@ -477,21 +477,6 @@ Elitserien & SM Liiga 2001
 Elven Rivers 3: Sky Realm
 Empire Chess
 Empire of Angels 4
-Empyreal
-Empyrion: Galactic Survival
-En Garde!
-Enchanted Kingdom: Fog of Rivershire
-Enchanted Kingdom: Master of Riddles
-Enchanted Kingdom: The Fiend of Darkness
-Enchanted Kingdom: The Secret of the Golden Lamp
-Enchanted Kingdom: Frost Curse
-Enchanted Kingdom: Arcadian Backwoods
-Enchanted Portals
-Enclave
-Encode
-End of Edge
-End Of The Mine
-End of Twilight
 End State
 ENDER LILIES: Quietus of the Knights
 ENDER MAGNOLIA: Bloom in the Mist
@@ -520,6 +505,7 @@ Enemy Territory: Quake Wars
 Energy Cycle
 Enforcer: Police Crime Action
 Encased: A Sci-Fi Post-Apocalyptic RPG
+Enchanted Kingdom: Fog of Rivershire
 Enigma of Fear
 Enigma: Rise of Tide
 Enigmatis: The Mists of Ravenwood
