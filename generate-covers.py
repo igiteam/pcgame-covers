@@ -61,7 +61,7 @@ def generate_html(games):
         slug = re.sub(r"-+", "-", slug)
         # Remove leading/trailing hyphens
         slug = slug.strip("-")
-        game["search_url"] = f"https://meyt.macosxjs.com/search/{slug}%20pc"
+        game["search_url"] = f"https://meyt.macosxjs.com/search/{slug}%20game%20pc"
 
     # Convert games data to JSON for JavaScript
     games_json = json.dumps(games, ensure_ascii=False)
