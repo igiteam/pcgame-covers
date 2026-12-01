@@ -4196,6 +4196,7 @@ empyre: lords of the sea gates
 empyreal
 empyrion: galactic survival
 en garde!
+encased: a sci-fi post-apocalyptic rpg
 enchanted kingdom: arcadian backwoods
 enchanted kingdom: fog of rivershire
 enchanted kingdom: frost curse
@@ -4223,5 +4224,18 @@ endless sky
 endless space
 endless space 2
 endless space: disharmony
+endless voyage
+endocrisis
+endwar
+endzone 2
+endzone: a world apart
+enemy
+enemy front
+enemy mind
+enemy remains
+enemy territory: quake wars
+energy cycle
+enforcer: police crime action
+enigma of fear
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
