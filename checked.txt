@@ -2464,8 +2464,23 @@ commandos: origins
 common'hood
 company of crime
 company of heroes
+company of heroes 2
+company of heroes 3
+company of heroes: eastern front
 company of heroes: opposing fronts
 company of heroes: tales of valor
+conan
+conan exiles
+conan unconquered
+conarium
+concealed intent
+conception plus: maidens of the twelve stars
+conclusion
+concrete jungle
+concursion
+condemned: criminal origins
+conflict desert storm
+conflict: denied ops
 cronos: the new dawn
 destiny hunter
 ~azur ring~ virgin and slave's phylacterie
