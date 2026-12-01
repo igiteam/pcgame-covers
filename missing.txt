@@ -758,21 +758,8 @@ Icewind Dale 2
 Iggy's Egg Adventure
 Igrzyska Zimowe 2009
 IGT Slots & Video Poker 2003
-Illusion: A Tale of the Mind
 Illusion Field
-Illusoria
-illWill
 I'm Titanium
-Image
-Imagine Earth
-Imaginator
-Imbroglio
-Immortal Cities: Children of the Nile
-Immortal Darkness: Curse of The Pale King
-Immortal Defense
-Immortal Legacy: The Jade Cipher
-Immortal Life
-Immortal Planet
 Immortal Realms: Vampire Wars
 Immortal Redneck
 Immortal: Unchained
@@ -978,6 +965,7 @@ Invisible
 Invisible Inc.
 Invisible Mind
 Inzoi
+Imbroglio
 iO
 Ion Assault
 Ion Fury
