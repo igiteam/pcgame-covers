@@ -704,17 +704,6 @@ Hinterhalt
 Hinterhalt 2
 Hinterhalt 3
 HitBox
-Hitman
-Hitman 2
-Hitman Contracts
-Hitman: Blood Money
-Hitman: Sniper Challenge
-Hitman: Absolution
-Hitman GO: Definitive Edition
-HITMAN (2016)
-HITMAN 2 (2018)
-HITMAN 3
-Hitomi
 Hive
 HIVE [2020]
 Hive Jump
