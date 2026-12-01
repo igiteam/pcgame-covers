@@ -86,10 +86,16 @@ def generate_html(games):
   <style>
     :root {{
       --zoom: 1;
+      color-scheme: dark;
     }}
 
     *, *::before, *::after {{
       box-sizing: border-box;
+    }}
+
+    html {{
+      scrollbar-width: thin;
+      scrollbar-color: #1a1a1a #000000;
     }}
 
     html, body {{
@@ -99,16 +105,88 @@ def generate_html(games):
       background-color: #1a1a1a;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       margin: 0;
-      padding: 4px 14px calc(64px + env(safe-area-inset-bottom, 0px)) 14px;
+      padding: 0 0 calc(64px + env(safe-area-inset-bottom, 0px)) 0;
       overflow-x: hidden;
     }}
 
+    ::-webkit-scrollbar {{
+      width: 10px;
+      height: 10px;
+    }}
+
+    ::-webkit-scrollbar-track {{
+      background: #000000;
+    }}
+
+    ::-webkit-scrollbar-thumb {{
+      background: #1a1a1a;
+      border-radius: 6px;
+      border: 1px solid #000000;
+    }}
+
+    ::-webkit-scrollbar-thumb:hover {{
+      background: #2b2b2b;
+    }}
+
+    /* Separate top bar with 4px top/bottom and 10px left/right margins */
+    #saved-search-container {{
+      position: sticky;
+      top: 4px;
+      z-index: 1000;
+      background-color: #1a1a1a;
+      margin: 4px 10px;
+      padding: 0;
+      width: auto;
+    }}
+
+    #saved-search-input {{
+      padding: 10px;
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #555;
+      border-radius: 4px;
+      background: #444;
+      color: white;
+      flex: 1;
+      font-size: 16px;
+    }}
+
+    .search-row {{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }}
+
+    .icon {{
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }}
+
+    #saved-search-input::placeholder {{
+      color: #aaa;
+    }}
+
+    #saved-results-count {{
+      color: white;
+      font-size: 14px;
+      text-align: center;
+      margin-top: 5px;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }}
+
+    /* Separate grid container below top bar */
     #results {{
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(calc(200px * var(--zoom)), 1fr));
       gap: calc(10px * var(--zoom));
       max-width: 1400px;
-      margin: 4px auto 0 auto;
+      margin: 4px auto 0;
+      padding: 0 14px;
       background-color: #1a1a1a;
       position: relative;
       z-index: 1;
@@ -162,15 +240,17 @@ def generate_html(games):
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: opacity 0.3s;
+      display: block;
+      transition: opacity 0.25s;
+    }}
+
+    .title-card-image-container img.error {{
+      opacity: 0.25;
     }}
 
     .title-card-image-container .fallback-title {{
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -178,7 +258,7 @@ def generate_html(games):
       padding: 10px;
       box-sizing: border-box;
       background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
-      color: #888;
+      color: #ddd;
       font-size: clamp(11px, calc(14px * var(--zoom)), 18px);
       font-weight: 500;
       word-break: break-word;
@@ -213,56 +293,6 @@ def generate_html(games):
 
     small {{
       font-size: clamp(10px, calc(12px * var(--zoom)), 15px);
-    }}
-
-    /* Search container */
-    #saved-search-container {{
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background-color: #1a1a1a;
-      padding: 10px 0;
-      margin-bottom: 10px;
-    }}
-
-    #saved-search-input {{
-      padding: 10px;
-      width: 100%;
-      min-width: 0;
-      border: 1px solid #555;
-      border-radius: 4px;
-      background: #444;
-      color: white;
-      flex: 1;
-      font-size: 16px;
-    }}
-
-    .search-row {{
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }}
-
-    .icon {{
-      width: 34px;
-      height: 34px;
-      border-radius: 4px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }}
-
-    #saved-search-input::placeholder {{
-      color: #aaa;
-    }}
-
-    #saved-results-count {{
-      color: white;
-      font-size: 14px;
-      text-align: center;
-      margin-top: 5px;
-      margin-bottom: 0;
-      padding-bottom: 0;
     }}
 
     /* Loading indicator */
@@ -371,8 +401,8 @@ def generate_html(games):
     }}
 
     @media (max-width: 560px) {{
-      html, body {{
-        padding: 4px 8px calc(62px + env(safe-area-inset-bottom, 0px)) 8px;
+      #results {{
+        padding: 0 8px;
       }}
       #zoom-slider {{
         width: 84px;
@@ -393,11 +423,11 @@ def generate_html(games):
   <div id="saved-search-container">
     <div class="search-row">
       <img src="https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/gcw_logo_icon.png" class="icon" alt="GCW logo">
-      <input type="text" id="saved-search-input" placeholder="Search {total_games} games... (Press '/' to focus)">
-      <a href="https://www.ebay.co.uk/sch/i.html?_nkw=pc+mouse" target="_blank">
+      <input type="text" id="saved-search-input" placeholder="Search {total_games} games... (Press '/' to focus)" autocomplete="off">
+      <a href="https://www.ebay.co.uk/sch/i.html?_nkw=pc+mouse" target="_blank" rel="noopener noreferrer">
         <img src="https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcmouse.png" class="icon" alt="PC">
       </a>
-      <a href="https://igiteam.github.io/pczonemagazines" target="_blank">
+      <a href="https://igiteam.github.io/pczonemagazines" target="_blank" rel="noopener noreferrer">
         <img src="https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pczone-magazine.png" class="icon" alt="PC Magazine">
       </a>
     </div>
@@ -496,6 +526,7 @@ def generate_html(games):
               <img
                 src="${{coverUrl}}"
                 loading="lazy"
+                decoding="async"
                 title="${{title}}"
                 onerror="handleImageError(this)">
               <div class="fallback-title" style="display: ${{titleDisplay}};">${{title}}</div>
@@ -514,6 +545,7 @@ def generate_html(games):
     window.handleImageError = function(img) {{
       if (!img.dataset.fallbackApplied) {{
         img.dataset.fallbackApplied = '1';
+        img.classList.add('error');
         if (img.src !== PLACEHOLDER_IMAGE) {{
           img.src = PLACEHOLDER_IMAGE;
         }}
