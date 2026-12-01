@@ -127,12 +127,12 @@ jobs:
               except ValueError:
                   return 0.0
 
-          def fetch_json(url: str, retries: int = 3):
+          def fetch_json(url: str, retries: int = 4):
               headers = {
                   "Accept": "application/json",
-                  "User-Agent": "igiteam-pcgames-matcher/4.3",
+                  "User-Agent": "igiteam-pcgames-matcher/4.4",
               }
-              fallback_waits = [15.0, 30.0, 60.0]
+              fallback_waits = [10.0, 20.0, 40.0, 60.0]
               saw_429 = False
               for attempt in range(retries):
                   if time_exceeded():
@@ -154,6 +154,8 @@ jobs:
                       if exc.code >= 500:
                           wait = fallback_waits[min(attempt, len(fallback_waits) - 1)]
                           print(f"HTTP {exc.code} — backing off {wait:.1f}s (attempt {attempt + 1}/{retries})...", flush=True)
+                          if (time.monotonic() - start_ts + wait) >= max_seconds:
+                              raise RateLimitExhausted("30-minute batch window reached while backing off 5xx.")
                           time.sleep(wait)
                           continue
                       err_body = ""
@@ -162,6 +164,13 @@ jobs:
                       except Exception:
                           pass
                       raise RuntimeError(f"HTTP {exc.code} for {url}: {err_body}") from exc
+                  except (urllib.error.URLError, ConnectionResetError, TimeoutError, OSError) as exc:
+                      wait = fallback_waits[min(attempt, len(fallback_waits) - 1)]
+                      print(f"Network error ({exc}) — retrying in {wait:.1f}s (attempt {attempt + 1}/{retries})...", flush=True)
+                      if (time.monotonic() - start_ts + wait) >= max_seconds:
+                          raise RateLimitExhausted("30-minute batch window reached during network retry.")
+                      time.sleep(wait)
+                      continue
               if saw_429:
                   raise RateLimitExhausted("MobyGames rate limit still active after retries.")
               raise RuntimeError(f"Failed after {retries} retries: {url}")
