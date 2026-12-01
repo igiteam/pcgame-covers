@@ -5264,6 +5264,7 @@ g. vialli's european manager
 g.b.r: special commando unit
 g.i. combat
 g.i. joe: operation blackout
+g.t.r. 2
 g2 fighter
 gabriel knight 3
 gabriel knight: sins of the fathers
@@ -5742,5 +5743,19 @@ ground under
 ground zero: texas - nuclear edition
 grounded
 grounded 2
+grow home
+grow up
+grow: song of the evertree
+grunz
+grupa blyskawicznego reagowania
+gryphon knight epic
+gt legends
+gt-r 400
+gtfo
+gti racing
+gtr evolution
+gtr real racing
+gtr: fia gt racing
+gu jian qi tan
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
