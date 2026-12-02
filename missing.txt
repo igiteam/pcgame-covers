@@ -993,21 +993,6 @@ Moleculous
 MOMIJI FROM PURGATORY
 Monaco What Your's Is Mine
 Monday Starts on Saturday
-Monster Hunter: World
-Monster Hunter Stories
-Monster Hunter Stories 2: Wings of Ruin
-Monster Hunter Stories 3: Twisted Reflection
-Monster Hunter Wilds
-Monster Jam
-Monster Jam Battlegrounds
-Monster Jam: Steel Titans
-Monster Jam: Steel Titans 2
-Monster Jam: Showdown
-Monster High: New Ghoul in School
-Monster Monpiece
-Monster Madness: Battle for Suburbia
-Monster Mop Up
-Monster Prom
 Monster Slayers
 Monster Slayers: Extermination
 Monster Train
@@ -1021,6 +1006,7 @@ Monsters Domain
 Monsters Inc.
 Monsters Inc.: Pinball Panic
 Monsters Inc.: Mikes Monstrous Adv.
+Monster Jam: Steel Titans
 Monsters vs. Aliens
 Monsters' Den: Godfall
 Monstrum
