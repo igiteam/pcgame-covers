@@ -1417,21 +1417,6 @@ Sound Slide
 Space Battle VR
 Space Station Manager
 Space Taxi II
-Space Trucker
-Space Tycoon
-Space Tyrant
-Space Warp
-Space Xonix
-SPACE-FRIGHT
-Spacebase DF-9
-Spacebase Startopia
-SpaceBourne
-SpaceBourne 2
-SPACECOM
-Spaceforce: Rogue Universe
-Spaceforce Captains
-Spaceforce Constellations
-Spaceland
 Spacelines From The Far Out
 SPACEPLAN
 SpaceStation Sim
