@@ -1300,7 +1300,6 @@ Roncalli Circus Tycoon
 Room 54
 RPG Fighter League
 RTL Beachvolleyball
-RTL Racing Team Manager
 RTL Ski Alpine 2005
 RTL Ski Alpin 2006
 RTL Ski Jump 2005
@@ -1308,13 +1307,8 @@ RTL Ski Jump Challenge 2001
 RTL Ski Jump Challenge 2002
 RTL Ski Jump Challenge 2003
 RTL Ski Jump Challenge 2004
-RTL Skispringen 2006
-RTL Ski Jumping 2007
-RTL Winter Games 2007
-RTL Winter Sports 2008
 RTS Commander: Smash the Rebels
 Rubber Ninjas
-Ruckkehr nack Krondor
 Ruffy and the Riverside
 Rugby 2001
 Rugby 2004
