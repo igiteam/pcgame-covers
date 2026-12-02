@@ -9552,6 +9552,7 @@ oxide room 208
 oxygen not included
 ozymandias: bronze age empire sim
 p.a.m.e.l.a.
+pac rush 2
 pac-man and the ghostly adventures
 pac-man museum
 pac-man museum+
@@ -9569,7 +9570,21 @@ pacer
 pacific drive
 pacific fighters
 pacific fighters: banzai
+pacific gunner
 pacific heroes
+pacific liberation force
+pacific storm
+pacific storm: allies
+pacific warriors
+pacify
+pacmania 2
+pacquest
+pacventure
+pagan peak vr
+pagan: absent gods
+pagui
+pahelika: revelations hd
+painkiller
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
 √letter - root letter -
