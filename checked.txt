@@ -9372,11 +9372,26 @@ open country
 open kart
 open season
 openttd
+operation "kyiv"
 operation abyss: new tokyo legacy
 operation air assault 2
 operation alpha zylon
 operation babel: new tokyo legacy
 operation blitzsturm
+operation blockade
+operation covid 19
+operation flashpoint
+operation flashpoint 2
+operation flashpoint: red river
+operation matriarchy
+operation sandstorm
+operation steel tide
+operation thunderstorm
+operation tiger hunt
+operation wolf returns: first mission
+operation wolfsburg
+operational art of war vol. i
+operencia: the stolen sun
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
 √letter - root letter -
