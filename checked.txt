@@ -8723,6 +8723,21 @@ mystery age: the imperial staff
 mystery agency: a vampire's kiss
 mystery case files: black crown
 mystery case files: rewind
+mystery chronicle: one way heroics
+mystery crusaders: resurgence of the templars
+mystery expedition: prisoners of ice
+mystery legends: beauty and the beast
+mystery mine
+mystery mosaics 2
+mystery of the ancients: black dagger
+mystery of the ancients: curse of the black water
+mystery of the ancients: no escape
+mystery of the ancients: the sealed and forgotten
+mystery of the druids
+mystery p.i.: the london caper
+mystery p.i.: the lottery ticket
+mystery tales: art and souls
+mystery trackers: forgotten voices
 m�rchen forest
 m�rchen forest: mylne and the forest
 nosferatu's butler
