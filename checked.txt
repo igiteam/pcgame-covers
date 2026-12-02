@@ -12504,6 +12504,7 @@ star trek: voyager - across the unknown
 star valor
 star vikings
 star waker
+star wars the clone wars: republic heroes
 star wars: battle for naboo
 star wars: battlefront
 star wars: battlefront 2
@@ -12516,6 +12517,20 @@ star wars: galactic battleground
 star wars: gungan frontier
 star wars: jedi knight
 star wars: jedi knight - dark forces ii
+star wars: jedi knight - jedi academy
+star wars: jedi knight 2
+star wars: knights of the old republic
+star wars: knights of the old republic 2
+star wars: monopoly
+star wars: pit droids
+star wars: racer
+star wars: republic commando
+star wars: shadows o/t empire
+star wars: star fighter
+star wars: the force unleashed
+star wars: the force unleashed 2
+star wars: the phantom menace
+star wars: x-wing alliance
 strategic mind: spirit of liberty
 s�bastien loeb rally evo
 ~azur ring~ virgin and slave's phylacterie
