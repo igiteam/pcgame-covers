@@ -10418,6 +10418,21 @@ r-type final 2
 r.a.w.: realms of ancient war
 r.b.i. baseball 15
 r.b.i. baseball 16
+r.b.i. baseball 20
+r.b.i. baseball 21
+r.e.p.o.
+r.i.p.d.
+r.u.s.e
+ra
+ra atari arcade hits
+ra chips
+ra star monkey
+rabbit & steel
+rabbit hole
+rabbit meadow
+rabbit story
+rabi-ribi
+raccoin: coin pusher roguelike
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
 √letter - root letter -
