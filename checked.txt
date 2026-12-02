@@ -12234,6 +12234,7 @@ south park: the stick of truth
 sovereignty: crown of kings
 soviet city
 soviet monsters: ekranoplans
+sp!te
 space accident
 space adventure cobra: the awakening
 space ark
@@ -12396,6 +12397,20 @@ spirit of speed 1937
 spirit of the north
 spirit of the north 2
 spirit of the wolf
+spiritfarer
+spirits chronicles: born in flames
+spirits chronicles: flower of hope
+spirits of xanadu
+splasher
+splatter
+splatter [2022]
+splatter: zombiecalypse now
+splinter cell
+splinter cell 2: pandora tomorrow
+splinter cell 3: chaos theory
+splinter cell 4: double agent
+splinter cell 5: conviction
+splinter cell: blacklist
 strategic mind: spirit of liberty
 s�bastien loeb rally evo
 ~azur ring~ virgin and slave's phylacterie
