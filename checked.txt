@@ -2784,6 +2784,21 @@ combat zone: special forces
 combat: task force 121
 come see me tonight
 come see me tonight 2
+cometstriker
+comic kicker
+comixplay #1: the endless incident
+command & conquer
+command & conquer 3: kane's wrath
+command & conquer 3: tiberium wars
+command & conquer: first decade
+command & conquer: generals
+command & conquer: generals - zero hour
+command & conquer: red alert
+command & conquer: red alert 2
+command & conquer: red alert 3
+command & conquer: renegade
+command & conquer: tiberian sun
+command & conquer: yuri's revenge
 cronos: the new dawn
 destiny hunter
 ~azur ring~ virgin and slave's phylacterie
