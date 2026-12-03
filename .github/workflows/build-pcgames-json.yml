@@ -26,7 +26,7 @@ on:
       source_url:
         description: 'Raw JSON URL or local path to PC games JSON'
         required: false
-        default: 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json'
+        default: 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgames.json.json'
       batch_size:
         description: 'Max titles to query per run (0 = unlimited within 28m window)'
         required: false
@@ -83,7 +83,7 @@ jobs:
         env:
           MOBY_API_KEY: ${{ secrets.MOBY_API_KEY }}
           GH_TOKEN: ${{ github.token }}
-          SOURCE_URL: ${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}
+          SOURCE_URL: ${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgames.json.json' }}
           BATCH_SIZE: ${{ github.event.inputs.batch_size || '0' }}
           MAX_MINUTES: ${{ github.event.inputs.max_minutes || '28' }}
           SAVE_EVERY: ${{ github.event.inputs.save_every || '15' }}
@@ -112,7 +112,7 @@ jobs:
           if not api_key:
               raise RuntimeError("Missing MOBY_API_KEY secret.")
 
-          default_raw_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json"
+          default_raw_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgames.json.json"
           source = (os.environ.get("SOURCE_URL") or default_raw_url).strip()
           batch_size = int(os.environ.get("BATCH_SIZE", "0") or "0")
           max_minutes = float(os.environ.get("MAX_MINUTES", "28") or "28")
@@ -664,7 +664,7 @@ jobs:
           echo "Remaining unchecked games: ${{ steps.matcher.outputs.remaining_unchecked }} — dispatching next 30-minute batch..."
           gh workflow run "build-pcgames-json.yml" \
             --ref main \
-            -f source_url="${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}" \
+            -f source_url="${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgames.json.json' }}" \
             -f batch_size="${{ github.event.inputs.batch_size || '0' }}" \
             -f max_minutes="${{ github.event.inputs.max_minutes || '28' }}" \
             -f save_every="${{ github.event.inputs.save_every || '15' }}" \
