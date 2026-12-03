@@ -9,13 +9,10 @@ $1 ride
 12riven: the psi-climinal of integral
 1348 ex voto
 1917: the prologue
-1944: winterschlacht in den ardennen
 1954 alcatraz
 1979 invasion earth
-2 fast driver
 2 towers
 2+ block buster
-2025: battle for fatherland
 2weistein
 30km survival zone: chernobyl
 3d blocks 2004
@@ -26,7 +23,6 @@ $1 ride
 3rd term
 4team
 4x4 evolution
-4x4 evolution 2
 4x4 off road adventure
 4x4 off road adventure 3
 5 card draw poker
@@ -41,22 +37,17 @@ $1 ride
 [chilla's art] the bathhouse
 [redacted]
 a day of maintenance
-a demon's game
 a journey through valhalla
 a knights quest
-a lenda do herói: o jogo
 a maze in citadel
 a nasty farm
 a rat's quest - the way back home
 a snakes life
 a stroke of fate 2
-a total war saga: thrones of britannia
-a-train pc classic
 a.i.m. - artificial intelligence machine
 a.n.n.e.
 a.r.e.s. extinction agenda
 a.r.e.s. extinction agenda ex
-a2 racer goes usa
 ab durch die hecke
 abandoned world
 abberbury
@@ -68,23 +59,16 @@ absent mind
 absolute territory
 acaratus
 achterbahn designer
-achtung panzer: operation star
 across the moment
 acrostorm
 action alien: tropical mayhem
 action ball 2
-action commando
-action commando 2
-action man: artic adventure
 actionmemory
 activision casino
 actraiser renaissance
-actua pool
 adam waste
 adam's venture epsiode 2: solomons secret
 adam's venture: chronicles
-adam's venture: die suche nach dem garten eden
-adam's venture: the search for the lost garden
 adaptr
 add 'em up
 adelantado 4: aztec skulls
@@ -95,19 +79,15 @@ adrenalin extreme show
 adventure time: finn & jake investigations
 adventures of sherlock holmes
 aefen fall
-aeon blood
 aerial destruction: frontline assault
 aero chimera
 aerofly rc 7 ultimate edition
 aew fight forever
-afl 26
 afl live premiership edition
 afrika korps vs desert rats
 after the war
 afterlife: killing death
 agarta
-agatha christie: 4:50 from paddington
-agatha christie: das böse unter der sonne
 agatha christie: death on the nile [2025]
 age of empires 3
 age of empires 3: the asian dynasties
@@ -120,29 +100,22 @@ age of sails 2
 age of wonders 2
 agent hugo: operation lemoon twist
 agent roswell
-agent roy: zombie hunt
 ages of empires 2
 agrar simulator 2012
 ai war 2
-ai wars: fleet command
 air shock
-air strike 2 3d: gulf thunder
 air strike 3d ultra
-airborn hero
 airfix dogfighter
 airline '69: return to casablanca
 airline tycoon 3
 airmen
-airport firefighters: the simulation
 airstrike 2: gulf war
 aisyoujyo
-akademie der magie
 alaloth: champions of the four kingdoms
 alan wake 2
 alan wake's: american nightmare
 alarm for cobra 11: burning wheels
 alarm for cobra 11: crash time
-alarm for cobra 11: crash time 4
 alarm for cobra 11: crash time ii
 alarm for cobra 11: crash time iii
 alarm for cobra 11: highway nights
@@ -198,10 +171,8 @@ alien outbreak 2
 alien paranoia
 alien rage - unlimited
 alien shooter
-alien shooter 1
 alien shooter 2
 alien shooter 2: conscription
-alien shooter 2: new era
 alien shooter 2: reloaded
 alien shooter 2: the legend
 alien shooter td
@@ -216,18 +187,12 @@ alien swarm
 alien swarm: reactive drop
 alien trilogy
 alien vs predator 2
-alien wars
 alien zombie megadeath
-alien: isolation
-alien: rogue incursion
-alien: rogue incursion - evolved edition
 alienautics
 aliens are rude
 aliens go home run
 aliens versus predator
 aliens vs. predator
-aliens: colonial marines
-aliens: dark descent
 aliens: fireteam elite
 alina of the arena
 all aspect warfare
@@ -243,7 +208,6 @@ all walls must fall
 all will fall
 all zombies must die!
 all-star fruit racing
-alladin
 alladin and the magic skull
 alliance: future combat
 allrams höjdarspel
@@ -273,7 +237,6 @@ alpha zylon
 alphadia genesis
 alpine ski racing 2007
 alpine skiing 2006
-alpine: the simulation game
 alt-frequencies
 alter cosmos
 alter ego
@@ -293,18 +256,12 @@ amaranthine voyage: the tree of life
 amazed
 amazing adventures 5: riddle of the two knights
 amazing cultivation simulator
-amazing labyrinth
 amazing princess sarah
-amazing td
 ambulance emergency simulation
 ambulance life: a paramedic simulator
 ambulance simulator 2012
 ambush
 amendium
-amenophis: die auferstehung
-america's secret operations
-america's secret operations: cc
-america: npbtl
 american arcadia
 american chopper
 american civil war
@@ -312,7 +269,6 @@ american conquest
 american conquest: divided nation
 american conquest: fight back
 american fugitive
-american lowriders
 american mcgees scrapland
 american theft 80s
 american truck simulator
@@ -332,7 +288,6 @@ amok runner
 among ass 2: butt warfare
 among the innocent: a stricken tale
 among the sleep
-ampersat
 amphora
 amsterdoom
 an airport for aliens currently run by dogs
@@ -342,12 +297,10 @@ an oath to the stars
 anachronox
 anamorphine
 anarchy
-anarchy: wolf's law
 anarcute
 ancestors legacy
 ancestors: the humankind odyssey
 ancestory
-ancient abyss
 ancient anathema
 ancient enemy
 ancient frontier
@@ -358,7 +311,6 @@ ancient planet
 ancient rush 2
 ancient seal
 ancient space
-ancient spirits: columbus' legacy
 ancient wars: sparta
 ancient weapon: holly
 ancients of ooga
@@ -367,7 +319,6 @@ andosia war / konflikt
 android amazones
 android hunter a
 andromalius
-anew: the distant light
 angel at dusk
 angel flare
 angelica weaver: catch me when you can
@@ -383,8 +334,6 @@ angry video game nerd adventures
 angry video game nerd i & ii deluxe
 anima flux
 anima gate of memories
-anima: gate of memories - the nameless chronicles
-anima: the reign of darkness
 animal paradise tycoon
 animal rescuer
 animal rivals
@@ -404,18 +353,14 @@ anna's quest
 annie: last hope
 anno 117: pax romana
 anno 1404
-anno 1503
 anno 1602
-anno 1701
 anno 1800
 anno 2070
 anno 2205
-anno: mutationem
 annwn the otherworld
 anomaly 1729
 anomaly 2
 anomaly defenders
-anomaly: korea
 anonymous hunting simulator
 another brick in the mall
 another crab's treasure
@@ -448,7 +393,6 @@ anubis ii
 anvil
 ao international tennis
 ao tennis 2
-aokana - extra1
 aokana - four rhythms across the blue - extra2
 apache ah-64 air assault
 apache longbow 2
@@ -458,7 +402,6 @@ apache: air assault
 apartament 1406: horror
 apartment 327
 apartment of love
-apassionata
 ape out
 aphelion
 apocalipsis
@@ -470,7 +413,6 @@ apocalyptic
 apocalyptic vibes
 apocalyptica
 apocryph
-apogee: apex of war
 apollo justice: ace attorney trilogy
 aporia: beyond the valley
 apothecarium: the renaissance of evil
@@ -479,8 +421,6 @@ apox
 apsulov: end of gods
 apt
 aqua moto racing utopia
-aqua panic !
-aquadelic gt
 aquanox
 aquanox 2
 aquanox: deep descent
@@ -511,7 +451,6 @@ arcalands
 arcana heart 3
 arcana heart 3: love max!!!!!
 arcana heart 3: lovemax sixstars!!!!!!
-arcanes
 arcania - gothic 4
 arcania: fall of setarrif
 arcanum
@@ -529,11 +468,8 @@ area 51
 areia: pathway to dawn
 arelite core
 arena wars
-arena wars 2
 arena wars reloaded
-arena: an age of barbarians story
 ares omega
-argol: kronoss castle
 argonauts agency: chair of hephaestus
 argonauts agency: golden fleece
 argonauts agency: pandora's box
@@ -547,13 +483,11 @@ aritana and the twin masks
 arizona derby
 arizona sunshine
 ark of loif
-ark: survival evolved
 arkandroid
 arkanoid 4000
 arkanoid tvi
 arkham horror: mother's embrace
 arktrum
-arm of revenge: re edition
 arma ii
 arma ii: operation arrowhead
 arma ii: reinforcements
@@ -562,7 +496,6 @@ arma reforger
 arma tactics
 arma: armed assault
 armada tanks
-armageddon riders
 armed and dangerous
 armed assault: queens gambit
 armed forces corp
@@ -595,7 +528,6 @@ aron's adventure
 around the world in 80 days
 arrogation: unlight of day
 arrow heads
-arrow puzzle
 arrowpoint
 arsenal club manager
 arsenal of democracy
@@ -637,7 +569,6 @@ ash of war
 ashbourne
 ashen
 ashes
-ashes (2018)
 ashes cricket
 ashes cricket 2009
 ashes cricket 2013
@@ -744,10 +675,8 @@ atelier yumia: the alchemist of memories & the envisioned land
 athens 2004
 ativeil
 atlantis
-atlantis - trail by fire
 atlantis 2
 atlantis sky patrol
-atlantis: underwater tycoon
 atlas fallen
 atlas fallen: reign of sand
 atmasphere
@@ -785,7 +714,6 @@ aufiosurf
 aura of worlds
 aura: fate of the ages
 aurion: legacy of the kori-odan
-aurora watching
 aurora's journey and the pitiful lackey
 aurora: hidden colors
 aurum
@@ -800,7 +728,6 @@ autobahn police simulator 2
 autobahn police simulator 3
 autobahn racing total
 autobahn raser 2
-autobahn raser 3
 autobahn raser 4
 autobahn raser: world challenge
 autocross madness
@@ -817,27 +744,21 @@ autumn night 3d shooter
 avalom: ancestral heroes
 avalon legends solitaire 3
 avariavs
-avatar: frontiers of pandora
 avatar: the game
 avatar: the last airbender
-avatar: the last airbender - quest for balance
 aveliana
 aven colony
 avencast: rise of the mage
 avenging angel
-avernum 2: crystal souls
 avernum iv
 aviator: bush pilot
 avicii invector
 avocuddle
 avorion
 avowed
-awaken: astral blade
 awakening: moonfell wood
 awakening: the dreamless castle
 awakening: the skyward castle
-away: journey to the unexpected
-away: the survival series
 awe of despair
 awesome 50-play poker
 awesome casino
@@ -850,7 +771,6 @@ axes and acres
 axiom of maria
 axiom verge
 axiom verge 2
-axion
 axis & allies
 axis & allies (2004)
 axis football 2015
@@ -887,7 +807,6 @@ b.ark
 b.o.t.s. and the robofriends
 b17
 babel rising
-babel: choice
 babol the walking box
 back 4 blood
 back in 1995
@@ -915,7 +834,6 @@ bad mojo
 bad mojo: redux
 bad piggies
 bad rats show
-bad way
 badass
 badass hero
 badland
@@ -976,7 +894,6 @@ barnyard
 barony
 barotrauma
 barrage
-barrier of the world
 barro f22
 bartlow's dread machine
 base one
@@ -997,13 +914,6 @@ bat boy
 batbarian: testament of the primordials
 batman arkham knight
 batman returns
-batman: arkham asylum
-batman: arkham city
-batman: arkham origins
-batman: arkham origins blackgate
-batman: the enemy within
-batman: the telltale series
-batman: vengeance
 batora: lost haven
 battle academy
 battle academy 2: eastern front
@@ -1043,12 +953,9 @@ battle realms
 battle royale simulator
 battle royale tycoon
 battle shapers
-battle snake
 battle tank armada
-battle vs. chess
 battle worlds: kronos
 battle zone 2
-battle: los angeles
 battleblock theater
 battleborn
 battlecruiser millenium
@@ -1065,7 +972,6 @@ battlefield 6
 battlefield hardline
 battlefield v
 battlefield vietnam
-battlefield: bad company 2
 battlefleet gothic: armada
 battlefleet gothic: armada 2
 battleforge
@@ -1088,9 +994,7 @@ battlestar mazay
 battlestations: midway
 battlestations: pacific
 battlestorm
-battlestrike: der widerstand
 battlestrike: force of resistance
-battlestrike: secret weapons
 battlestrike: shadow of stalingrad
 battlestrike: the road to berlin
 battlestrike: the siege
@@ -1101,17 +1005,14 @@ battlezone
 battlezone 98 redux
 battlezone: combat commander
 battlezone: gold edition
-bau ag
 bayala: the game
 bayonetta
 bazmandeh
 bazooka cafe
 bc kings
 bdsm: big drunk satanic massacre
-be : twin
 be-a walker
 beach king stunt racer
-beach life
 beach resort simulator
 beach soccer
 beach volley hot sports
@@ -1139,7 +1040,6 @@ beat hazard 2
 beat hazard 3
 beat me!
 beat slayer
-beat the machine
 beatblasters iii
 beatbuddy on tour
 beatbuddy: tale of the guardians
@@ -1154,12 +1054,10 @@ bedrock bowling
 bee movie
 bee simulator: the hive
 beer tycoon
-beetle crazy cup
 beetle uprising
 before exit: gas station
 before nightfall
 before we leave
-behind the beyond
 behind the frame: the finest scenery
 behind the memory
 behind the truth
@@ -1188,7 +1086,6 @@ bendy and the ink machine
 bendy: lone wolf
 beneath
 beneath oresa
-beneath the deep
 beowulf: the game
 beraltors
 berkleys bass tournament tycoon
@@ -1260,7 +1157,6 @@ big buck hunter: arcade
 big byz wars
 big cook little cook: fairy tale fun
 big dick at the beach
-big earth
 big head zed
 big helmet heroes
 big kahuna reef
@@ -1279,7 +1175,6 @@ bik: a space adventure
 bike rush
 biker garage: mechanic simulator
 bikini karate babes 2: warriors of elysia
-billiard nights
 billion beat
 billion road
 billy blade and the temple of time
@@ -1329,7 +1224,6 @@ black bird
 black book
 black buccaneer
 black clover: quartet knights
-black eagle 2
 black future '88
 black geyser: couriers of darkness
 black ice
@@ -1350,7 +1244,6 @@ black rainbow
 black sails: the ghost ship
 black thorne
 black viper: sophia's fate
-black: the fall
 blackberry
 blackfaun
 blackguards
@@ -1380,7 +1273,6 @@ blade of god
 blade of the netherworld
 blade runner
 blade strangers
-blade: edge of darkness
 bladed fury
 bladequest
 blades of fire
@@ -1398,9 +1290,6 @@ blaster master zero
 blaster master zero 2
 blastzone 2
 blazblue: calamity trigger
-blazblue: centralfiction
-blazblue: chronophantasma extend
-blazblue: continuum shift extend
 blazblue: cross tag battle
 blazblue: entropy effect
 blaze and the monster machines: axle city racers
@@ -1431,16 +1320,12 @@ blitzkrieg ii
 blitzkrieg: rolling thunder
 blizzard arcade collection
 block story
-block survival: legend of the lost islands
-blockade: war stories
 blockbuster inc.
 blockhood
-blood & gold: caribbean!
 blood 2: the chosen
 blood alloy: reborn
 blood and bacon
 blood and zombies
-blood bond: into the shroud
 blood bowl
 blood bowl 2
 blood bowl 3
@@ -1458,7 +1343,6 @@ blood storm: alien purge
 blood waves
 blood west
 blood will be spilled
-blood: fresh supply
 bloodbath
 bloodbath kavkaz
 bloodecay
@@ -1483,9 +1367,6 @@ bloody boobs
 bloody chronicles
 bloody glimpse
 bloody good time
-bloody mary: forgotten curse
-bloody sand
-bloody sand: the gods of assyria
 bloody spell
 bloody streets
 bloody trapland 2
@@ -1497,7 +1378,6 @@ blue crystal
 blue estate: the game
 blue fire
 blue flow
-blue guardian: margaret
 blue horizon
 blue libra
 blue prince
@@ -1510,7 +1390,6 @@ blue time
 blue toad murder files
 blueberrynova
 blues and bullets
-blues clues
 blupimania 2
 blur
 bmw m3 challenge
@@ -1523,7 +1402,6 @@ boid
 boiling point
 bolt
 bolu
-bomb: who let the dogfight?
 bomber 95
 bomber crew
 bomberfun
@@ -1533,17 +1411,13 @@ bombermania
 bombing bastards
 bombshell
 bomjman
-bone: das grosse kuhrennen
-bone: flucht von boneville
 bone: out from boneville
 bonecraft
 bonetown
-bonetown: the power of death
 boo bunny: plague
 boogeyman 2
 book of adventum
 book of demons
-book travelers: a victorian story
 bookbound brigade
 boom bits
 boom blaster
@@ -1580,13 +1454,11 @@ bounty train
 bow to blood: last captain standing
 bowl x-treme
 boxes inc.
-boxsport manager
 boyfriend dungeon
 boyz don't cry
 bpm: bullets per minute
 braid
 brain trainer
-brain trainer 2
 bram the toymaker
 bramble: the mountain king
 brass brigade
@@ -1603,7 +1475,6 @@ braveland pirate
 braveland wizard
 bravely default ii
 bravery and greed
-bravery: rise of the last hero
 brawl
 brawlout
 brazilian root
@@ -1614,14 +1485,12 @@ breadiequest halloween iii
 break arts ii
 break everything
 break sky
-break through: artificial maze
 breakin
 breaking gates
 breaking wheel
 breakneck
 breakneck city
 breakout
-breakout [2018]
 breakquest
 breath of fire 4
 breath of ghosts 2
@@ -1658,7 +1527,6 @@ brink of consciousness: the lonely hearts murders
 brink of extinction
 britney dance beat
 brixoutxp
-broadside
 broforce
 brok the investigator
 broken age
@@ -1671,32 +1539,24 @@ broken sword 2: the smoking mirror
 broken sword 3: sleeping dragon
 broken sword 4: the angel of death
 broken sword 5: the serpent's curse
-broken sword: shadow of the templars
 broll
 brotato
 brothers in arms: earned in blood
 brothers in arms: hell's highway
 brothers in arms: road to hill 30
-brothers: a tale of two sons
-brownies 2: return
 brukel
 brunswick pro billiards
 brutal legend
 brutal rifters
-btd:btd
 bubble bobble 4 friends: the baron's workshop
 bubble bobble nostalgie
-bubble bobble quest
-bubble bobble world
 bubble bobble: the new adventures
 bubble ice age
-bubble strike
 bubblediff
 bubblefish bob
 bubbleking
 bubblelines
 bubbletop
-bubsy: the woolies strike back
 buccaneer
 buccaneers!
 bucket detective
@@ -1738,25 +1598,19 @@ bully: scholarship edition
 bum simulator
 bumper wars
 bunch of heroes
-bundesliga 2000
 bundesliga 98
-bundesliga 99
 bundesliga manager 2001
 bundesliga manager x
-bundesliga stars 2000
 bundesliga stars 2001
 bungau solitaire
 bungee jumping simulator
 bunker 58
 bunker's shadow
-bunker: nightmare begins
-bunker: the underground game
 bunkerpunks
 bunny hop league
 burden
 bureaucracy
 burgers
-burgers 2
 burn
 burn me alive
 burn zombie burn
@@ -1778,7 +1632,6 @@ bus simulator 21
 business tycoon
 bust a move 3 dx
 butcher
-butterfly magic
 buzz aldrin's space program manager
 buzzing cars
 bylina
@@ -1851,7 +1704,6 @@ calm down, stalin
 calvino noir
 camera obscura
 camp w
-camper jumper simulator
 campgrounds: the endorus expedition
 campus: student life simulation
 can't drive this
@@ -1931,14 +1783,12 @@ carrier deck
 cars 2
 cars toon: mater's tall tales
 cars: radiator springs adventure
-cars: the videogame
 cartel tycoon
 cartonfall
 cartonfall: fortress - defend cardboard castle
 carx street
 cascade
 case 2: animatronics survival
-case: animatronics
 cash cleaner simulator
 cashflow 101
 cashflow 202
@@ -1982,11 +1832,9 @@ cat goes fishing
 cat interstellar
 cat quest
 cataclismo
-cataclysm
 catan: creator's edition
 catan: die erste insel
 catastronauts
-catch it!
 caterpillar construction tycoon
 catgirl & doggirl cafe
 catherine classic
@@ -2002,7 +1850,6 @@ caveblazers
 caveman world: mountains of unga boonga
 caveman zac
 caverns of evil
-cdf ghostship
 ceebot
 cefore
 celeste
@@ -2013,11 +1860,9 @@ cellfactor
 cellfactor revolution
 cellzenith
 celtic kings
-celtic kings 2
 cemetery warrior v
 centipede
 centralia: homecoming
-century of war
 ceres
 cesar millan's dog whisperer
 ceville
@@ -2051,7 +1896,6 @@ championship snowboarding
 championship surfer
 chantelise
 chaos
-chaos breaker
 chaos code -new sign of catastrophe-
 chaos domain
 chaos gate
@@ -2076,7 +1920,6 @@ charlotte's web: discovery farm
 charlotte's web: wilbur and friends
 charm of war
 charon's staircase
-chase for adventure: the lost city
 chaser
 chasing dead
 chasing light
@@ -2109,7 +1952,6 @@ chicken assassin: reloaded
 chicken invaders
 chicken invaders 2
 chicken little
-chicken little: ace in action
 chicken police
 chicken police: into the hive!
 chicken police: paint it red!
@@ -2123,23 +1965,15 @@ children of silentown
 children of the sun
 children of zodiarcs
 chill corner
-chimeras: cherished serpent
 chimeras: cursed and forgotten
 chimeras: heavenfall secrets
-chimeras: inhuman nature
-chimeras: new rebellion
-chimeras: the price of greed
 chimeras: tune of revenge
-chimeras: wailing waters
-chimeras: what wishes may come
 chinatown detective agency
 chinbu's adventure
 chinese frontiers
 chinese paladin 3
 chinese paladin 4
 chinese paladin 5
-chinese paladin 6
-chinese paladin: sword and fairy 6
 chinese parents
 chinese poker
 chinese train trip
@@ -2157,13 +1991,7 @@ chopper to hell
 chornobyl liquidators
 chorus
 chowder
-christmas fables: holiday guardians
 christmas stories: a little prince
-christmas stories: alices adventures
-christmas stories: enchanted express
-christmas stories: hans christian andersens tin soldier
-christmas stories: taxi of miracles
-christmas stories: the christmas tree forest
 christmas stories: yulemen
 christmas wonderland 10
 chroma shift
@@ -2173,13 +2001,11 @@ chrome
 chrome specforce
 chronicle keepers: the dreaming garden
 chronicles of 2 heroes: amaterasu's wrath
-chronicles of a dark lord: episode 1 tides of fate
 chronicles of a dark lord: episode ii war of the abyss
 chronicles of a dark lord: rhapsody clash
 chronicles of magic: divided kingdoms
 chronicles of mystery: the scorpio ritual
 chronicles of vinland
-chronik der vampire
 chrono ark
 chrono cross: the radical dreamers edition
 chrono rage
@@ -2205,9 +2031,7 @@ circles
 circuit superstars
 circulate
 circus empire
-circus grande
 circus tycoon
-citadel: forged with fire
 citadels
 cities in motion
 cities in motion 2
@@ -2216,8 +2040,6 @@ cities xl 2011
 cities xl 2012
 cities xl: platinum
 cities xxl
-cities: skylines
-cities: skylines ii
 citizen sleeper
 citizens of earth
 citizens of space
@@ -2225,8 +2047,6 @@ citizens unite: earth x space
 city builder rome
 city car driving
 city eye
-city legends: ghost of misty hill
-city legends: the curse of the crimson shadow
 city legends: trapped in mirror
 city life
 city life: deluxe / world edition
@@ -2245,8 +2065,6 @@ civil disturbance
 civil war
 civil war ii
 civil war mysteries
-civil war: battle of bull run
-civil war: secret missions
 civilization 2
 civilization 3
 civilization 4
@@ -2256,8 +2074,6 @@ civilization v
 civilization v: gods & kings
 civilization vi
 civilization vii
-civilization: beyond earth
-civilization: call to power
 clad in iron: gulf of mexico 1864
 cladun returns: this is sengoku!
 clair obscur: expedition 33
@@ -2274,28 +2090,22 @@ clannad: side stories
 clans
 clash 'n slash
 clash of puppets
-clash: artifacts of chaos
 class escape
 classic british motor racing
 classic car racing
-classical block
 classified: france '44
 clatter
 claws of furry
 claybook
 cleo: a pirate's tale
-cleopatra: a queen's destiny
-clever
 clever & smart: a movie adventure
 clever kids: dino land
-clever kids: pony world
 clicker guild
 clicker heroes
 clicker heroes 2
 clid the snail
 clive 'n' wrench
 clive barker's jericho
-cloak & dagger: shadow operations
 clocker
 clockwise
 clockwork
@@ -2305,7 +2115,6 @@ clone drone in the danger zone
 clones
 cloning clyde
 close combat 3
-close combat 4
 close combat 5
 close combat: cross of iron
 close combat: first to fight
@@ -2330,7 +2139,6 @@ cluckmech oasis
 cluedo: the classic mystery game
 clunky hero
 clutch
-cléopâtre: le destin d'une reine
 co-op: decrypted
 coast guard
 coastline flight simulator
@@ -2341,7 +2149,6 @@ cockhead
 cocommando
 cocoon
 cocoto kart racer
-code 3: police response
 code 7: a story-driven hacking adventure
 code angel
 code dread
@@ -2357,7 +2164,6 @@ codename nina
 codename panzers: cold war
 codename panzers: phase 2
 codename panzers: phase one
-codename: eagle
 codename: outbreak
 codex of victory
 coffee break
@@ -2375,7 +2181,6 @@ cold blood
 cold case summer
 cold dreams
 cold fear
-cold house
 cold vengeance
 cold war
 cold waters
@@ -2391,7 +2196,6 @@ colin mcrae rally 3
 colin mcrae rally: remastered
 colina: legacy
 coliseum
-collapse: devastated world
 collapse: the rage
 collapsed
 colobot
@@ -2406,7 +2210,6 @@ color chaos
 color guardians
 colorfun
 colossal cave
-coma:mortuary
 comanche
 comanche 4
 comanche vs hokum
@@ -2415,20 +2218,15 @@ combat command 2
 combat core
 combat flight simulator
 combat flight simulator 2
-combat force
-combat helicopter: surgical strike
 combat machines
 combat medic
 combat mission 2
-combat mission: afghanistan '82
 combat mission: afrika korps
-combat mission: battle for normandy
 combat mission: final blitzkrieg
 combat mission: fortress italy
 combat mission: shock force
 combat wings
 combat zone: special forces
-combat: task force 121
 come see me tonight
 come see me tonight 2
 cometstriker
@@ -2449,23 +2247,15 @@ command & conquer: renegade
 command & conquer: the ultimate collection
 command & conquer: tiberian sun
 command & conquer: yuri's revenge
-command: chains of war
-command: desert storm
-command: modern operations
-command: shifting sands
 commander '85
 commander in chief
 commander: conquest of the americas
-commander: the great war
-commando hero
 commandos 2: hd remaster
 commandos 2: men of courage
 commandos 3: destination berlin
 commandos 3: hd remaster
-commandos 4: strike force
 commandos: b.t.c.o.d.
 commandos: behind enemy lines
-commandos: origins
 common'hood
 company of crime
 company of heroes
@@ -2501,7 +2291,6 @@ connection of worlds: mirrored earths
 conquer and breed the demon queen
 conquest of elysium 3
 conquest of elysium 4
-conquest: frontier wars
 conran: the dinky raccoon
 consortium
 conspiracy
@@ -2518,8 +2307,6 @@ constructor plus
 consumed awakening
 contagion
 containment initiative
-contra: anniversary collection
-contra: operation galuga
 contra: rogue corps
 contraband police
 contrablade: stadium rush
@@ -2547,7 +2334,6 @@ cops 2170
 copy kitty
 coral island
 core keeper
-core of darkness
 cornerstone: the song of tyrim
 coromon
 coronel indoor kartracing
@@ -2565,7 +2351,6 @@ cortex command
 corum 2
 corvette
 cosa nostra
-cosmic bugs
 cosmic star heroine
 cosmo bots
 cosmo's quickstop
@@ -2576,7 +2361,6 @@ cosplay alien
 cosplay fetisch academy
 cosplay maker
 cossacks
-cossacks 2: battle for europe
 cossacks 2: napoleonic wars
 cossacks 3
 costume kingdom
@@ -2584,16 +2368,13 @@ costume quest
 costume quest 2
 cotton reboot!
 couch storm: battle royale
-counter pixel: go gun strike
 counter strike
-counter strike 2d
 counter terrorist agency
 counter-strike: global offensive
 counterattack
 country justice
 country tales
 courage and honor
-covid - 19 biohazard
 coyote's tale: fire and water
 crab cakes rescue
 crab champions
@@ -2617,13 +2398,11 @@ crashday: redline edition
 crashed lander
 crashlands
 crashlands 2
-crawl
 crayola scoot
 crazy burger
 crazy chicken approaching
 crazy chicken kart 2
 crazy chicken: atlantis
-crazy chicken: kart thunder
 crazy dreamz: best of
 crazy engineer
 crazy forest
@@ -2641,12 +2420,9 @@ crazy taxi 3
 crazycars3d
 crea
 creaks
-create
 creativerse
 creature clicker
 creature conflict: the clan wars
-creature hunt
-creature hunter
 creature in the well
 creature lab
 creature romances: kokonoe kokoro
@@ -2659,7 +2435,6 @@ creepy road
 creepy tale 3: ingrid penance
 crescendo
 crescent suzuki racing
-crest: an indirect god sim
 crew 167: the grand block odyssey
 cricket 07
 cricket 19
@@ -2684,7 +2459,6 @@ crime simulator
 crime stories: files of martin mystère
 crimes of war
 criminal archives: alphabetic murders
-criminal archives: city on fire
 criminal archives: murder in the pages
 criminal expert
 criminal girls: invite only
@@ -2707,7 +2481,6 @@ criss cross
 croc 2
 croc: legend of the gobbos
 croixleur sigma
-cromo xy
 cronos: the new dawn
 crookz: the big heist
 cross and crush
@@ -2723,7 +2496,6 @@ crossing souls
 crossroads 2: escaping the dark
 crossroads inn
 crossroads: green wave
-crossroads: on a just path
 crossworlds escape
 crouching pony hidden dragon
 crown and adventure
@@ -2744,7 +2516,6 @@ crusaders of might & magic
 crusaders of space
 crusaders of space: open range
 crusaders of the lost idols
-crusaders: thy kingdom come
 crush
 crush crush
 crush your enemies
@@ -2754,7 +2525,6 @@ cry of fear
 crying is not enough
 crying suns
 cryostasis: the sleep of reason
-crypt crawler
 crypt of the necrodancer
 crypt of the serpent king
 crypt stalker
@@ -2775,8 +2545,6 @@ crystals of time
 crystar
 csi miami
 csi: 3 dimensions of murder
-csi: hard evidence
-csi: new york
 ct special forces: nemesis strike
 cthulhu mythos rpg -the sleeping girl of the miasma sea-
 ctu: counter terrorism unit
@@ -2809,13 +2577,9 @@ curse of monkey island
 curse of the crescent isle dx
 curse of the dead gods
 curse of the sea rats
-curse: the eye of isis
 cursed
 cursed fables: twisted tower
-cursed fables: white as snow
 cursed mountain
-cursed quest
-cursed west
 curved space
 curves
 cut to the core
@@ -2858,7 +2622,6 @@ d.j. v8 challenger
 d/generation hd
 d4: dark dreams don't die
 da capo
-da capo 3 r
 da vinci code
 daemon vector
 daemon x machina
@@ -2893,8 +2656,6 @@ dangerous
 dangerous games: illusionist
 dangerous golf
 danmaku unlimited 3
-danse macabre: a lover's pledge
-danse macabre: florentine elegy
 dap
 daresora: tears for an unknown sky
 daria's inferno
@@ -2926,24 +2687,14 @@ dark messiah of might and magic
 dark moon
 dark nights with poe and munro
 dark old sun
-dark parables: requiem for the forgotten shadow
-dark parables: return of the salt princess
 dark parables: rise of the snow queen
-dark parables: the match girl's lost paradise
-dark parables: the thief and the tinderbox
 dark planet
 dark raid
-dark raider
 dark realm: princess of ice
 dark reign
 dark reign 2
 dark rising
-dark romance: a performance to die for
 dark romance: ashville
-dark romance: heart of the beast
-dark romance: sleepy hollow
-dark romance: vampire origins
-dark romance: winter lily
 dark room
 dark rose valkyrie
 dark salvation
@@ -2998,13 +2749,7 @@ darq
 darwin's paradox!
 darwin's test
 darwinia
-das achte weltwunder
-das eulemberg-experiment
-das letzte ritual: in memoriam 2
 das rätsel in rom
-das schwarze auge: drakensang
-das vermächtnis: der baum des lebens
-das vermächtnis: testament of sin
 data defense
 data dream
 data hacker: initiation
@@ -3017,7 +2762,6 @@ dawn of empire
 dawn of fantasy: kingdom wars
 dawn of fear
 dawn of magic
-dawn of magic 2
 dawn of man
 dawn of the monsters
 dawnbreaker: aeons reach
@@ -3025,18 +2769,13 @@ dawnstar
 day d
 day of defeat: source
 day of the tentacle
-day of the zombie
 day one: garry's incident
-day watch
 day watch racing
-day zero: build, craft, survive
-day: 40
 daydream: forgotten sorrow
 daydreamer
 daylight
 daymare: 1994 sandcastle
 daymare: 1998
-days end
 days gone
 days of sail: greek islands
 daytona usa deluxe
@@ -3048,7 +2787,6 @@ dcop
 dcs: black shark
 de blob
 de blob 2
-de kolonisten van catan
 de-exit: eternal matters
 de-void
 dead age
@@ -3080,7 +2818,6 @@ dead or alive 6
 dead or school
 dead pixels
 dead purge: outbreak
-dead quest
 dead realm
 dead reckoning: lethal knowledge
 dead reset
@@ -3103,7 +2840,6 @@ dead synchronicity: tomorrow comes today
 dead to rights
 dead to rights 2
 dead trash
-dead way
 deadbeat heroes
 deadcore
 deadcraft
@@ -3118,7 +2854,6 @@ deadlink
 deadlock ii: shrine wars
 deadlock: planetary conquest
 deadly 30
-deadly delivery
 deadly dozen
 deadly dozen 2
 deadly dozen: reloaded
@@ -3167,7 +2902,6 @@ death's door
 death's gambit
 deathbloom: chapter 1
 deathbound
-deathless: the hero quest / tales of old rus
 deathloop
 deathrun tv
 deathsmiles
@@ -3181,8 +2915,6 @@ debt warrior go! go! go!
 decay of logos
 decay: the mare
 deceased
-decent 3
-decision: red daze
 decisive action
 deck of ashes
 decoherence
@@ -3194,7 +2926,6 @@ deep black: reloaded
 deep death dungeon darkness
 deep dungeons of doom
 deep fighter
-deep fritz
 deep race: battle
 deep rock galactic
 deep rock galactic: survivor
@@ -3229,7 +2960,6 @@ deer hunter 5
 deer hunter tournament
 deer hunter: reloaded
 defcon
-defcon iv
 defective
 defend the highlands
 defend the keep
@@ -3246,15 +2976,12 @@ defense of greece
 defense task force: sci fi tower defense
 defense technica
 defense zone 3 ultra hd
-defense: abominations
 deflector
 defragmented
 defunct
-dega madness
 degrees of separation
 dehumanized
 deiland
-del eishockey manager 2005
 delaware st. john: volume 1
 delaware st. john: volume 2
 delaware st. john: volume 3
@@ -3273,7 +3000,6 @@ delta force: bhd
 delta force: tfd
 delta force: xtreme
 delta force: xtreme 2
-delta ops
 delta squad
 deluded mind
 dementium ii hd
@@ -3295,7 +3021,6 @@ demon hunter 2: new chapter
 demon hunter 3: revelation
 demon hunter 4: riddle of light
 demon hunter 5: ascendance
-demon hunter: chronicles from beyond
 demon peak
 demon skin
 demon slayer -kimetsu no yaiba- the hinokami chronicles
@@ -3321,12 +3046,10 @@ depth hunter 2: deep dive
 depths of fear: knossos
 depths of peril
 deputy dangle
-der clou! 2
 der pate
 der planer 3
 der planer 4
 der planer landwirtschaft
-der wächter der schatten
 derailed
 derby day
 derelict fleet
@@ -3334,7 +3057,6 @@ derpy conga
 deru: the art of cooperation
 descenders
 descent 3
-descent: freespace
 desecration of wings
 desert ashes
 desert skies
@@ -3353,13 +3075,10 @@ despoiler
 despot's game
 destination primus vita
 destination treasure island
-destiny hunter
 destiny or fate
 destroy all humans
 destroy simulator
-destroy the world
 destroyer command
-destroyer: the u-boat hunter
 destructions
 destructo
 destructure: among debris
@@ -3367,10 +3086,6 @@ desync
 detached
 detechtive 2112
 detective hayseed: hollywood
-detectives united: beyond time
-detectives united: deadly debt
-detectives united: phantoms of the past
-detectives united: timeless voyage
 detention
 deth karz
 detroit: become human
@@ -3415,7 +3130,6 @@ dexterity ball 3d
 dezzan
 dgu
 diablo
-diablo 3
 diablo ii
 diablo ii: resurrected
 diabolik: the original sin
@@ -3431,25 +3145,21 @@ dick sucks terror in titfield
 die by the blade
 die erben von st.pauli
 die for valhalla
-die gilde
 die gilde 2
 die hard trilogy 2
 die hard: nakatomi plaza
 die kleine lokomotive und ihre freunde
 die kunst des mordens 3: karten des schicksals
-die kunst des mordens: geheimakte fbi
 die pizzeria
 die rache der sumpfhühn
 die siedler 2
 die siedler 3
 die siedler 4
-die siedler: aufbruch der kulturen
 die siedler: aufstieg eines königreichs
 die siedler: das erbe der könige
 die steine von avalon
 die tieragenten
 die völker
-die völker 2
 die wilden kerle 5
 die young
 diehard dungeon
@@ -3521,9 +3231,6 @@ discharge
 disciples
 disciples ii
 disciples iii: renaissance
-disciples: domination
-disciples: liberation
-discipline: the record of the crusade
 disco elysium
 discrepant
 discstorm
@@ -3545,9 +3252,7 @@ disney epic mickey: rebrushed
 disney fairies: tinker bell's adventure
 disney hercules
 disney infinity 1.0 - 3.0: gold edition
-disney infinity 2.0: marvel super heroes
 disney magical racing tour
-disney princess: my fairytale adventure
 disney universe
 disney's mahjongg
 disneyland adventures
@@ -3573,8 +3278,6 @@ divide by sheep
 divine divinity
 divinity 2
 divinity original sin
-divinity: dragon commander
-divinity: original sin 2
 djmax trilogy
 dmc: devil may cry
 dmz north korea
@@ -3587,8 +3290,6 @@ docked
 doctor kvorak's obliteration game
 doctor who
 doctor who: infinity
-doctor who: the edge of reality
-doctor who: the eternity clock
 dogfight
 dogfight 1942
 dogfight time
@@ -3624,7 +3325,6 @@ doom & destiny
 doom 3 / bfg edition
 doom 95
 doom [2016]
-doom c.e
 doom eternal
 doom ii
 doom in the dark
@@ -3657,7 +3357,6 @@ double dragon trilogy
 double dragon: neon
 double dragon: revive
 double kick heroes
-doubler gold
 doug flutie's maximum football 2020
 doughlings: invasion
 doushin - same heart
@@ -3667,7 +3366,6 @@ down to hell
 downfall
 downfall: a horror adventure game
 downthedead
-downtown run
 downward
 downward spiral: horus station
 downwell
@@ -3679,8 +3377,6 @@ dracula 3
 dracula 4: the shadow of the dragon
 dracula 5: the blood legacy
 dracula twins / dracula kids
-dracula: days of gore
-dracula: origin
 dragodino
 dragon age ii
 dragon age: inquisition
@@ -3691,7 +3387,6 @@ dragon ball fighterz
 dragon ball xenoverse
 dragon ball xenoverse 2
 dragon ball z: kakarot
-dragon ball: sparking! zero
 dragon cliff
 dragon extinction
 dragon fin soup
@@ -3713,20 +3408,16 @@ dragon quest x: offline
 dragon quest xi: echoes of an elusive age
 dragon spear
 dragon star varnir
-dragon storm
 dragon tales: learn & fly
 dragon throne
 dragon's eye
-dragon: a game about a dragon
 dragon: the game
-dragonblade: cursed lands' treasure
 dragonfly chronicles
 dragonia
 dragonkin: the banished
 dragonloop
 dragonriders
 dragons dogma 2
-dragons dogma: dark arisen
 dragons lair 3d: return to the lair
 draid
 drains
@@ -3761,7 +3452,6 @@ dream pinball 3d
 dream stripper
 dreamcast collection
 dreamfall chapters
-dreamfall: the longest journey 2
 dreamkiller
 dreamo
 dreamrich
@@ -3782,7 +3472,6 @@ drift stunt racing 2019
 drift tuner 2019
 drift21
 drift86
-drift: when worlds collide
 driftforce
 drifting lands
 driftland: the magic revival
@@ -3836,7 +3525,6 @@ duckles: the jigsaw witch
 ducktales: remastered
 duder
 duel with the devil
-duelo de hechiceros
 duels of the planeswalkers
 duels of the planeswalkers 2012
 duels of the planeswalkers 2013
@@ -3890,25 +3578,15 @@ dungeonmans
 dungeonrift
 dungeons
 dungeons & darkness
-dungeons & dragons: al-qadim - the genie's curse
-dungeons & dragons: chronicles of mystara
 dungeons & dragons: daggerdale
-dungeons & dragons: dark alliance
-dungeons & dragons: dark sun series
 dungeons & dragons: dragonshard
-dungeons & dragons: krynn series
-dungeons & dragons: lords of waterdeep
-dungeons & dragons: ravenloft series
-dungeons & dragons: stronghold kingdom simulator
 dungeons 2
-dungeons 3
 dungeons 4
 dungeons barrage
 dungeons of clay
 dungeons of dredmor
 dungeons of edera
 dungeons of hinterberg
-dungeons of legend: cast within
 dungeons of the deep
 dungeons: the dark lord
 dungeons: the eye of draconus
@@ -3928,7 +3606,6 @@ dust & neon
 dust and salt
 dust fleet
 dust raiders
-dust: an elysian tail
 dustborn
 dustoff heli rescue
 dustoff heli rescue 2
@@ -3940,9 +3617,7 @@ dusty revenge
 dusty revenge: co-op edition
 dwarf journey
 dwarfenstein
-dwarfs!?
 dwarrows
-dweebs 2: the new breed
 dwk5: hinter dem horizont
 dx-ball 2
 dyad
@@ -3951,8 +3626,6 @@ dying light 2
 dying light: the beast
 dying light: the following
 dying: reborn
-dynamit jack
-dynasty general
 dynasty warriors 4
 dynasty warriors 4 hyper
 dynasty warriors 5 special
@@ -3964,7 +3637,6 @@ dynasty warriors 8: xtreme legends
 dynasty warriors 9
 dynasty warriors 9: empires
 dynasty warriors: origins
-dyno adventure
 dynomite
 dysan the shapeshifter
 dyscourse
@@ -4016,14 +3688,12 @@ earthlock: festival of magic
 earthnight
 earthworm jim
 earthworm jim 3d
-east front: unknown war
 east india company
 eastern era
 eastern exorcist
 eastshade
 eastside hockey manager
 eastward
-easy magic
 easy red 2
 easyfly & piccofly
 eaten alive
@@ -4039,7 +3709,6 @@ echo
 echo generation
 echo prime
 echo tokyo: an intro
-echo: secrets of the lost cavern
 echoblade
 echoes of aetheria
 echoes of the end
@@ -4073,23 +3742,17 @@ egging on
 eggk47
 ego protocol
 egypt frontiers
-egypt: old kingdom
 eidolon
 eight dragons
 eight legged freaks
-ein kater macht theater
 eisenbahn.exe
 eisenhorn: xenos
 eisenwald: blood of november
 eishockey manager 2009
-eiyu*senki: the world conquest
 eiyuden chronicle: hundred heroes
 eiyuden chronicle: rising
 eiyuu densetsu 6
 eiyuu densetsu vi: sora 2
-eiyuu densetsu: ao no kiseki
-eiyuu densetsu: sora no kiseki the 3rd
-eiyuu densetsu: zero no kiseki
 el airplane
 el dorado: the golden city builder
 el hijo: a wild west tale
@@ -4117,14 +3780,12 @@ element4l
 element: space
 elemental war 2
 elemental war of magic
-elemental: reforged
 elementium
 elements of destruction
 elements of war
 eleusis
 elex
 elex ii
-elfworld / elfenwelt
 eliminator
 eliosi's hunt
 elite battle : rio
@@ -4146,10 +3807,7 @@ elminage gothic
 elminage original
 elta7
 elven legacy
-elven legend
-elven legend 2: the bewitched tree
 elven rivers 3: sky realm
-elvenland
 elves adventure
 ember
 ember knights
@@ -4157,7 +3815,6 @@ embers of mirrim
 emberzone
 embr
 emerald maiden: symphony of dreams
-emerge: cities of the apocalypse
 emergency 2
 emergency 20
 emergency 2012
@@ -4171,13 +3828,11 @@ emergency 5
 emergency call 112
 emergency call 112: the attack squad
 emergency call 112: the fire fighting simulation 2
-emergency police
 emergency robot simulator
 emily the strange: skate strange
 emily wants to play
 empathy: path of whispers
 emperor: battle for dune
-emperor: battle o/t middle kingdom
 empire chess
 empire earth
 empire earth 2
@@ -4188,36 +3843,24 @@ empire of magic
 empire of sin
 empire of the ants
 empire tv tycoon
-empire: total war
 empires
 empires apart
 empires in ruins
 empires of the undergrowth
-emporium
-empyre: dukes of the far frontier
-empyre: earls of the deep earth
 empyre: lords of the sea gates
 empyreal
 empyrion: galactic survival
 en garde!
 encased: a sci-fi post-apocalyptic rpg
-enchanted kingdom: arcadian backwoods
-enchanted kingdom: fog of rivershire
-enchanted kingdom: frost curse
-enchanted kingdom: master of riddles
-enchanted kingdom: the fiend of darkness
-enchanted kingdom: the secret of the golden lamp
 enchanted portals
 enclave
 encode
-end of edge
 end of the mine
 end of twilight
 end state
 ender lilies: quietus of the knights
 ender magnolia: bloom in the mist
 endless days z
-endless fables: dark moor
 endless fables: the minotaur's curse
 endless hell
 endless legend
@@ -4241,13 +3884,11 @@ enemy territory: quake wars
 energy cycle
 enforcer: police crime action
 enigma of fear
-enigma: rise of tide
 enigmatis 3: the shadow of karkhala
 enigmatis: the ghosts of maple creek
 enigmatis: the mists of ravenwood
 enki
 enlightenment
-enoch: underground
 enola
 enotria: the last song
 enrich your vocabulary with m & c
@@ -4256,7 +3897,6 @@ enshrouded world
 enslaved: odyssey to the west
 enter the gungeon
 enter the matrix
-enter the moon
 entropy 2120
 entropy rising
 entropy zero 2
@@ -4275,7 +3915,6 @@ epiphany city
 epistory: typing chronicles
 epitasis
 epoch
-equestriad 2001
 equestrian challenge
 er
 eragon
@@ -4317,7 +3956,6 @@ eschalon: book iii
 esoteric ebb
 espn nfl primetime
 esport manager
-esports club
 esports godfather
 esports life
 esports life tycoon
@@ -4339,7 +3977,6 @@ eternal strands
 eternal survivor
 eternal threads
 eternal war
-eternity: the last unicorn
 ethan: meteor hunter
 ether vapor remaster
 etherborn
@@ -4370,9 +4007,7 @@ europa universalis iv
 europa universalis v
 europa universalis: cotn
 europa universalis: rome
-europe racer
 european air war
-european mystery: scent of desire
 european ship simulator
 evalina
 evasion from hell
@@ -4381,7 +4016,6 @@ eve online
 even the ocean
 evening chaos
 evening star
-event[0]
 eventide 2: the sorcerers mirror
 eventide 3: legacy legends
 eventide: slavic fable
@@ -4419,16 +4053,13 @@ evil islands: lost in astral
 evil nun: the broken mask
 evil park
 evil pumpkin: the lost halloween
-evil resistance
 evil seal
 evil tonight
 evil twin
 evil west
 evochron legends
 evoland
-evoland 2
 evolution gt
-evolution: the video game
 evolva
 evolve
 evotinction
@@ -4453,7 +4084,6 @@ exo one
 exodus borealis
 exodus from the earth
 exodus frontier: the last stand
-exodus wars: fractured empire
 exogate initiative
 exome
 exon: the impossible challenge
@@ -4469,16 +4099,13 @@ expeditions: conquistador
 expeditions: rome
 expeditions: viking
 expendable
-experience 112
 expert pool
 exploaris: vermis story
 explodemon
 exsys
 exteria
 extinction
-extinction [2018]
 extinction day
-extinction: alien invasion
 extreme biker
 extreme forklifting 2
 extreme g2
@@ -4487,7 +4114,6 @@ extreme paintbrawl 4
 extreme roads usa
 extreme speedway challenge
 extremely goofy skateboarding
-eye training
 ezaron defense
 f-16 aggressor
 f.a. premier league stars
@@ -4495,7 +4121,6 @@ f.a. premier league stars 2001
 f.d.n.y. firefighter
 f.e.a.r.
 f.e.a.r. 2: project origin
-f.e.a.r. 3
 f.e.a.r. combat
 f.e.a.r.: extraction point
 f.e.a.r.: perseus mandate
@@ -4517,13 +4142,11 @@ f1 2021
 f1 22
 f1 24
 f1 25
-f1 challenge '99-'02
 f1 championship season 2000
 f1 manager
 f1 manager 2022
 f1 manager 2023
 f1 manager 2024
-f1 official team manager
 f1 race stars
 f1 racing
 f1 racing championship
@@ -4538,16 +4161,12 @@ fa premier league fm 99
 fa-18: op iraqi freedom flight
 fable iii
 fable of dwarfs
-fable: anniversary
 fable: the lost chapters
 fabled legends: the dark piper
 fabledom
-fables of the kingdom
-fables of the kingdom ii
 fables of the kingdom iv
 fabula mortis
 fabulous angela's true color
-fabulous: angela new york to la
 face it: a game to fight inner demons
 faces of illusion: the twin phantoms
 faces of war
@@ -4568,9 +4187,6 @@ fairy fencer f
 fairy fencer f: advent dark force
 fairy godmother stories: cinderella
 fairy godmother stories: dark deal
-fairy godmother stories: little red riding hood
-fairy godmother stories: miraculous dream in taleville
-fairy godmother stories: puss in boots
 fairy godmother tycoon
 fairy kingdom
 fairy tail
@@ -4590,7 +4206,6 @@ fallen angel
 fallen enchantress
 fallen enchantress: legendary heroes
 fallen haven
-fallen hunter
 fallen knight
 fallen leaf
 fallen legion+
@@ -4598,8 +4213,6 @@ fallen lords: condemnation
 fallen mage
 fallen region
 fallen shadows
-fallen: a2p protocol
-fallen: the flowers of evil
 falling out
 falling skies: the game
 fallout
@@ -4612,7 +4225,6 @@ fallout: new vegas
 falsepine
 fame academy
 familia
-family curse
 family feud
 family feud: 2010 edition
 family fortunes
@@ -4648,10 +4260,8 @@ far cry primal
 far cry: new dawn
 far out
 far west
-far: lone sails
 farabel
 faraday protocol
-faraon
 fareo: shadowlands
 fargate
 farlight commanders
@@ -4677,7 +4287,6 @@ farm manager 2018
 farm manager 2021
 farm manager world
 farm mechanic simulator 2015
-farm racer
 farm to fork
 farm together
 farm together 2
@@ -4709,28 +4318,22 @@ fast & furious: showdown
 fast & furious: spy racers rise of sh1ft3r
 fast beat loop racer gt
 fast dust
-fast food empire
 fast lanes bowling
 fastfood tycoon 2
 fastlane carnage
 fastlane pinball
 fat baby
 fat chicken
-fatal evidence: art of murder
-fatal evidence: in a lambs skin
 fatal evidence: the cursed island
-fatal evidence: the missing
 fatal frame / project zero: maiden of black water
 fatal frame / project zero: mask of the lunar eclipse
 fatal frame ii: crimson butterfly
-fatal fury: city of the wolves
 fatal hour: petroleum
 fatal hour: roadkill
 fatal stormer
 fatal wings
 fatalzone
 fate
-fate of hellas
 fate of kai
 fate of the dragon
 fate seeker
@@ -4738,10 +4341,6 @@ fate seeker ii
 fate/extella
 fate/extella link
 fate/samurai remnant
-fate: reawakened
-fate: the cursed king
-fate: the traitor soul
-fate: undiscovered realms
 father's island
 fatman adventures
 favela zombie shooter
@@ -4750,7 +4349,6 @@ fbi hostage rescue
 fe
 fear effect sedna
 fear equation
-fear for sale: hidden in the darkness
 fear for sale: sunnyvale story
 fear for sale: tiny terrors
 fear of clowns
@@ -4767,9 +4365,7 @@ feel the snow
 feist
 felis
 fell seal: arbiter's mark
-fenimore fillmore: 3 skulls of the toltecs - remastered
 fenimore fillmore: the westerner
-fenimore fillmore: the westerner - remastered
 fenimore fillmores revenge
 fenix rage
 fernbus simulator
@@ -4789,12 +4385,10 @@ field of glory: kingdoms
 fieldrunners
 fieldrunners 2
 fierce tales: the dogs heart
-fiese freunde: die rueckkehr des top agenten
 fifa 06
 fifa 07
 fifa 08
 fifa 09
-fifa 10
 fifa 11
 fifa 12
 fifa 13
@@ -4821,7 +4415,6 @@ fifa manager 10
 fifa manager 11
 fifa manager 12
 fifa manager 13
-fifa world cup 2002
 fifa world cup 2006
 fifth element
 fight angel
@@ -4892,7 +4485,6 @@ finding the soul orb
 finn & jake's epic quest
 fire chief
 fire commander
-fire department 2
 fire department 3
 fire pro wrestling world
 fireburst
@@ -4901,7 +4493,6 @@ firefighting simulator: ignite
 firefighting simulator: the squad
 firelight fantasy: phoenix crew
 fires at midnight
-fires escape
 firescout
 firestarter
 firewatch
@@ -4909,7 +4500,6 @@ firework simulator
 first battalion
 first class escape 2: head in the clouds
 first class escape: the train of thought
-first hero: epic of gilgamesh
 first person tennis: the real tennis simulator
 first strike: final hour
 fishdom h20: hidden odyssey
@@ -4918,18 +4508,13 @@ fisherman's house
 fishing adventure
 fishing sim world
 fishing sim world: bass pro shops edition
-fishing: barents sea
-fishing: north atlantic - enhanced edition
 fist of awesome
 fist of jesus
 fist puncher
 five nights at freddy's
 five nights at freddy's: help wanted
-five nights at freddy's: secret of the mimic
 five nights at freddy's: security breach
 five steps from hell
-five: champions of canaan
-five: guardians of david
 flame keeper
 flame over
 flan
@@ -4946,18 +4531,15 @@ flat kingdom
 flatout
 flatout 2
 flatout 3: chaos & destruction
-flatout 4: total insanity
 flatout: ultimate carnage
 fled fierce city
 fleet command
 fleeting ages
 flesh eaters
 flex apocalypse racing
-flight for fight
 flight simulator
 flight simulator 2000
 flight simulator 2004
-flint: treasure of oblivion
 flinthook
 flintlock: the siege of dawn
 flipping death
@@ -4970,10 +4552,8 @@ floor44
 florida simulator 1986
 flotsam
 flower
-flower in the snow: resurrection
 flowing lights
 flughafen-feuerwehr-simulator 2013
-flughaven manager
 flugratten
 flutter bombs
 flux caves
@@ -4996,7 +4576,6 @@ follower: sacrifice
 folly of the wizards
 food delivery service
 food truck simulator
-foosball: street edition
 foosball: world tour
 foot quiz challenge
 football 2000
@@ -5041,7 +4620,6 @@ for what will come
 forager
 forbidden place
 forbidden planet
-forbidden secrets: alien town
 force 21
 force of nature
 force reboot
@@ -5079,17 +4657,14 @@ forgotten seas
 forgotton anne
 forma.8
 formata
-formel eins 99
 formula fusion
 formula legends
 formula one 2000
 formula one 99
 formula truck simulator 2013
-forsaken
 forsaken castle
 forsaken fortress
 forsaken isle
-forsaken: remastered
 forspoken
 fort solis
 fort triumph
@@ -5118,7 +4693,6 @@ foxsoldier
 foxy jumper 2
 fps tactics
 fractals of destiny
-fractured
 fractured soul
 fragile
 fragmented
@@ -5132,13 +4706,11 @@ franchise hockey manager 7
 franchise hockey manager 8
 franchise hockey manager 9
 frankenstein: master of death
-frater
 freak out: extreme freeride
 freakout: calamity tv show
 freaky awesome
 fred3ric
 frederic: evil strikes back
-frederic: resurrection of music - director's cut
 freebot: battle for freeweb
 freediving hunter: spearfishing the world
 freedom fighters
@@ -5171,15 +4743,12 @@ fritz 8
 fritz chess 17: steam edition
 fritz for fun 3
 fritz und kishon
-frog detective: the entire mystery
 frog frenzy 2
 frogger
 frogger 2
 frogger beyond
 frogger's adventures
-frogger: the great quest
 froggy castle
-froggy castle 2
 frogun
 from dusk till dawn
 from dust
@@ -5191,19 +4760,14 @@ front mission 3: remake
 front mission evolved
 front office football
 front office football seven
-frontier - trs
 frontier hunter erzas: wheel of fortune
 frontier paladin
 frontiers
-frontline attack
 frontline berlin 1945
 frontline tactics
 frontline zed
 frontline: fields of thunder
-frontline: road to moscow
-frontline: world war ii
 frontlines: fuel of war
-frontschweine
 frostpunk
 frostpunk s
 frosty nights
@@ -5218,11 +4782,9 @@ fruit lockers
 fruit machine mania
 fruit ninja hd
 ftl: faster than light
-fuck dodgers
 fuck the police
 fuel
 fuel harvest together
-fuga: melodies of steel 2
 fulda gap 85
 full drive 2: hummer
 full metal furies
@@ -5242,8 +4804,6 @@ furi
 furidashi: drift cyber sport
 fursan al-aqsa: the knights of the al-aqsa mosque
 fury of the gods
-fury unleashed
-fussball manager 06
 fussball manager 07
 fussball manager 08
 fussball manager 09
@@ -5257,7 +4817,6 @@ future cop
 future tactics: the uprising
 future wars
 fuzz dungeon
-fx eleven
 fx football
 fxxx me royally!! horny magical princess
 f�r immer shrek
@@ -5265,7 +4824,6 @@ g prime
 g-force
 g-police
 g. vialli's european manager
-g.b.r: special commando unit
 g.i. combat
 g.i. joe: operation blackout
 g.t.r. 2
@@ -5297,7 +4855,6 @@ galactic shipwright
 galactic simulator
 galactic storm
 galacticare
-galaga: destination earth
 galak z
 galaxia conquestum
 galaxy edition
@@ -5338,7 +4895,6 @@ garden in!
 garden paws
 garden rescue
 garden rescue 2: christmas edition
-garden tale
 gardens inc. 3: a bridal pursuit
 garfield
 garfield 2
@@ -5375,11 +4931,7 @@ gedonia
 geek fighter
 geheimakte 2
 geheimakte 3
-geheimakte tunguska
-geheime f�lle: die verborgene welt der kunst
 gekido kintaros revenge
-gem shop
-gemcraft: chasing shadows
 gemini heroes reborn
 gems of war
 gene rain
@@ -5409,14 +4961,11 @@ geometry wars: retro evolved
 geopolitical simulator 2
 geopolitical simulator 3
 geopolitical simulator 4
-george
 george's memories
 georifters
 geostorm: turn-based puzzler
 gerda: a flame in winter
-german lowriders
 german truck simulator
-germany's next topmodel 2009
 gerty
 gestalt: steam & cinder
 get even
@@ -5426,11 +4975,9 @@ get the bunny 2
 getsufumaden: undying moon
 getting over it with bennett foddy
 getting up: contents under pressure
-gettysburg 1863
 ghost 1.0
 ghost blade hd
 ghost blood
-ghost files: the face of guilt
 ghost master
 ghost master: resurrection
 ghost of a tale
@@ -5439,17 +4986,13 @@ ghost on the shore
 ghost parade
 ghost pirates of vooju island
 ghost recon
-ghost recon: advanced warfighter
-ghost recon: advanced warfighter 2
 ghost recon: breakpoint
 ghost recon: desert siege
-ghost recon: future soldier
 ghost recon: island thunder
 ghost recon: wildlands
 ghost song
 ghost town
 ghostbusters
-ghostbusters: sanctum of slime
 ghostbusters: the video game
 ghostcontrol inc.
 ghostlore
@@ -5508,7 +5051,6 @@ global atc simulator
 global farmer
 global operations
 global ops: commando libya
-global soccer manager 2018
 globetrotter 2
 gloomhaven
 gloomwood
@@ -5526,7 +5068,6 @@ gnomes garden 3: the thief of castles
 gnomes garden 7: lost king
 gnomes garden: christmas story
 gnomes vs. fairies
-gnumz 2: arcane power
 gnumz: masters of defense
 go home dinosaurs!
 goat simulator
@@ -5542,7 +5083,6 @@ god of war
 god of war [2022]
 god of war ii
 god of war ragnar�k
-god souls
 god wars: the complete legend
 god's trigger
 godbreakers
@@ -5560,7 +5100,6 @@ godus
 goetia
 goggles: world of vaporia
 goin' downtown
-going deep
 going into the unknown
 going medieval
 going under
@@ -5571,7 +5110,6 @@ gold mining simulator
 gold of mage
 gold rush: the game
 gold sprinter
-golden age of racing
 golden axe
 golden logres
 golden tee golf
@@ -5604,10 +5142,8 @@ gordian quest
 gore
 gore doctor
 gorgasul
-gorky 17
 gorky zero
 gotcha babes extreme
-gotcha!
 gotham knights
 gothic
 gothic 2
@@ -5621,7 +5157,6 @@ granblue fantasy: relink
 granblue fantasy: versus
 grand ages: medieval
 grand ages: rome
-grand battle
 grand brix shooter
 grand casino tycoon
 grand emprise 2: portals apart
@@ -5630,7 +5165,6 @@ grand guilds
 grand mountain adventure: wonderlands
 grand prix 3
 grand prix 4
-grand prix 500ccm
 grand prix legends
 grand prix rock 'n racing
 grand prix world
@@ -5639,9 +5173,6 @@ grand theft auto 2
 grand theft auto 3
 grand theft auto 4
 grand theft auto v
-grand theft auto: london 1969
-grand theft auto: san andreas
-grand theft auto: vice city
 grand touring
 grandia ii
 grandia ii: anniversary edition
@@ -5671,7 +5202,6 @@ gray zone
 greak: memories of azur
 great battles of rome
 great battles of wwii: stalingrad
-great courts 3
 great hero's beard
 great invasions
 great journey: mr. penguin's letter
@@ -5688,11 +5218,9 @@ greedy worms
 green hell
 green phoenix
 green project
-green video game
 grey goo
 grey skies: a war of the worlds story
 grey's anatomy
-grey: an alien dream
 grid
 grid 2
 grid [2019]
@@ -5710,18 +5238,13 @@ grim legends 3: the dark city
 grim legends: the forsaken bride
 grim nights
 grim tales: crimson hollow
-grim tales: dual disposition
-grim tales: echo of the past
 grim tales: heritage
-grim tales: horizon of wishes
 grim tales: the generous gift
 grim tales: the stone queen
 grim tales: the time traveler
-grim tales: trace in time
 grime
 grime ii
 grimm & tonic: aperitif
-grimm: dark legacy
 grimrush
 grimshade
 grimtale island
@@ -5729,16 +5252,13 @@ grinded meat
 grindzones
 grip: combat racing
 gripper
-gris
 grom
 gromada
 gronions
 groove city
 groovy
-gross
 grotesque tactics 2: dungeons & donuts
 grotesque tactics: evil heroes
-grouch
 ground control
 ground control 2
 ground pounders
@@ -5749,9 +5269,7 @@ grounded
 grounded 2
 grow home
 grow up
-grow: song of the evertree
 grunz
-grupa blyskawicznego reagowania
 gryphon knight epic
 gt legends
 gt-r 400
@@ -5766,7 +5284,6 @@ guacamelee!
 guacamelee! 2
 guacamelee! super turbo championship edition
 guard force
-guardian
 guardian of lore
 guardian of warcraft
 guardians of graxia
@@ -5782,7 +5299,6 @@ guild of ascension
 guild of dungeoneering
 guild quest
 guild wars
-guilt: the deathless
 guilty gear -strive-
 guilty gear 2: overture
 guilty gear x
@@ -5845,7 +5361,6 @@ gut gemischt 2
 guts
 guts and glory
 gutterball 2
-guy roux manager 2000
 gwo desert hammer
 gylt
 gym simulator
@@ -5865,7 +5380,6 @@ hackyzack
 hades
 hades ii
 haegemonia
-haegemonia: the solon heritage
 hail to the king: deathbat
 haimrik
 hairy harry
@@ -5889,21 +5403,14 @@ hallowed legends: ship of bones
 halloween
 halloween chronicles: behind the door
 halloween chronicles: evil behind a mask
-halloween chronicles: monsters among us
 halloween mysteries
 halloween stories: black book
 halloween stories: defying death
-halloween stories: horror movie
-halloween stories: mark on the bone
-halloween stories: the neglected dead
-halloween stories: written in blood
 halo 2
 halo infinite
 halo wars 2
 halo wars: definitive edition
 halo: combat evolved
-halo: spartan assault
-halo: spartan strike
 halo: the master chief collection
 haluz / haluz 2
 hamilton's great adventure
@@ -5931,9 +5438,7 @@ handball simulator 2010
 handballmanager 2008 (heimspiel)
 handycopter
 handyman corporation
-hangman pro
 hannah montana: the movie
-hans christian andersen
 hanse: the hanseatic league
 happy empire
 happy room
@@ -5979,7 +5484,6 @@ harvest moon: light of hope
 harvest moon: the winds of anthos
 harvestella
 harvester of dreams
-harveys: neue augen
 has-been heroes
 hateful chris
 hatoful boyfriend
@@ -6007,10 +5511,8 @@ have a nice death
 haven
 havoc runner
 haydee
-haydee 2
 hazardous space
 hazen: the dark whispers
-hca: die rettung des k�nigreichs
 head over heals
 heading out
 headlander
@@ -6141,12 +5643,7 @@ heroes of hammerwatch
 heroes of malgrimia 2
 heroes of might & magic 2
 heroes of might & magic 3
-heroes of might and magic 3: armageddon's blade
 heroes of might and magic 3: complete edition
-heroes of might and magic 3: restoration of erethia
-heroes of might and magic 3: shadow of death
-heroes of might and magic 4: gathering storm
-heroes of might and magic 4: winds of war
 heroes of might and magic 5
 heroes of might and magic 5: hammers of fate
 heroes of might and magic iii: hd edition
@@ -6165,7 +5662,6 @@ heroish
 herolike
 hevn
 hex gambit
-hexen 2
 hexlines
 hexodius
 hexplore
@@ -6177,20 +5673,13 @@ hidden & dangerous 2
 hidden deep
 hidden dragon: legend
 hidden evil
-hidden expedition: midgards end
-hidden expedition: neptune's gift
 hidden expedition: smithsonian hope diamond
-hidden expedition: the golden secret
-hidden expedition: the price of paradise
 hidden files: echoes of jfk
 hidden motive: diamond rush
 hidden mysteries the white house
 hidden shelter
 hidden star in four seasons
 hidden stroke
-hidden stroke 2
-hidden target
-hidden: on the trail of the ancients
 high heat ml bb 2002
 high heat ml bb 2003
 high heat ml bb 2004
@@ -6216,7 +5705,6 @@ himeko sutori
 himno
 hindsight 20/20: wrath of the raakshasa
 hinedere beat
-hinter gintern 2
 hinterhalt
 hinterhalt 2
 hinterhalt 3
@@ -6224,23 +5712,17 @@ hinterland
 hippocampus: dark fantasy adventure
 hired guns
 hirogami
-history channel: lost worlds
 history in letters: the eternal alchemist
-history: legends of war
 hitbox
 hitchhiker
-hitchhiker: a mystery game
 hitman
 hitman (2016)
 hitman 2
 hitman 2 (2018)
-hitman 3
 hitman contracts
 hitman go: definitive edition
 hitman: absolution
 hitman: blood money
-hitman: sniper challenge
-hitomi
 hive
 hive [2020]
 hive jump
@@ -6255,7 +5737,6 @@ hoellische nachbarn
 hogs of war
 hogwarts legacy
 hokan: monster slayer
-hold out
 hold the fort
 hold the line: the american revolution
 hold your own
@@ -6299,7 +5780,6 @@ homura hime
 honey switch
 hookbots
 hooligans
-hoomanz!
 hoop gawds
 hooters pro cup racing
 hooters road trip
@@ -6315,8 +5795,6 @@ horizon chase 2
 horizon chase turbo
 horizon x
 horizon's gate
-horizon: forbidden west
-horizon: zero dawn
 horror hospital
 horror maze
 horror story: hallowseed
@@ -6425,13 +5903,8 @@ hue defense
 hugehead
 hugo im baumhaus
 hugo: black diamond fever
-hugo: bukkazoom
-hugo: cannoncruise
-hugo: magic in the trollwoods
 hugo: the evil mirror
 hui buh!
-human: fall flat
-humanity
 humanity asset
 humanitz
 humankind
@@ -6479,7 +5952,6 @@ hydro thunder
 hydro thunder: hurricane
 hydroneer
 hydrophobia
-hype - the time quest
 hyper fighter boost mode on
 hyper knights
 hyper light drifter
@@ -6530,7 +6002,6 @@ i'm not alone
 i'm russia
 i'm titanium
 i, ai
-i, dracula genesis
 i, gladiator
 i-ninja
 i.g.i
@@ -6569,19 +6040,16 @@ ignite
 igor: the game
 igrzyska zimowe 2009
 igt slots & video poker 2003
-igt slots: day of the dead
 ihf handball challenge 12
 ihra drag racing
 ihra drag racing: sportsman edition
 ikai
-ikaro: ultimate air racing experince
 ikaruga
 il-2 sturmovik
 il-2 sturmovik: 1946
 il-2 sturmovik: cliffs of dover
 il-2 sturmovik: forgotten battles
 illusion field
-illusion: a tale of the mind
 illusoria
 illwill
 im namen des gesetzes
@@ -6597,7 +6065,6 @@ immortal life
 immortal planet
 immortal realms: vampire wars
 immortal redneck
-immortal: unchained
 immortals of aveum
 immortals: fenyx rising
 immune
@@ -6610,8 +6077,6 @@ imperial glory
 imperialism ii
 imperium galactica 2
 imperium romanum
-imperium: greek wars
-imperivm 2
 impetuth
 impire
 impossible creatures
@@ -6630,11 +6095,9 @@ in nightmare
 in sound mind
 in space we brawl
 in the dark
-in the line of duty: firefighter
 in the search for revenge
 in verbis virtus
 in.my.mind
-ina koi
 inage rage
 inayah: life after gods
 inazuma eleven: victory road
@@ -6650,12 +6113,8 @@ incredible ink
 incredible machine
 incredible mandy
 incubation
-incursion: reforged
 independence war ii
 indiana jones and the great circle
-indiana jones: emperors tomb
-indiana jones: fate of atlantis
-indiana jones: infernal machine
 indika
 indivisible
 industria
@@ -6691,7 +6150,6 @@ infinite links
 infinite minigolf
 infinite sudoku
 infinite tanks
-infinite: beyond the mind
 infinitesimal point
 infinity danger
 infinity racer xd
@@ -6706,7 +6164,6 @@ inglorious waifu vs nazi zombies
 inhabited island: prisoner of power
 inhabited island: the earthling
 inhuman
-initial 2: new stage
 initial d mountain vengeance
 injection π23 'no name, no number'
 injustice 2
@@ -6734,7 +6191,6 @@ inscryption
 inside
 inside my radio
 insomnia: the ark
-inspire
 instant dungeon!
 instinct
 insurgency
@@ -6742,7 +6198,6 @@ insurgency: sandstorm
 insurmountable
 intake
 intelligence operation
-intelligence: anime girls
 intelligent design: an evolutionary sandbox
 interference: dead air
 international basketball manager 2010-2011
@@ -6756,7 +6211,6 @@ international rally championship
 international tennis pro
 internet cafe simulator
 internet cafe simulator 2
-interplanetary
 interregnum chronicles: signal
 interstate 76
 interstate 82
@@ -6769,8 +6223,6 @@ into the belly of the beast
 into the breach
 into the dark
 into the dark: ultimate trash edition
-into the dead: our darkest days
-into the eternal
 into the flames
 into the pit
 into the radius vr
@@ -6785,9 +6237,6 @@ intrusion 2
 invaden
 invaders from uranus
 invasion
-invasion [2018]
-invasion [2019]
-invasion: tower defense games
 invention
 invention 2
 invention 3
@@ -6803,13 +6252,11 @@ inzoi
 io
 ion assault
 ion fury
-ion maiden
 ionball 2: ionstorm
 ip hangman
 ira
 iracing arcade
 iratus: lord of the dead
-ire: a prologue
 iris
 iris.fall
 iron aces: heroes of wwii
@@ -6819,7 +6266,6 @@ iron danger
 iron front: liberation 1944
 iron guard
 iron harvest
-iron heart 2: underground army
 iron man
 iron marines
 iron reckoning
@@ -6839,7 +6285,6 @@ ironone: republic crusaders
 is defense
 is it wrong to try to pick up girls in a dungeon?
 is simon there?
-isabell werth reitsport
 isbarah
 isekai quest
 isla dorada - episode 1: the sands of ephranis
@@ -6856,11 +6301,9 @@ islets
 isolationist nightclub simulator
 isonzo
 israeli air force
-iss 3
 it happened here: streaming lives
 it lurks below
 it takes two
-it will find you
 it's not about the end
 it's only money
 it's spring again
@@ -6870,9 +6313,7 @@ itorah
 ittle dew
 ittle dew 2
 ixion
-ixshe tell
 izo snake
-izon.
 j.u.l.i.a.
 j.u.l.i.a.: among the stars
 jack keane
@@ -6891,11 +6332,9 @@ jagged alliance: crossfire
 jagged alliance: flashback
 jagged alliance: rage!
 jagged farm: birth of a hero
-jahrmarkt manager
 jalopy
 james bond 007: blood stone
 james bond 007: nightfire
-james bond: quantum of solace
 jane's advanced strike fighters
 jane's attack squadron
 jane's f18
@@ -6904,7 +6343,6 @@ jaws unleashed
 jazz jack rabbit 2
 jazzpunk: director's cut
 jdm: japanese drift master
-jedi knight: mysteries of the sith
 jeez! the road adventures
 jekyll & hyde
 jelly killer
@@ -6927,7 +6365,6 @@ jetx
 jewel quest
 jianghu chronicles
 jianpo
-jig words
 jimmy neutron
 jinni zeala
 jitsu squad
@@ -6939,13 +6376,10 @@ joe's diner
 john christian
 john daly's prostroke golf
 john deere american farmer
-john deere: american builder
-john deere: drive green
 john wick hex
 john, the zombie
 johnny graves: the unchosen one
 joint operations: typhoon rising
-joint strike fighter
 joint task force
 jojo's bizarre adventure: all-star battle r
 joker wild video poker
@@ -6954,7 +6388,6 @@ jon shafer's at the gates
 jonathan kane: the protector
 jotun
 jotunnslayer: hordes of hel
-journey
 journey of a roach
 journey to the center of the earth
 journey to the savage planet
@@ -6963,7 +6396,6 @@ joyride
 jrago the demon hunter
 judge dredd: dredd versus death
 judgment
-judgment: apocalypse survival simulation
 juiced
 juiced 2: hot import nights
 juicy army
@@ -7002,7 +6434,6 @@ just ride: apparent horizon
 jydge
 k-hawk: survival instinct
 k-league stars 2001
-k37-d
 ka-52 team alligator
 kaan
 kabounce
@@ -7016,10 +6447,8 @@ kainga seeds of civilization
 kairo
 kaiserpunk
 kak get neighbor: from russia with love
-kaku: ancient seal
 kalaban
 kalimba
-kampf der azteken
 kamui
 kana little sister
 kanamono
@@ -7053,7 +6482,6 @@ katana kami: a way of the samurai story
 katana zero
 katana-ra: shinobi rising
 katanaut
-kate: collateral damage
 kathy rain 2: soothsayer
 kathy rain: director's cut
 katy and bob 2: safari cafe
@@ -7079,14 +6507,12 @@ ken follett's the pillars of the earth
 kena: bridge of spirits
 kengohazard2
 kenny's adventure
-kenshi
 kenshō
 kentucky route zero
 kerbal space program
 kero blaster
 keywe
 kfz
-khaos wind
 kholat
 kiborg
 kick ass commandos
@@ -7100,7 +6526,6 @@ kicker manager 2004
 kidnapped
 kids of hellas: back to olympus
 kidz sports international football
-kiki's adventure
 kill it with fire
 kill it with fire! 2
 kill knight
@@ -7128,8 +6553,6 @@ killing sun
 killing time
 killjoy hunter yuuko
 killsquad
-kindergarten
-kinesis
 kinetic void
 king arthur
 king arthur ii
@@ -7138,10 +6561,8 @@ king arthur: knight's tale
 king arthur: legion ix
 king kong
 king of clubs
-king of dirt
 king of firearms
 king of seas
-king of the cross
 king of the road
 king of the world
 king's bounty: armored princess
@@ -7155,10 +6576,7 @@ kingdom come: deliverance
 kingdom come: deliverance 2
 kingdom eighties
 kingdom gun
-kingdom hearts hd 1.5+2.5 remix
-kingdom hearts hd 2.8 final chapter prologue
 kingdom hearts iii + re mind
-kingdom hearts: melody of memory
 kingdom of fallen: the last stand
 kingdom of the dead
 kingdom rush
@@ -7174,8 +6592,6 @@ kingdom under fire: the crusaders
 kingdom wars 2: battles
 kingdom wars 2: definitive edition
 kingdom wars 4
-kingdom: new lands
-kingdoms
 kingdoms and castles
 kingdoms of amalur: reckoning
 kingdoms reborn
@@ -7185,18 +6601,15 @@ kingpin reloaded
 kings bounty ii
 kings of kung fu
 kings of lorn: the fall of ebris
-kings quest 8
 kingspray graffiti
 kingsway
 kinnikuneko: super muscle cat
 kirakira stars: idol project - reika
 kirikou
 kiss before midnight
-kiss: psyco circus
 kitaria fables
 kitchen simulator 2015
 kite
-kits quest
 kitten rampage
 kittypocalypse: ungoggled
 kknd extreme fix
@@ -7221,7 +6634,6 @@ knights & guns
 knights and bikes
 knights and merchants
 knights college
-knights hunt
 knights of braveland
 knights of honor
 knights of honor ii: sovereign
@@ -7232,7 +6644,6 @@ knights of the crusades
 knights of the temple
 knights of the temple 2
 knights within
-knights: learn to fly
 knock on the coffin lid
 knock-knock
 know by heart
@@ -7242,7 +6653,6 @@ kofi quest: alpha mod
 kogent defender
 kohan 2
 kohan: ahrimans gift
-kohan: battles of ahriman
 kohan: immortal sovereigns
 kohate
 koi-koi japan
@@ -7250,11 +6660,8 @@ koihime enbu
 koihime enbu ryorairai
 kojouji
 koloro
-koma
-kona
 kona ii: brume
 kong's world
-kong: survivor instinct
 kontrakt
 konung
 konung 2
@@ -7313,7 +6720,6 @@ l.a. street racing
 l.s.s ii
 la cops
 la llorona wants your soul
-la mal�diction de judas
 la-mulana
 la-mulana 2
 lab rat
@@ -7334,7 +6740,6 @@ lady in mystery
 lady in tomb
 ladybug quest
 lagoon lounge: the poisonous fountain
-lair hockey
 lake
 lake of shadows
 lake ridden
@@ -7379,14 +6784,12 @@ last dream
 last encounter
 last epoch
 last evil
-last generation: survival
 last hope bunker: zombie survival
 last hope: tower defense
 last horizon
 last inua
 last kids on earth and the staff of doom
 last knight: rogue rider edition
-last land
 last light
 last man
 last regiment
@@ -7401,7 +6804,6 @@ laundry & supermarket simulator
 laundry store simulator
 law & order: criminal intent
 law & order: legacies
-lawgivers
 lawless lands
 lawn mowing simulator
 lawnmower game: battle
@@ -7413,7 +6815,6 @@ layers of fear 2
 layers of fear [2023]
 laysara: summit kingdom
 lazaretto
-le maillon faible
 le mans 24 hours
 le mans 24 hours 2002
 le mans ultimate
@@ -7429,11 +6830,9 @@ left alive
 left alone
 left behind 3: rise of the antichrist
 left behind: eternal forces
-left behind: tribulation forces
 left in the dark: no one on board
 legacy of kain: ascendance
 legacy of kain: defiance
-legacy of kain: soul reaver 1 & 2 - remastered
 legend of dungeon
 legend of eisenwald
 legend of galactic heroes
@@ -7448,7 +6847,6 @@ legend of mortal
 legend of streets
 legend of the skyfish
 legend of zord
-legend: hand of god
 legendary
 legendary eleven: epic football
 legendary tales: cataclysm
@@ -7468,13 +6866,11 @@ legends of persia
 legion
 legion arena
 legion gold
-legion of man
 legion war
 lego alpha team
 lego batman
 lego batman 2: dc super heroes
 lego batman 3: beyond gotham
-lego batman: legacy of the dark knight
 lego brawls
 lego builder's journey
 lego city undercover
@@ -7513,11 +6909,7 @@ lego: the hobbit
 legoland
 legrand legacy: tale of the fatebounds
 leisure suit larry
-leisure suit larry: box office bust
 leisure suit larry: reloaded
-leisure suit larry: wet dreams don't dry
-leisure suit larry: wet dreams dry twice
-leisure suite larry: m.c.l.
 lemma
 lemmings
 lemmings revolution
@@ -7531,7 +6923,6 @@ len's island
 leona's tricky adventures
 leos fortune
 let's meow meow
-let's ride: riding star
 let's sing
 let's sing 2016
 lethal brutal racing
@@ -7579,7 +6970,6 @@ light bound
 light fairytale: episode 1
 light fall
 light of altair
-light tracer 2
 lightbender
 lightmare castle
 lightning warrior raidy
@@ -7590,7 +6980,6 @@ like a dragon ishin
 like a dragon pirate: yakuza in hawaii
 like a dragon: infinite wealth
 lil tanks
-lili : child of geos
 lilly knight and the three cities of lust
 lilo & stitch
 limbo
@@ -7603,7 +6992,6 @@ lines guarder
 ling
 ling: a road alone
 linguist fps - the language learning fps
-link: the unleashed nexus
 linked mask
 linklines
 links 2001
@@ -7620,7 +7008,6 @@ lisa
 lissi und der wilde kaiser
 lithium: inmate 39
 little big adventure
-little big adventure 2
 little big adventure: enhanced edition
 little big adventure: twinsen's quest
 little bombers returns
@@ -7636,7 +7023,6 @@ little nightmares iii
 little racers street
 little reaper
 little shop of treasures 2
-little soldiers
 little town hero
 little witch academia: chamber of time
 little witch in the woods
@@ -7647,9 +7033,7 @@ live for speed
 livelock
 livewire
 living world racing
-lizard
 lizards must die 2
-lkw raser 2
 lma manager 2007
 lma professional manager 2005
 lnf football manager 2001
@@ -7724,7 +7108,6 @@ lost god
 lost grimoires 2: shard of mystery
 lost grimoires 3: the forgotten well
 lost grimoires: stolen kingdom
-lost home
 lost horizon
 lost in dungeon
 lost in random
@@ -7733,10 +7116,7 @@ lost island
 lost island: eternal storm
 lost judgment
 lost lands: ice spell
-lost lands: mistakes of the past
 lost lands: redemption
-lost lands: the four horsemen
-lost lands: the wanderer
 lost letters of seraphina
 lost memories
 lost orbit
@@ -7757,11 +7137,7 @@ lost wing
 lost words: beyond the page
 lost: via domus
 lostwinds
-lotr: battle for middle-earth
-lotr: battle for middle-earth 2
-lotr: conquest
 lotr: return of the king
-lotr: rise of the witch-king
 lotr: war of the ring
 lotus challenge
 lotus lantern: rescue mother
@@ -7797,7 +7173,6 @@ ludus
 luftwaffe commander
 lugaru
 lula 3d
-lula pinball
 lumberhill
 lumberjack simulator
 lumberjack's dynasty
@@ -7810,9 +7185,6 @@ lumote
 luna and the moonling
 lunacid
 lunch lady
-lup
-lupa
-lurking danger
 lust for darkness
 lust from beyond
 luto
@@ -7828,7 +7200,6 @@ lysfanga: the time shift warrior
 m&m: the lost formula
 m.a.c.e.
 m.a.s.s. builder
-m.e.r.c.
 m.e.r.c. genesis
 m.i.a. - mission in asia
 m25 racer
@@ -7896,9 +7267,7 @@ magic 2015
 magic ball
 magic ball 2
 magic city detective: secret desire
-magic city detective: wings of revenge
 magic duels: origins
-magic gem
 magic quest
 magic seal
 magic the gathering: battlegrounds
@@ -7913,12 +7282,10 @@ magicmaker
 magicraft
 magna carte
 magnetic by nature
-magnetic: cage closed
 magrunner: dark pulse
 mahjong suite 2005
 mahjongg xp championship 2
 mahokenshi
-mai: child of ages
 maid of sker
 maiden and spell
 maiden and swordsman
@@ -7952,19 +7319,16 @@ mall tycoon 2
 mall tycoon 3
 malum
 man o' war: corsair - warhammer naval battles
-man of prey
 mana
 mana gloom
 manaya
 mandinga: a tale of banzo
 mandragora: whispers of the witch tree
 maneater
-manhattan chase
 manhunt
 manhunt 2
 manic minefields
 manifold garden
-mankind
 manor lords
 mantis burn racing
 manual samuel
@@ -7973,7 +7337,6 @@ maquette
 marble ball racing
 marble muse
 marble odyssey
-marble pop 3d
 marblize
 march
 march of the eagles
@@ -7995,16 +7358,13 @@ marlow briggs and the mask of death
 mars 2030
 mars 2120
 mars horizon
-mars invader
 mars or die!
 mars simulator - red planet
 mars survivors
 mars taken
-mars to earth
 mars: chaos menace
 mars: war logs
 marsupilami: hoobadventure
-martha
 martha is dead
 martial arts: capoeira
 martian gothic
@@ -8018,13 +7378,9 @@ marvel's guardians of the galaxy
 marvel's guardians of the galaxy [2021]
 marvel's midnight suns
 marvel's spider-man 2
-marvel: ultimate alliance
-marvel: ultimate alliance 2
 marvels spider-man remastered
 mary skelter 2
 marz: tactical base defense
-masha: forest tale
-mashed
 mashinky
 mask of eternity
 mask of mists
@@ -8041,10 +7397,8 @@ massive assault
 massive chalice
 massive cleavage vs zombies: awesome edition
 master detective archives: rain code plus
-master of disaster
 master of magic
 master of marbles
-master of monster 4
 master of orion (2016)
 master of orion 2
 master of orion 3
@@ -8053,7 +7407,6 @@ masters of anima
 mat hoffman's pro bmx
 mata hari
 matanga
-matanga 2
 matchbox rescue rigs
 matchmaking inc.
 matchpoint
@@ -8063,18 +7416,14 @@ matrimelee matsuri
 matt hayes fishing
 maui wowee
 max and the book of chaos
-max and the magic marker
 max payne
 max payne 2: the fall of max
 max payne 3
-max raider
 max: the curse of brotherhood
 maximum action
-maximus xv
 mayan death robots
 mayan prophecies: blood moon
 mayan prophecies: cursed island
-mayan prophecies: ship of spirits
 mayday: conflict earth
 mayhem brawler
 maze blaze
@@ -8126,8 +7475,6 @@ medieval lords: build, defend, expand
 medieval lords: kingdom under siege
 medieval mercs
 medieval total war
-medieval: kingdom wars
-medival survival
 medved hellraiser 2
 meet the robinsons
 meg 9: lost echoes
@@ -8139,8 +7486,6 @@ mega man battle network legacy collection vol. 2
 mega man x dive offline
 mega man x: legacy collection
 mega man x: legacy collection 2
-mega man: legacy collection
-mega man: legacy collection 2
 mega mario
 megabyte punch
 megadimension neptunia vii
@@ -8157,16 +7502,11 @@ megarats
 megasphere
 megatagmension: blanc + neptune vs zombies
 megaton rainfall
-mein beautyhotel f�r tiere
-mein bester freund - i love ponys
 mein eigener bauernhof 2
 mein paradies fuer hunde
-meine tierarztpraxis in australien
 meine tierklinik
-meine tierpension 3
 mekazoo
 melbourne cup challenge
-meltdown
 melty blood: act cadenza
 melty blood: actress again current code
 melty blood: type lumina
@@ -8203,14 +7543,11 @@ merchants of brooklyn
 merchants of kaidan
 merek's market
 meridian: age of invention
-meridian: new world
-meridian: squad 22
 meritocracy of the oni & blade
 merv griffins crosswords
 mesel
 message quest
 messiah
-meta dogs
 metal dogs
 metal eden
 metal fatique
@@ -8240,7 +7577,6 @@ metal tales: fury of the guitar gods
 metal tales: overkill
 metal war
 metal wolf chaos xd
-metal: hellsinger
 metallic child
 metamorphosis
 metania
@@ -8258,8 +7594,6 @@ metro simulator
 metro simulator 2
 metro-police
 metro: exodus
-metro: last light
-metro: last light redux
 metrocide
 mewgenics
 mh-zombie
@@ -8306,8 +7640,6 @@ might & magic 8
 might & magic 9
 might & magic heroes vii
 might & magic x: legacy
-might & magic: clash of heroes
-might & magic: duel of champions
 might & magic: heroes vi
 mighty fight federation
 mighty goose
@@ -8315,7 +7647,6 @@ mighty no. 9
 mighty switch force collection
 mighty vikings
 mijn dierenkliniek
-mijn dierenpension
 mike was cursed
 miko gakkou monogatari: kaede episode
 militant
@@ -8325,13 +7656,11 @@ millennia
 million arthur: arcana blood
 mimpi dreams
 minar wars 2081
-mind dead
 mind over magic
 mind rover
 mind seize
 mind snares: alice's journey
 mind zero
-mind: path to thalamus
 mindball play
 mindseye
 minecraft dungeons
@@ -8353,7 +7682,6 @@ mini rollers
 mining industry simulator
 minoria
 minute of islands
-mio: memories in orbit
 mirage 7
 miriel saga
 mirror
@@ -8362,7 +7690,6 @@ mirror forge
 mirror of heaven
 mirror's edge
 mirrors edge: catalyst
-misery mansion
 miss kobayashi's dragon maid
 miss popularity
 missile command: recharged
@@ -8373,7 +7700,6 @@ missing: lost island
 mission 1545
 mission in asia
 mission indeed 2.0 fps
-mission president
 mission z
 mist hunter
 mist survival
@@ -8386,13 +7712,11 @@ mlb front office manager
 moai 7: mystery coast
 moai iv: terra incognita
 moai v: new generation
-moai vi: unexpected guests
 moai: build your dream
 mob enforcer
 mobile empire
 mobile forces
 mobile suit gundam seed: battle destiny
-mockba to berlin
 modafeharam
 model builder
 modern campaigns: korea '85
@@ -8405,7 +7729,6 @@ moebius: empire rising
 moero chronicle
 moero downhill night
 moero downhill night 2
-moho
 moleculous
 momiji from purgatory
 momodora iii
@@ -8427,7 +7750,6 @@ monolith
 monopoly
 monopoly 2
 monopoly 3
-monopoly by parker brothers
 monopoly plus
 monopoly tycoon
 monopoly: 2012 edition
@@ -8442,7 +7764,6 @@ monster energy supercross - the official videogame 3
 monster energy supercross - the official videogame 4
 monster energy supercross - the official videogame 5
 monster energy supercross - the official videogame 6
-monster energy supercross 25 - the official video game
 monster fair
 monster garage
 monster high: new ghoul in school
@@ -8470,11 +7791,9 @@ monster truck challenge
 monster truck championship
 monster trucks nitro
 monster trux extreme: offroad edition
-monster's den: the book of dread
 monsters domain
 monsters inc.
 monsters inc.: mikes monstrous adv.
-monsters inc.: pinball panic
 monsters vs. aliens
 monsters' den: godfall
 monstrum
@@ -8504,11 +7823,7 @@ moons of madness
 moonscars
 moonshine inc.
 moonwave overdrive
-moorhuhn atlantis
-moorhuhn im anflug
 moorhuhn x
-moorhuhn: tiger & chicken
-moorhuhn: wanted xxl
 moot district
 morbid: the lords of ire
 mordhau
@@ -8516,7 +7831,6 @@ mordheim: city of the damned
 more enemies
 morgen ihr luschen! - ausbilder schmidt
 morgenshtern
-morkredd
 moroi
 moros protocol
 morph girl
@@ -8524,9 +7838,7 @@ morphies law: remorphed
 morphine
 morphite
 morphopolis
-mortal dark
 mortal decay
-mortal fighter
 mortal kombat
 mortal kombat 11
 mortal kombat 4
@@ -8540,9 +7852,6 @@ mortal sin
 mortem
 mortificatio
 mortimer beckett and the secrets of spooky manor
-mortyr
-mortyr 2
-mortyr: operation storm
 moscow apocalypse
 moscow driver
 moss destruction
@@ -8592,7 +7901,6 @@ mount your friends 3d
 mountain bike adrenaline
 mountain of faith
 mountains and seas can be flat
-mouse: p.i. for hire
 mousecraft
 moving out
 moving out 2
@@ -8606,23 +7914,17 @@ mr.shifty
 ms baseball 2001
 ms golf 2001
 ms. holmes: five orange pips
-ms. holmes: the adventure of the mckirk ritual
-ms. holmes: the case of the dancing men
-ms. holmes: the monster of the baskervilles
 ms. pac-man
 ms. splosion man
 mtv celebrity deathmatch
 mtv's total request live trivia
 mtx: mototrax
-mud: fim motocross world championship
 mudoba
 mudrunner
 muffin knight
 mugen souls
 mugen souls z
 mulaka
-mulle meck
-mummys curse
 munchkin: quacked quest
 munin
 murder in the abbey
@@ -8692,12 +7994,10 @@ my kingdom for the princess iv
 my little baby
 my little dog adventure
 my little pony: a maretime bay adventure
-my little pony: fighting is magic
 my little riding champion
 my lovely wife
 my makeup
 my memory of us
-my mom is a witch
 my name is sarah
 my paper boat
 my pet rock
@@ -8711,7 +8011,6 @@ myastere: ruins of deazniff
 myha: return to the lost island
 myrne: the quest
 myst
-myst [2021]
 myst iii: exile
 myst iv: revelation
 myst v: end of ages
@@ -8729,27 +8028,20 @@ mystery case files: rewind
 mystery chronicle: one way heroics
 mystery crusaders: resurgence of the templars
 mystery expedition: prisoners of ice
-mystery legends: beauty and the beast
 mystery mine
 mystery mosaics 2
 mystery of the ancients: black dagger
 mystery of the ancients: curse of the black water
 mystery of the ancients: no escape
-mystery of the ancients: the sealed and forgotten
 mystery of the druids
 mystery p.i.: the london caper
 mystery p.i.: the lottery ticket
 mystery tales: art and souls
 mystery tales: master of puppets
-mystery trackers: fatal lesson
-mystery trackers: forgotten voices
 mystery trackers: four aces
 mystery trackers: raincliff
-mystery trackers: the fall of iron rock
-mystery trackers: the secret of watch hill
 mysteryville 2
 mystic blades
-mystic defense
 mystic diary: missing pages
 mystic pillars: a story-based puzzle game
 mystical riddles: snowy peak hotel
@@ -8762,8 +8054,6 @@ mythforce
 mythic ocean
 mythic wonders: the philosopher's stone
 mythical warriors
-myths of the world: born of clay and fire
-myths of the world: bound by the stone
 myths of the world: love beyond
 m�rchen forest
 m�rchen forest: mylne and the forest
@@ -8774,7 +8064,6 @@ naissancee
 namco museum 50th anniversary
 nameh bastan
 nancy drew dossier: lights, camera, curses!
-nancy drew: alibi in ashes
 nancy drew: curse of blackmoor manor
 nancy drew: danger by design
 nancy drew: danger on deception island
@@ -8784,7 +8073,6 @@ nancy drew: labyrinth of lies
 nancy drew: last train to blue moon
 nancy drew: legend of the crystal skull
 nancy drew: message in a haunted mansion
-nancy drew: midnight in salem
 nancy drew: secret of the old clock
 nancy drew: secrets can kill
 nancy drew: stay tuned for danger
@@ -8832,7 +8120,6 @@ nascar racing 4
 nascar sim racing
 nascar thunder 2003
 nascar thunder 2004
-nascar: the game 2013
 nash racing
 nasty rogue
 nation red
@@ -8887,13 +8174,11 @@ necromunda: underhive wars
 necronomicon
 necrophosis
 necropolis: a diabolical dungeon delve
-necrosis : reconfigurated
 necrosmith
 necrotopia
 necrovision
 necrovision: lost company
 need for speed (2016)
-need for speed 5
 need for speed: carbon
 need for speed: heat
 need for speed: high stakes
@@ -8932,9 +8217,7 @@ nelly cootalot: the fowl fleet
 nelo
 nemezis: mysterious journey iii
 neo hunter
-neo neo
 neo scavenger
-neo: the world ends with you
 neocense
 neofeud
 neogeo pocket color selection
@@ -8953,9 +8236,7 @@ neoverse
 nephise
 nephise begins
 nephise: ascension
-neptune: arena fps
 neptunia virtual stars
-neptunia: sisters vs sisters
 nerepis
 nerf blast arena
 nerf legends
@@ -8963,9 +8244,7 @@ nero
 nerve
 nerved
 nether: resurrected
-nethergate: resurrection
 netherworld covenant
-network q rac rally championship
 neuro
 neuro hunter
 nevan
@@ -9004,18 +8283,14 @@ new yankee in king arthur's court 4
 new yankee in santa's service
 new york city taxi simulator
 new york mysteries: high voltage
-new york mysteries: secrets of the mafia
 new york race
 newman haas racing
 nex machina
 nexagon deathmatch
 nexomon
-nexomon: extinction
 next car game: wreckfest
 next generation tennis 2003
 next jianghu 2
-next stop
-next stop 2
 nexuiz
 nexus
 nexus: one core
@@ -9041,8 +8316,6 @@ ni no kuni ii: revenant kingdom
 ni no kuni wrath of the white witch
 ni.bi.ru: bote der g�tter
 nibiru
-nibû
-nice 2
 niche
 nickelodeon all-star brawl
 nickelodeon all-star brawl 2
@@ -9058,7 +8331,6 @@ nigate tale
 nigel's journey: a working day
 night at the museum 2
 night delivery
-night gate
 night in the woods
 night mysteries: the amphora prisoner
 night of the blood moon
@@ -9068,10 +8340,8 @@ night shift
 night slashers x: wide - ash
 night slashers: remake
 night stone
-night trap: 25th anniversary edition
 night vigil
 night watch
-night watch racing
 nightcry
 nightfall: escape
 nightmare
@@ -9095,7 +8365,6 @@ nikita: the mystery of the hidden treasure
 nikoderiko: the magical world - director's cut
 nikopol: secrets of the immortals
 nimbus
-nina: agent chronicles
 nine parchments
 nine sols
 nine worlds: a viking saga
@@ -9154,12 +8423,10 @@ nobunaga's ambition: awakening
 nobunaga's ambition: shinsei
 nobunaga's ambition: sphere of influence
 nobunaga's ambition: taishi
-noch
 noctropolis
 nocturnal
 nocturnal hunt
 nocturne
-node: the last favor of the antarii
 noir chronicles: city of crime
 noir syndrome
 noisz
@@ -9172,7 +8439,6 @@ noosphere
 norco
 nordic ashes: survivors of ragnarok
 norland
-norr part ii: will walker
 norse: oath of blood
 norsk epistle
 north vs south
@@ -9190,7 +8456,6 @@ northmark: hour of the wolf
 nosferatu
 nosferatu's butler
 nostradamus
-nostradamus: the four horseman of the apocalypse
 not a hero
 not dying today
 not in heaven
@@ -9203,7 +8468,6 @@ nother
 nothing to lose
 nova antarctica
 nova flow
-novasphere 13
 novus inceptio
 nowhere prophet
 nowhere station
@@ -9257,11 +8521,8 @@ octopath traveler 0
 octopath traveler ii
 oddsparks: an automation adventure
 oddworld: abe's exoddus
-oddworld: munch's oddysee
-oddworld: new 'n' tasty!
 oddworld: soulstorm
 oddworld: stranger's wrath
-ode
 odyssey: the next generation science game
 of ash and steel
 of bird and cage
@@ -9287,7 +8548,6 @@ oh...sir!! the insult simulator
 oil enterprise
 oil rush
 oil tycoon
-oil tycoon 2
 oio: the game
 ok k.o.! lets play heroes
 ok! puzzle stars
@@ -9295,7 +8555,6 @@ okami hd
 okhlos: omega
 okinawa rush
 oknytt
-old evil
 old gods rising
 old school rally
 old time hockey
@@ -9311,7 +8570,6 @@ omerta: city of gangsters
 omg zombies!
 omikron: the nomad soul
 ominous horizons
-ominous objects: lumina camera
 omitted
 omni footman
 omni link
@@ -9323,7 +8581,6 @@ on open seas
 on the rain-slick precipice of darkness ep1
 on the road: truck simulator
 on the verge ii
-onde
 one bullet left
 one day for ched
 one dog story
@@ -9335,12 +8592,9 @@ one more dungeon
 one more dungeon 2
 one must fall: battlegrounds
 one night with stalin
-one piece: burning blood
 one piece: odyssey
 one piece: pirate warriors 3
 one piece: pirate warriors 4
-one piece: unlimited world red
-one piece: world seeker
 one punch man: a hero nobody knows
 one shell straight to hell
 one sole purpose
@@ -9379,14 +8633,12 @@ operation abyss: new tokyo legacy
 operation air assault 2
 operation alpha zylon
 operation babel: new tokyo legacy
-operation blitzsturm
 operation blockade
 operation covid 19
 operation flashpoint
 operation flashpoint 2
 operation flashpoint: red river
 operation matriarchy
-operation sandstorm
 operation steel tide
 operation thunderstorm
 operation tiger hunt
@@ -9433,8 +8685,6 @@ origin space
 original journey
 original war
 orion trail
-orion: dino beatdown
-orion: dino horde
 ortharion project
 orwell: ignorance is strength
 oscura: lost light
@@ -9452,7 +8702,6 @@ otherworld legends
 otherworld: spring of shadows
 otokomizu
 otto matic
-ottoman empire: spectacular millennium
 otxo
 ougon musou kyoku
 our darker purpose
@@ -9480,7 +8729,6 @@ out of the park baseball 25
 out of the park baseball 26
 out of time
 out there: oceans of time
-out there: omega edition
 outbound
 outbreak
 outbreak 2030
@@ -9501,11 +8749,8 @@ outcast: a new beginning
 outcast: second contact
 outcry
 outer wilds
-outfront 2
-outfront: diversants 2
 outland
 outlast
-outlast 2
 outlaw chopper
 outlaw golf
 outlaws
@@ -9535,7 +8780,6 @@ overgrowth
 overkill's the walking dead
 overload
 overlord
-overlord 2
 overlord: escape from nazarick
 overlord: fellowship of evil
 overlord: raising hell
@@ -9543,7 +8787,6 @@ overpass 2
 overpass: deluxe edition
 overpower
 override 2: super mech league
-overspeed
 overthrown
 overwatch
 overwhelm
@@ -9553,8 +8796,6 @@ oxenfree ii: lost signals
 oxide room 208
 oxygen not included
 ozymandias: bronze age empire sim
-p.a.m.e.l.a.
-pac rush 2
 pac-man and the ghostly adventures
 pac-man museum
 pac-man museum+
@@ -9568,26 +8809,21 @@ pac-man: championship edition 2
 pac-man: championship edition dx+
 pacbomber
 pacdoom 3
-pacer
 pacific drive
 pacific fighters
 pacific fighters: banzai
 pacific gunner
 pacific heroes
-pacific liberation force
 pacific storm
 pacific storm: allies
 pacific warriors
 pacify
-pacmania 2
 pacquest
 pacventure
 pagan peak vr
-pagan: absent gods
 pagui
 pahelika: revelations hd
 pain train
-pain train 2
 painkiller
 painkiller [2025]
 painkiller: hell & damnation
@@ -9598,7 +8834,6 @@ painkiller: resurrection
 paint the town red
 painted memories
 pako 2
-pal 6
 paladin duty: knights and blades
 paladins lance
 paleo pines
@@ -9613,9 +8848,6 @@ pandemic violence
 pandemonium
 pandemonium 2
 pandora's box
-pandora: chains of chaos
-pandora: eclipse of nashira
-pandora: first contact
 panelki
 pang adventures
 pangeon
@@ -9644,7 +8876,6 @@ panzer dragoon: remake
 panzer elite action: fields of glory
 panzer general 3d
 panzer general 4
-panzer girls
 panzer knights
 panzer paladin
 panzer strategy
@@ -9652,7 +8883,6 @@ panzer tactics hd
 panzer-elite
 panzerjagd
 panzerkrieg: burning horizon 2
-panzerschlacht
 paper beast - folded edition
 paper bride 2: zangling village
 paper dolls 2
@@ -9676,12 +8906,8 @@ paranoia happiness is mandatory
 paranoid
 paranormal activity: the lost soul
 paranormal files: enjoy the shopping
-paranormal files: fatal flaw
 paranormal files: fellow traveler
-paranormal files: ghost chapter
-paranormal files: price of a secret
 paranormal files: the tall man
-paranormal files: the trap of truth
 paranormal files: trials of worth
 paranormal state: poison spring
 paranormalhk
@@ -9690,11 +8916,9 @@ paraworld
 parcel
 parcel simulator
 pariah
-paris 1313 / paris 13 13
 paris-dakar rally
 parisian brasserie simulator
 park beyond
-parkan 2
 parkasaurus
 parkitect
 particle fleet: emergence
@@ -9706,7 +8930,6 @@ party hard
 party hard 2
 party hard tycoon
 party saboteurs: after party
-party service
 parvaneh: legacy of the light's guardians
 pascal's wager: definitive edition
 passpartout 2: the lost artist
@@ -9725,7 +8948,6 @@ pathologic 2
 pathologic 3
 pathologic classic hd
 pathway
-patrician 2 / patrizier 2
 patrician 3 / patrizier 3
 patrician iv / patrizier iv
 patriot
@@ -9745,18 +8967,14 @@ pax imperia: eminent domain
 pax nova
 pax romana
 payday 2
-payday: the heist
 pba pro bowling
 pba pro bowling 2021
 pba pro bowling 2026
 pba tour bowling 2001
-pc atletismo
 pc basket 2003
 pc building simulator
 pc building simulator 2
-pc calcio 2000
 pc calcio 7
-pc futbol 2000
 pc futbol 2005
 pc futbol 2007
 pc futbol 7
@@ -9767,9 +8985,7 @@ peaky blinders: mastermind
 peanut
 pearl harbor
 pecaminosa - a pixel noir game
-pee war !
 peggle nights deluxe
-pegit!
 penarium
 pendula swing
 penguins
@@ -9798,18 +9014,14 @@ perish
 perry rhodan: myth of the illochim
 perry rhodan: the adventure
 perry rhodan: the immortals of terra
-perseus: titan slayer
 perseverance
 persian nights 2: the moonlight veil
 persian nights: sands of wonders
 persian wars
-persona 3: portable
 persona 3: reload
 persona 4: golden
 persona 5: royal
 persona 5: strikers
-pesadelo
-pesadelo: regress�o
 pest control
 pet racer soccer
 pet show craze
@@ -9826,7 +9038,6 @@ petrovka 38 ½
 petz catz 2
 petz dogz 2
 pewdiepie: legend of the brofist
-pferd und pony: western star
 pga championship gold 2000
 pga tour 2k21
 pga tour 2k23
@@ -9866,7 +9077,6 @@ photonic distress
 pick me, honey!
 pier pressure
 pier solar and the great architects
-pigeon simulator
 pigsaw
 pike and shot
 pike and shot: campaigns
@@ -9893,7 +9103,6 @@ pinstripe
 pion
 pioneers of pagonia
 pipe mania
-pirate chronicles
 pirate hunter
 pirate isles
 pirate survival fantasy shooter
@@ -9925,7 +9134,6 @@ pixel puzzles: undeadz
 pixel shinobi: nine demons of mamoru
 pixel shopkeeper
 pixel strike 3d
-pixel z: gun day
 pixeline 6
 pixelines lillebror
 pixeljunk monsters 2
@@ -9933,18 +9141,15 @@ pixeljunk monsters ultimate
 pixeljunk shooter ultimate
 pixelus deluxe
 pizza commander
-pizza connection 2
 pizza connection 3
 pizza frenzy
 pizza slice
-pizza syndicate
 pizza titan ultra
 pizza tower
 pizzadude
 plague breaker
 plague inc: evolved
 planar conquest
-planes
 planescape torment
 planescape: torment - enhanced edition
 planet alpha
@@ -9988,8 +9193,6 @@ playboy: the mansion
 player manager 2000
 player manager 2003
 playing history 3: vikings
-playmobil: construction / bau
-playmobil: rescue / alarm
 playne : the meditation game
 playz
 please
@@ -10000,17 +9203,14 @@ pocket space empire
 pocket tanks
 pocky & rocky: reshrined
 poco in dungeon
-pode
 poi
 point of attack
 point of attack 2
-pokemon: trading card game
 poker night 2
 poker night at the inventory
 pok�mon uranium
 pok�mon xd: gale of darkness
 polandball: can into space!
-polar fox
 polaris sector
 polarity
 police 2
@@ -10025,7 +9225,6 @@ police stories
 police supercars racing
 police tactical training
 police tactics: imperio
-police: destruction street
 police: die polizei simulation
 political animals
 pollen
@@ -10046,8 +9245,6 @@ pool of radiance 2
 pool panic
 pool paradise
 pop idol
-pop life
-poppers
 poppy playtime
 popslinger
 popucom
@@ -10073,11 +9270,8 @@ post mortem
 post trauma
 post war dreams
 postal 2
-postal 3
 postal 4: no regerts
 postal redux
-postal: brain damaged
-postal: classic and uncut
 postworld
 potata
 potentia [2021]
@@ -10089,8 +9283,6 @@ power chips and high roller
 power chord
 power f1
 power of destruction
-power rangers: battle for the grid
-power rangers: ninja storm
 power rangers: super legends
 power washer hero
 powerboat gt
@@ -10107,10 +9299,8 @@ prank tv
 pre dusk
 pre-civilization: egypt
 pre-dynastic egypt
-pre:one
 precision racing
 predator simulator
-predestination
 prehistoric dude
 prehistoric kingdom
 prehistoric tales
@@ -10142,11 +9332,8 @@ primal carnage extinction
 primal fears
 primal light
 primal prey
-primal pursuit
-primative wars
 prime of flames
 prime world: defenders
-primera division stars
 primordia
 primordium - day zero
 prince of persia
@@ -10174,7 +9361,6 @@ prison tycoon
 prison tycoon 2
 prison tycoon 3: lock down
 prison tycoon 4: supermax
-prisoner [2017]
 prisoner [2018]
 prisoner of war
 pristine world
@@ -10220,9 +9406,6 @@ pro evolution soccer 2016
 pro evolution soccer 2017
 pro evolution soccer 2018
 pro evolution soccer 2019
-pro evolution soccer 3
-pro evolution soccer 4
-pro evolution soccer 5
 pro evolution soccer 6
 pro fishing simulator
 pro gamer manager
@@ -10233,7 +9416,6 @@ pro rally 2001
 pro rugby manager
 pro rugby manager 2015
 pro soccer cup 2002
-pro stroke golf: world tour 2007
 proboarder
 prodeus
 prodigy tactics
@@ -10242,7 +9424,6 @@ profane
 professional farmer 2014
 professional farmer 2017
 professional farmer: american dream
-professional farmer: cattle and crops
 professional lumberjack 2015
 professional manager 2006
 professor lupo and his horrible pets
@@ -10261,7 +9442,6 @@ project earth
 project eden
 project fashion
 project first contact
-project freedom
 project g
 project hastur
 project highrise
@@ -10269,7 +9449,6 @@ project hospital
 project hybrid
 project i.g.i
 project motor racing
-project night
 project nightmares
 project nightmares - case 36: henrietta kedward
 project nimbus
@@ -10279,7 +9458,6 @@ project remedium
 project rip
 project root
 project runway
-project stars
 project starship x
 project tarvotan
 project three
@@ -10289,10 +9467,7 @@ project warlock
 project warlock ii
 project wingman
 project wunderwaffe
-project x: light years
 project xinatra
-project: snowblind
-project:surviving
 projector face
 promethium
 prominence
@@ -10334,8 +9509,6 @@ pumpkin days
 punch a bunch
 punch club
 punch club 2: fast forward
-punic wars
-punished talents: dark knowledge
 punk wars
 puppetshow: lost town
 puppetshow: mystery of joyville
@@ -10359,7 +9532,6 @@ puyo puyo fever
 puyo puyo tetris
 puyo puyo tetris 2
 puzz 3d
-puzz loop
 puzzle battles o/t history
 puzzle blast
 puzzle chronicles
@@ -10371,11 +9543,9 @@ puzzle quest galactrix
 puzzle xp championship 2
 puzzlegeddon
 puzzles
-pylon: rogue
 pyramis
 pyre
 pyro fighters
-pyro tycoon
 pyroblazer
 q.u.b.e.
 q.u.b.e. 2
@@ -10444,7 +9614,6 @@ race on
 race the sun
 race to mars
 race with ryan
-race: the wtcc game
 racexxl space
 racing glider
 racing simulator 2
@@ -10457,7 +9626,6 @@ rad rodgers: world one
 radial-g: racing revolved
 radiant melodia
 radiation island
-radical drive
 radio commander
 radio general
 radio viscera
@@ -10466,7 +9634,6 @@ raft
 ragdoll kung fu
 rage
 rage 2
-rage [2011]
 rage against the zombies
 rage in peace
 rage of mages
@@ -10479,7 +9646,6 @@ ragnorium
 ragtag adventurers
 raid on taihoku
 raid on the ruhr
-raid: world war ii
 raidborn
 raiden iii
 raiden iv: overkill
@@ -10505,15 +9671,8 @@ rain world
 rainblood mirage
 rainbow billy: the curse of the leviathan
 rainbow six
-rainbow six: athena sword
-rainbow six: covert operations
-rainbow six: eagle watch
-rainbow six: lockdown
-rainbow six: raven shield
-rainbow six: rogue spear
 rainbow six: siege
 rainbow six: takedown
-rainbow six: urban operations
 rainbow six: vegas
 rainbow six: vegas 2
 raincouver
@@ -10584,25 +9743,20 @@ rc cars
 rc racing off road 2.0
 rc simulation 2.0
 rc toy machines
-rct 2: wacky worlds
 rds - the official drift videogame
 re-legion
 re.surs
 re:zero -starting life in another world- the prophecy of the throne
 reaching for petals
-reactivated
 ready for take off: a320 simulator
 ready or not
 reaktor
-real ball
 real bout fatal fury 2: the newcomers
 real boxing
 real boxing 2: remastered
-real crimes: der einhorn killer
 real estate tycoon
 real farm
 real heroes: firefighter
-real madrid: the game
 real pool 2
 real war
 real war: rogue state
@@ -10622,7 +9776,6 @@ realmyst: masterpiece edition
 realpolitiks
 realpolitiks ii
 reanimal
-reaper: tale of a pale swordsman
 reassembly
 reaver
 rebel cops
@@ -10656,7 +9809,6 @@ red baron [2005]
 red baron: arcade
 red barton and the sky pirates
 red colony uncensored
-red comrades 2: for the great justice
 red comrades 3: return of alaska
 red comrades save the galaxy: reloaded
 red dead redemption
@@ -10691,9 +9843,7 @@ red wings: aces of the sky
 red wings: american aces
 red's kingdom
 redeemer
-redemption [2024]
 redemption of liuyin
-redemption: saints and sinners
 redfall
 redguard
 redisruption
@@ -10701,13 +9851,9 @@ redline
 redneck ed: astro monsters show
 redneck jamboree
 redneck kentucky and the next generation chickens
-redo!
 redout
-redout 2
 redout: space assault
 redraptor
-redux: dark matters
-reel deal card games
 reel deal card games '09
 reel deal casino
 reel deal casino 2
@@ -10728,7 +9874,6 @@ reel deal vegas casino experience
 reentry: a space flight simulator
 refrain: prism memories
 reframed
-refuge
 regalia: of men and monarchs
 regenboogland
 regiments
@@ -10736,11 +9881,8 @@ regions of ruin
 regular factory: escape room
 reign of bullets
 reign of kings
-reign: conflict of nations
 reignmaker
 reigns
-reigns: game of thrones
-reigns: her majesty
 reincarnation asura zalandara: journey of carnage and redemption
 reise nach nordland
 relax it's aqua
@@ -10768,7 +9910,6 @@ remothered: broken porcelain
 remothered: tormented fathers
 removal man
 rendering ranger
-rending sky
 renegade ops
 renegade paintball
 renoir
@@ -10776,10 +9917,8 @@ renowned explorers: international society
 rent a hero
 replaced
 replicore
-reprobates: insel der verdammten
 reptiles: in hunt
 reptiloids
-republic
 republique remastered
 requiem
 requital
@@ -10820,12 +9959,10 @@ resident evil: requiem
 resident evil: revelations
 resident evil: village
 resident: evil revelations 2
-resilience: wave survival
 resolutiion
 resonance of fate/end of eternity
 resort tycoon: winter
 rest area simulator
-rest house
 rest house 2: the wizard
 rest in peace
 restaurant empire
@@ -10857,11 +9994,9 @@ returnal
 returner 77
 reus
 reus 2
-revenant
 revenge of the killer octopus
 revenge of the savage planet
 revenge of the titans
-revenge: rhobar's myth
 reverie knights: tactics
 reverie: sweet as edition
 reversion
@@ -10891,8 +10026,6 @@ rhythm doctor
 rhythm zone
 richard burns rally
 richman 10
-ricko's island
-rickys restaurant
 rico
 ricochet infinity
 ricochet lost worlds
@@ -10931,11 +10064,8 @@ rims racing
 rimworld
 ring of pain
 riot police
-riot: civil unrest
 riotball
-rip 2: strike back
 rip 3: the last hero
-rip: hell's army
 ripley's believe it or not
 ripout
 riptide gp2
@@ -10955,7 +10085,6 @@ rise of the tomb raider
 rise of the triad
 rise of venice
 rise of venice: beyond the sea
-rise: race the future
 risen
 risen 2
 risen 3
@@ -10966,7 +10095,6 @@ rising kingdoms
 rising star 2
 rising storm
 rising sun: pacific front
-risk 2
 risk of rain
 risk of rain 2
 risk of rain returns
@@ -10979,13 +10107,11 @@ rival megagun
 rival realms
 rival stars horse racing
 rivalia: dungeon raiders
-rive: wreck, hack, die, retry!
 river city girls
 river city girls 2
 river city ransom: underground
 river city saga: three kingdoms
 river city super sports challenge ~all stars special~
-river city: rival showdown
 river tails: stronger together
 riverbond
 riverhill trials
@@ -11015,8 +10141,6 @@ roads of rome: new generation
 roads to fantasy
 roadside assistance simulator
 roadwars
-roady life
-roaming the stars
 robbie swifthand and the orb of mysteries
 robby's adventure
 robin hood
@@ -11105,8 +10229,6 @@ rogues like us
 rohoen rumble
 roland garros 2000
 roland garros 2001
-roland garros 2002
-roland garros 2003
 roland garros 99
 rollcage
 rollcage stage ii
@@ -11124,7 +10246,6 @@ rollossus
 roly poly
 roman trahtenberg
 roman triumph: survival city builder
-romance of the three kingdoms 12
 romance of the three kingdoms 13
 romance of the three kingdoms 8 remake
 romance of the three kingdoms xi
@@ -11178,9 +10299,6 @@ royal envoy 2
 royal envoy 3
 royal heroes
 royal legends: marshes curse
-royal legends: raised in exile
-royal romances: battle of the woods
-royal romances: the power of chosen one
 rpg fighter league
 rpg tycoon
 rtl beachvolleyball
@@ -11198,10 +10316,8 @@ rtl ski jump challenge 2004
 rtl ski jumping 2007
 rtl skispringen 2006
 rtl winter games 2007
-rtl winter sports 2008
 rts commander: smash the rebels
 rubber ninjas
-ruckkehr nack krondor
 ruffy and the riverside
 rugby 06
 rugby 08
@@ -11247,7 +10363,6 @@ runescape
 runestone keeper
 runeyana
 runic rampage
-runner2: future legend of rhythm alien
 runner3
 running gods
 running shadow
@@ -11257,7 +10372,6 @@ rush for berlin
 rush for berlin: rush for the bomb
 rush for glory
 rush for gold: california
-rush: a disney • pixar adventure
 russian fishing
 russian gangsta in hell
 russo-german war '41-'44
@@ -11274,17 +10388,11 @@ ryan's rescue squad
 rymdresa
 ryse: son of rome
 rysen
-r�tselhafte geheimnisse in der klinik
 s e v e r a n c e
 s-g erikssons world challenge
 s-g erikssons world manager
-s.o.e.: operation avalanche
-s.o.t.a - stalker online time anomaly
-s.r.a.c.s.
 s.t.a.l.k.e.r. 2: heart of chornobyl
 s.t.a.l.k.e.r.: call of pripyat
-s.t.a.l.k.e.r.: lost alpha
-s.t.a.l.k.e.r: clear sky
 s.t.a.l.k.e.r: shadow of chernobyl
 s.w.a.n.: chernobyl unexplored
 s.w.i.n.e.
@@ -11301,7 +10409,6 @@ sacred citadel
 sacred underworld
 sacrifice
 sacrifice your friends
-saddle club: willowbrook stables
 saddle up
 saddle up with pippa funnell
 saelig
@@ -11335,12 +10442,9 @@ sakura cupid
 sakura dungeon
 sakura sakura
 sakura wars
-sakura wars 2
-sakura wars 4
 salammbo
 saligia
 sally face
-salt
 salt 2: shores of gold
 salt and sacrifice
 salt and sanctuary
@@ -11381,7 +10485,6 @@ samurai warriors 4 dx
 samurai warriors 4-ii
 samurai warriors 5
 samurai warriors: spirit of sanada
-samurai: the rise of warrior
 samurai_jazz
 sanator: scarlet scarf
 sancticide
@@ -11394,7 +10497,6 @@ sands of aura
 sands of salzaar
 sandwiched by my wife and her sister
 sang-froid: tales of werewolves
-sango 4
 sango guardian: chaos generation
 sango heroes 7
 sanguo warriors vr
@@ -11412,8 +10514,6 @@ sapper: defuse the bomb simulator
 sapu
 sas anti terror force
 sas: secure tomorrow
-sas: zombie assault 4
-satanica
 satanist
 satellite command
 satellite reign
@@ -11422,7 +10522,6 @@ saturday morning rpg
 saturday night speedway
 saucer-like
 savage
-savage arena
 savage lands
 savage resurrection
 savant - ascent
@@ -11446,8 +10545,6 @@ sbk: superbike world championship 2011
 scacchi premium
 scalpers: turtle & the moonshine gang
 scania: truck driving simulator
-scar - squadra corse alfa romeo
-scarab tales
 scarf
 scarface: the world is yours
 scarlet nexus
@@ -11463,14 +10560,12 @@ scenner
 schach und matt 2
 schacht
 schar: blue shield alliance
-schiene & strasse
 schildmaid mx
 schlag den raab
 schlag den raab: das 3. spiel
 school labyrinth
 school of talent: suzu-route
 school tycoon
-schredder 9
 schr�dinger's cat and the raiders of the lost quark
 schuh des manitu
 schwebebahn simulator 2013
@@ -11486,7 +10581,6 @@ scorpion: disfigured
 scourge of war: ligny
 scourge of war: quatre bras
 scourge of war: waterloo
-scourge: outbreak
 scrabble
 scrabble 2003
 scrabble complete
@@ -11495,7 +10589,6 @@ scrabble online
 scrap garden
 scrap mechanic
 scrapnaut
-scraps: modular vehicle combat
 scratches
 screamer 4x4
 screamer [1995]
@@ -11505,7 +10598,6 @@ scribblenauts unmasked: a dc comics adventure
 scroll of taiwu
 scrutinized
 scuba: geheimnisse der meere
-scubeginners
 scum
 scythe: digital edition
 sd final fight
@@ -11525,7 +10617,6 @@ search and rescue 4
 search and rescue: vietnam medevac
 season ticket baseball
 season ticket baseball 2003
-season: a letter to the future
 seasons after fall
 seaworld adventure park tycoon 3d
 seaworld tycoon
@@ -11536,10 +10627,6 @@ second second
 second sight
 second sun
 secret chamber
-secret city: chalk of fate
-secret city: london calling
-secret city: mysterious collection
-secret city: sacred fire
 secret files: sam peters
 secret files: tunguska
 secret government
@@ -11553,7 +10640,6 @@ secret of the third planet: alice and a lilac sphere
 secret ponchos
 secret seeker
 secret service
-secret service 2
 secret service [2009]
 secret service: ultimate sacrifice
 secret weapons over normandy
@@ -11561,9 +10647,6 @@ secret wives club
 secrets of grindea
 secrets of rome
 secrets of the east
-secrets of worlds: cursed letters
-secrets of worlds: mystery agency
-section 13
 section 8
 section 8: prejudice
 sector 40: the soviet legacy
@@ -11574,7 +10657,6 @@ seed of life
 seed of the dead
 seed of the dead: sweet home
 seeking evil: the wendigo
-seen
 seers isle
 sega bass fishing
 sega classics
@@ -11597,13 +10679,10 @@ semblance
 sengoku
 sengoku dynasty
 sengoku jidai: shadow of the shogun
-sengoku musou 2
 senko no ronde 2
 senran kagura estival versus
 senran kagura shinovi versus
-senran kagura: bon appétit! - full course
 senran kagura: burst re newal
-senran kagura: peach beach splash
 senran kagura: reflexions
 sense of the devil
 sensei 2
@@ -11612,7 +10691,6 @@ sentimental k
 sentinel
 sentinel 3: homeworld
 sentinel 4: dark star
-sentinel: cursed knight
 sentinel: descendants in time
 sentinels of freedom
 sentinels of the multiverse
@@ -11677,7 +10755,6 @@ shadow force
 shadow gambit: the cursed crew
 shadow gangs
 shadow harvest
-shadow heroes: vengeance in flames
 shadow labyrinth
 shadow man
 shadow of destiny
@@ -11702,15 +10779,11 @@ shadowrun
 shadowrun returns
 shadowrun: dragonfall
 shadowrun: hong kong
-shadows 2: perfidia
 shadows of kurgansk
-shadows of memories
 shadows of the damned: hella - remastered
 shadows of the empire
 shadows on the vatican - act i: greed
 shadows peak
-shadows: awakening
-shadows: heretic kingdoms
 shadowside
 shadowy contracts
 shadwen
@@ -11749,7 +10822,6 @@ shattered origins: guardians of unity
 shattered planet
 shattered suns
 shattered union
-shattered: tale of the forgotten king
 shatterline
 shaun white skateboarding
 shaun white snowboarding
@@ -11758,7 +10830,6 @@ she remembered caterpillars
 she will punish them
 sheba: a new dawn
 sheep
-sheep dog'n wolf
 shellshock 2: blood trails
 shellshock live
 shellshock: nam '67
@@ -11772,8 +10843,6 @@ shepherds of the abyss
 sheptun
 sherlock holmes vs arsène lupin
 sherlock holmes vs jack the ripper
-sherlock holmes: chapter one
-sherlock holmes: crimes and punishments
 sherlock holmes: nemesis
 sherlock holmes: the awakened
 sherlock holmes: the devil's daughter
@@ -11789,16 +10858,12 @@ shift quantum
 shiftlings
 shikari rising
 shikigami no shiro ex
-shikigami no shiro ii
-shikigami no shiro iii
 shin chan: me and the professor on summer vacation - the endless seven-day journey
 shin megami tensei iii: nocturne
 shin megami tensei v: vengeance
 shin sangokumusou 3 hyper
-shin sengoku musou 2
 shineg in the bullethell
 shiness: the lightning kingdom
-shing!
 shining force ii
 shining in the darkness
 shining resonance: refrain
@@ -11811,7 +10876,6 @@ shio
 ship graveyard simulator
 ship graveyard simulator 2
 ship of fools
-ship simulator: maritime search and rescue
 shiplord
 shipwreck escape
 shirone: the dragon girl
@@ -11825,10 +10889,8 @@ shogun 2: total war
 shogun: warlord edition
 shoot many robots
 shooting blaster big bang boom
-shootout(systemd)
 shoppe keep
 shoppe keep 2: business and agriculture rpg simulation
-shopping mania
 short fuse
 shortest trip to earth
 shoulders of giants
@@ -11840,7 +10902,6 @@ shred! 2 - freeride mountainbiking
 shred! 2 - ft sam pilgrim
 shredder 8
 shredders
-shrek 2: team action
 shrek 2: the game
 shrek superslam
 shrek the third
@@ -11852,7 +10913,6 @@ shu
 shuffle!
 shuriken and aliens
 shutter
-shutter 2
 shutter island
 shuyan saga
 sick
@@ -11873,7 +10933,6 @@ signal simulator
 signal to noise
 signalis
 signs of life
-silence
 silence in the dark
 silence of the sleep
 silent descent
@@ -11882,7 +10941,6 @@ silent hill 3
 silent hill 4
 silent hill 5: homecoming
 silent hill f
-silent hunter 2
 silent hunter 3
 silent hunter 4: wolves of the pacific
 silent hunter 5: battle of the atlantic
@@ -11919,7 +10977,6 @@ simpleplanes
 simrail - the railway simulator
 simulacra 2
 sin / wages of sin
-sin episode 1: emergence
 sin slayers
 sinbad: legend of the seven seas
 sine mora
@@ -11977,7 +11034,6 @@ skinwalker hunt
 skinwalkers
 skitt
 skout
-skul: the hero slayer
 skull island: rise of kong
 skullgirls
 skulls of the shogun
@@ -12010,7 +11066,6 @@ skyward collapse
 slain
 slain: back from hell
 slam bolt scrappers
-slams city: hitler's escape
 slap village
 slashers keep
 slaughter 3: the rebels
@@ -12028,7 +11083,6 @@ sledders
 sledgehammer
 sleep awake
 sleep tight
-sleeping dawn
 sleeping dogs
 sleeping dogs: definitive edition
 sleepy head
@@ -12039,7 +11093,6 @@ slime rancher
 slime rancher 2
 slime-san
 slime-san: sheeple's sequel
-slingo deluxe
 slingo quest
 slingshot puzzle
 slip
@@ -12061,7 +11114,6 @@ snake pass
 snakeybus
 sneaky sneaky
 sniper
-sniper blacklist
 sniper elite
 sniper elite 3
 sniper elite 4
@@ -12075,20 +11127,13 @@ sniper ghost warrior contracts 2
 sniper training camp
 sniper: art of victory
 sniper: ghost warrior
-sniper: ghost warrior - contracts
-sniper: ghost warrior 2
-sniper: ghost warrior 3
-sniper: the manhunter
 snipz
 snk heroines: tag team frenzy
-snocross extreme
 snood
 snood towers
 snooker 19
 snoopy vs. the red baron
-snow battle princess sayuki
 snow drop
-snow globe: farm world
 snow moto racing freedom
 snow queen
 snow sakura
@@ -12096,7 +11141,6 @@ snowboard park tycoon
 snowcat simulator
 snowmobile racing
 snowrunner
-snowy: space trip
 snowy: the bear's adventures
 snuff
 so blonde
@@ -12114,24 +11158,19 @@ soda dungeon 2
 sodacity
 software inc.
 software tycoon
-sokoman 2
 sol 0: mars colonization
 sol cresta
 sol survivor
-sol: exodus
 solar 2
 solar ash
 solar explorer: new dawn
-solar panic: utter distress
 solar shifter ex
 solargene
 solarix
 solas and the white winter
 solasta: crown of the magister
 solateria
-solbrain: knight of darkness
 soldier elite
-soldier in the darkness
 soldier of fortune
 soldier of fortune 2
 soldier of fortune: payback
@@ -12181,14 +11220,11 @@ sonic r
 sonic riders
 sonic the hedgehog 4
 sonic wings: reunion
-sonic: lost world
 sonny
 sonority
-sons of ra
 sons of the forest
 sons of valhalla
 sophont
-sora
 sorades: die befreiung
 sorcerer king
 sorcerer king: rivals
@@ -12233,8 +11269,6 @@ south park: the fractured but whole
 south park: the stick of truth
 sovereignty: crown of kings
 soviet city
-soviet monsters: ekranoplans
-sp!te
 space accident
 space adventure cobra: the awakening
 space ark
@@ -12252,7 +11286,6 @@ space empires: star fury
 space engineers
 space food truck
 space force
-space god
 space hack
 space haste 2
 space horse
@@ -12264,7 +11297,6 @@ space hulk: the harbinger of torment
 space hunt
 space impossible
 space interceptor: project freedom
-space invaders extreme
 space journey
 space maze
 space mechanic simulator
@@ -12314,13 +11346,10 @@ spacelines from the far out
 spaceplan
 spacestation sim
 spakoyno: back to ussr 2.0
-spannende abenteuer: die verschollene grabkammer
 spark in the dark
 spark the electric jester 2
 spark the electric jester 3
 spartan
-spartan [2017]
-spartan: gates of troy
 spartans vs zombies defense
 speakeasy simulator
 spear of destiny: the final journey
@@ -12328,7 +11357,6 @@ spec ops
 spec ops 2: green berets
 spec ops: the line
 special counter force attack
-special enquiry detail: engaged to kill
 special force
 specimen 13
 specnaz 2
@@ -12358,8 +11386,6 @@ spellforce 2: dragon storm
 spellforce 2: faith in destiny
 spellforce 2: shadow wars
 spellforce 3
-spellforce: conquest of eo
-spellforce: order of dawn
 spellmaster: the saga
 spells & secrets
 spellspire
@@ -12376,22 +11402,15 @@ spider-man 2
 spider-man 3
 spider-man: shattered dimensions
 spider-man: the movie
-spider: rite of the shrouded moon
-spiderman: friend or foe
 spiderman: web of shadows
 spidersaurs
 spiiiders
 spike volleyball
-spike: the hedgehog
 spin & win
 spinnortality
 spintires
 spirit
 spirit hunters: infinite horde
-spirit legends: finding balance
-spirit legends: solar eclipse
-spirit legends: the aeon heart
-spirit legends: the forest wraith
 spirit legends: time for change
 spirit of speed 1937
 spirit of the north
@@ -12399,7 +11418,6 @@ spirit of the north 2
 spirit of the wolf
 spiritfarer
 spirits chronicles: born in flames
-spirits chronicles: flower of hope
 spirits of xanadu
 splasher
 splatter
@@ -12415,9 +11433,7 @@ split fiction
 split/second: velocity
 spongebob squarepants 2
 spongebob squarepants 3
-spongebob squarepants and friends
 spongebob squarepants nighty nightmare
-spongebob squarepants: battle for bikini bottom - rehydrated
 spongebob squarepants: titans of the tide
 spooky station
 spore
@@ -12425,7 +11441,6 @@ sporeborn dark
 sports car gt
 sportsman's challange
 sprawl
-spring! sprang! sprung!
 sprint cars: road to knoxville
 sprinter
 sproggiwood
@@ -12434,7 +11449,6 @@ spy kids 3d: game over
 spy tactics
 spyhack
 spyhunter: nowhere to run
-spyro: reignited trilogy
 sqiek
 squad assault: second wave
 squad battles: advance of the reich
@@ -12464,7 +11478,6 @@ standpoint
 star blaze
 star control: origins
 star crawlers
-star defender 2
 star drift: evolution
 star hammer: the vanguard prophecy
 star heritage
@@ -12546,7 +11559,6 @@ star wolves 3: civil war
 starbo: the story of leo cornell
 starbound
 starcraft
-starcraft ii: legacy of the void
 starcraft ii: wings of liberty
 starcrawlers
 starcrawlers: chimera
@@ -12562,7 +11574,6 @@ starfield
 starfield wars
 starfighter origins
 starforge
-stargate: timekeepers
 starion tactics
 starkanoid
 starlancer
@@ -12579,14 +11590,12 @@ starpoint gemini: warlords
 starport delta
 starrupture
 stars in shadow
-stars: cold toys
 starscape
 starshatter: gathering storm
 starshine legacy
 starship commander: arcade
 starship corporation
 starship saboteur: prototype
-starship soldiers
 starship theory
 starship traveller
 starship troopers
@@ -12628,10 +11637,6 @@ stay cool, kobayashi-san!: a river city ransom story
 stay home
 stay still
 stay still 2
-stcc
-stcc - the game
-stcc 2
-steal beasts
 stealth combat
 stealth force 2
 stealth labyrinth
@@ -12661,7 +11666,6 @@ steel saviour
 steel seed
 steel storm: burning retribution
 steel tide
-steel vampire
 steel walker
 steelborn
 steelrising
@@ -12669,7 +11673,6 @@ steinknacker deluxe
 steins;gate
 steins;gate 0
 steins;gate elite
-steins;gate: my darling's embrace
 stela
 stellar blade
 stellar monarch
@@ -12705,12 +11708,9 @@ stonedeep
 stonekeep
 stoneshard
 storage dealer simulator
-stories: the path of destinies
-storm angel
 storm in the glass 2
 storm lancers
 storm over the pacific
-storm: frontline nation
 stormblades
 stormhill mystery: family shadows
 stormrise
@@ -12724,7 +11724,6 @@ strafe
 strain tactics
 stranded
 stranded deep
-stranded sails: explorers of the cursed islands
 stranded: alien dawn
 strange brigade
 strange investigations: becoming
@@ -12762,7 +11761,6 @@ street fighter v
 street fighter x megaman
 street fighter x tekken
 street fighter: 30th anniversary collection
-street fighters: bay first
 street heat
 street hero
 street legal
@@ -12775,7 +11773,6 @@ street racer europe
 street racing battle
 street racing syndicate
 street striker
-street wars
 streets of fury ex
 streets of kamurocho
 streets of moscow
@@ -12794,7 +11791,6 @@ strike force 3
 strike force: arctic storm
 strike force: red cell
 strike force: remastered
-strike mission
 strike suit infinity
 strike suit zero
 strike suit zero: director's cut
@@ -12820,7 +11816,6 @@ stronghold: warchest
 stronghold: warlords
 stuart little 2
 stubbs the zombie
-student age
 study of unusual: forest of secrets
 stuntfest
 sturmwind ex
@@ -12842,7 +11837,6 @@ submerged: hidden depths
 submersed
 subnautica
 subnautica 2
-subnautica: below zero
 subsea relic
 subsideria
 subsistence
@@ -12863,9 +11857,6 @@ sudden strike 5
 sudden strike forever
 sudden strike: the last stand
 sudeki
-sudoku: ball detective
-sudoku: tied up and bound
-suffer 2
 sugar crime
 sugar tanks
 sugarmill
@@ -12905,7 +11896,6 @@ sunwards
 super 1 karting simulation
 super alloy ranger
 super army of tentacles 3: the search for army of tentacles 2
-super bear: hunt for the lost beer
 super bomberman collection
 super bomberman r
 super bomberman r 2
@@ -13010,24 +12000,16 @@ supreme ruler ultimate
 supreme ruler: 1936
 supreme ruler: cold war
 supreme ruler: the great war
-supreme snowboarding
 sure shot 3d
 surf world series
 surface: game of gods
-surface: lost tales
-surface: project dawn
 surface: reel life
-surface: the noise she couldn't make
 surface: the soaring city
 surgeon simulator 2013
-surrogate
 survisland
-survival
 survival & horror: hangsman's rope
-survival & horror: mortanis prisoners #1
 survival is not enough
 survival zombies: the inverted evolution
-survival: fountain of youth
 survivalist
 survivalist: invisible strain
 survive after hell
@@ -13042,7 +12024,6 @@ surviving the aftermath
 surviving west
 survivor
 survivor mercs
-survivor ultimate
 sushiparty2
 suvorov military school: a modern history
 suzuki alstare extreme racing
@@ -13106,9 +12087,7 @@ sylvio 2
 symbiocom
 symmetry
 symphonic rain
-symphony
 symphony of war: the nephilim saga
-syndicate
 syndrome
 synergia
 synthetik
@@ -13119,8 +12098,6 @@ system crash
 system shock 2
 system shock: remake
 s�bastien loeb rally evo
-t-72: balkans on fire
-t.a.r.s
 t.e.c. 3001
 t4 funeral
 table top racing: world tour
@@ -13128,7 +12105,6 @@ tabletop defense
 tabletop gods
 tabletop simulator
 taboo trial
-tabs
 tachyon project
 tachyon wars
 tachyon: the fringe
@@ -13136,21 +12112,17 @@ tacoma
 tactical combat department
 tactical manager 3
 tactical troops: anthracite shift
-tactics & strategy master 2: princess of holy light
 tactics ogre: reborn
 taekwondo grand prix
-tag war
 tahira: echoes of the astral empire
 taiga
 taiker
-taiko no tatsujin: the drum master!
 taiko risshiden v dx
 taiku mansion
 tailquest defense
 tails of iron
 tails of iron 2: whiskers of winter
 tainted grail: conquest
-tainted grail: the fall of avalone
 taisho x alice
 taito legends
 taito legends 2
@@ -13161,7 +12133,6 @@ take on helicopters
 take on mars
 take that
 takeda
-takeda 3
 takedown: red sabre
 taken
 taken soul | đoạt mệnh
@@ -13182,8 +12153,6 @@ tales of graces f remastered
 tales of hongyuan
 tales of inca: lost land
 tales of kenzera: zau
-tales of lagoona: frauds, forgeries and fishsticks
-tales of lagoona: orphans of the ocean
 tales of maj'eyal
 tales of symphonia
 tales of the neon sea
@@ -13192,7 +12161,6 @@ tales of vesperia: definitive edition
 tales of xillia: remastered
 tales of zestiria
 talisman
-talisman: origins
 tallowmere
 tamarin
 tangled: the video game
@@ -13214,7 +12182,6 @@ tanks vs demons
 tanuki sunset
 tap heroes
 tap ninja
-tape: unveil the memories
 tapsonic bold
 tar alterra adventure game
 tarr chronicles: sign of ghosts
@@ -13278,8 +12245,6 @@ telefrag vr
 teleglitch
 teletubbies
 tell me why
-telling lies
-tellurian defence
 tembo the badass elephant
 tempest
 tempest 4000
@@ -13302,7 +12267,6 @@ tennis masters series 2003
 tennis titans
 tennis world tour
 tennis world tour 2
-tension
 tenta shooter
 tequila zombies 3
 teratopia
@@ -13320,7 +12284,6 @@ terra nil
 terra ventura
 terra wars: ny invasion
 terracide
-terraformer: expedition to mars
 terraformers
 terrain of magical expertise
 terraria
@@ -13344,7 +12307,6 @@ tesla force
 tesla vs lovecraft
 tesla's best friend
 tesla's tower: the wardenclyffe mystery
-tesla: the weather man
 teslagrad
 teslagrad 2
 tesseract
@@ -13466,7 +12428,6 @@ the cat lady
 the catch: carp & coarse
 the cave
 the chant
-the chaos engine
 the chase
 the cherry orchard
 the chosen warriors
@@ -13477,8 +12438,6 @@ the christmas spirit: journey before christmas
 the chronicles of narnia
 the chronicles of narnia: prince caspian
 the chronicles of riddick
-the chronicles of riddick: aoda
-the chronicles: wasteland assault
 the church in the darkness
 the cinema rosa
 the clans: saga of the twins
@@ -13512,7 +12471,6 @@ the curse of nordic cove
 the cursed crusade
 the cursed forest
 the da vinci code
-the dark crystal: age of resistance tactics
 the dark eye : book of heroes
 the dark eye: chains of satinav
 the dark heart of balor
@@ -13562,7 +12520,6 @@ the emerald maiden: symphony of dreams
 the emperors mahjong
 the end is nigh
 the end: inari's quest
-the entente
 the entropy centre
 the equinox hunt
 the escapists
@@ -13596,7 +12553,6 @@ the final take
 the firelord
 the first berserker: khazan
 the first friend
-the first odyssey
 the first templar
 the first tree
 the flame in the flood
@@ -13605,7 +12561,6 @@ the fog
 the forbidden arts
 the forest
 the forgotten city
-the forgotten fairy tales: canvases of time
 the free ones
 the french and indian war
 the frostrune
@@ -13614,7 +12569,6 @@ the fruit of grisaia
 the galactic junkers
 the game of life 2
 the game of life: the official 2016 edition
-the gameshow
 the gardens between
 the ghost train
 the girl and the robot
@@ -13653,11 +12607,8 @@ the gunk
 the guy game
 the hand of glory
 the hand of merlin
-the haunted: hells reach
-the heat of war
 the hell hives
 the hell in vietnam
-the hike
 the hive
 the hobbit
 the hong kong massacre
@@ -13754,7 +12705,6 @@ the last hope
 the last hope: atomic bomb - crypto war
 the last hope: trump vs mafia
 the last hunt
-the last of the core
 the last of us
 the last oricru
 the last remnant
@@ -13769,25 +12719,15 @@ the last sunshine: rekindled
 the lastonesleft
 the legacy
 the legacy: prisoner
-the legacy: the tree of might
 the legend of bum-bo
 the legend of crystal valley
 the legend of dark witch 2
 the legend of dark witch: renovation
-the legend of heroes kai no kiseki
 the legend of heroes: hajimari no kiseki
-the legend of heroes: kuro no kiseki ii -crimson sin-
-the legend of heroes: trails beyond the horizon
 the legend of heroes: trails in the sky
 the legend of heroes: trails in the sky sc
-the legend of heroes: trails in the sky the 3rd
 the legend of heroes: trails into reverie
-the legend of heroes: trails of cold steel
-the legend of heroes: trails of cold steel ii
-the legend of heroes: trails of cold steel iii
-the legend of heroes: trails of cold steel iv
 the legend of heroes: trails through daybreak
-the legend of heroes: trails through daybreak ii
 the legend of korra
 the legend of nayuta: boundless trails
 the legend of the prophet and the assassin
@@ -13809,13 +12749,10 @@ the long dark
 the long journey home
 the long reach
 the longing
-the lord of the ring: war in the north
 the lord of the rings: gollum
-the lord of the rings: return to moria
 the lost
 the lost cases of sherlock holmes
 the lost chronicles of zerzura
-the lost key
 the lost legends of redwall: the scout
 the lost village
 the low road
@@ -13835,7 +12772,6 @@ the millionaire of 3 kingdoms iv
 the mimic
 the mims beginning
 the missing few
-the missing: island of lost ships
 the missing: j.j. macfield and the island of memories
 the mobius machine
 the moment of silence
@@ -13888,7 +12824,6 @@ the padre
 the painscreek killings
 the park
 the partners
-the path to die
 the pathless
 the pegasus expedition
 the persistence
@@ -13934,7 +12869,6 @@ the real man summer championship 2019
 the red exile
 the red lantern
 the red solstice
-the regiment
 the renovator: origins
 the repairing mantis
 the rewinder
@@ -14121,7 +13055,6 @@ the trials
 the tudors: hidden object adventure
 the turing test
 the turkey of christmas past
-the twin heroes
 the twins' experiment
 the typing of the dead: overkill
 the uncertain
@@ -14139,7 +13072,6 @@ the valiant
 the valley in my mind
 the vanishing of ethan carter
 the village
-the visitors
 the void
 the voidness: lidar horror survival game
 the walking dead
@@ -14189,7 +13121,6 @@ the woods: vr escape the room
 the world after
 the zombiest adventures
 thea 2: the shattering
-thea: the awakening
 theater of carnage
 theatre of war 2: africa 1943
 theatre of war 2: kursk 1943
@@ -14202,16 +13133,13 @@ them's fightin' herds
 them: the summoning
 theme hospital
 theme hospital 2
-theme park manager
 theme park studio
 theme park world
-thememory
 thenightfall
 theocracy
 there came an echo
 there is no game : wrong dimension
 there is no light
-there is no tomorrow
 there was a dream
 there was the moon
 there's poop in my soup
@@ -14222,7 +13150,6 @@ they came from the skies
 they're alive
 thick air
 thief
-thief (2014)
 thief 2
 thief 3
 thief of thieves
@@ -14235,18 +13162,15 @@ thirty years' war
 this bed we made
 this is a ghost
 this is the police
-this is the police 2
 this is the president
 this is the zodiac speaking
 this land is my land
 this war of mine
-thomas & friends: wonders of sodor
 thorgal
 thornyway
 those who remain
 three defilements
 three kingdoms: mushouden
-three kingdoms: the last warlord
 three kingdoms: zhao yun
 thrillville: off the rails
 thrive: heavy lies the crown
@@ -14274,7 +13198,6 @@ tidal tribe
 tides of war
 tie fighter
 tiebreak+: official game of the atp and wta
-tien
 tiger woods pga tour 06
 tiger woods pga tour 07
 tiger woods pga tour 08
@@ -14289,10 +13212,7 @@ time commando
 time loader
 time machine
 time mysteries: inheritance - remastered
-time mysteries: the ancient spectres
-time mysteries: the final enigma
 time of shadows
-time of war
 time ramesside (a new reckoning)
 time recoil
 time rifters
@@ -14343,14 +13263,12 @@ titan souls
 titanfall 2
 titans of steel
 titeuf: méga-compet'
-title bout: championship boxing 2
 tito
 tmnt (2007)
 to be or not to be
 to end all wars
 to hell with hell
 to leave
-to serve and command
 to the light
 to the moon
 toadled
@@ -14386,7 +13304,6 @@ tomb raider 3
 tomb raider 4
 tomb raider 5: chronicles
 tomb raider [2013]
-tomb raider i-iii: remastered starring lara croft
 tomb raider iv-vi: remastered
 tomb raider: angel of darkness
 tomb raider: anniversary
@@ -14420,7 +13337,6 @@ tooth and tail
 top gun
 top gun: combat zone
 top gun: hard lock
-top shot 2
 top spin
 top spin 2
 top trumps adventures: dogs & dinosaurs
@@ -14431,7 +13347,6 @@ torchlight iii
 toren
 toricky
 torino winter olympics 2006
-torment: tides of numenera
 tormented souls
 tormented souls 2
 torn tales
@@ -14439,13 +13354,11 @@ toro
 torodo
 torrente
 torrente 3: el protector
-tortuga
 tortuga: two treasures
 tortured hearts
 toru
 total annihilation: battle tactics
 total annihilation: kingdoms
-total club manager 06
 total club manager 2003
 total extreme wrestling 2013
 total extreme wrestling 2019
@@ -14472,7 +13385,6 @@ totally spies: das monster aus dem sumpf
 totally spies: totally party
 totally spies: voodoo zauber
 totally unbalanced
-tottemo pheromone (silk 2)
 tough trucks
 touhou danmaku kagura: phantasia lost
 touhou dystopian
@@ -14481,12 +13393,6 @@ touhou ibunseki - ayaria dawn: recreation
 touhou kikeijuu ~ wily beast and weakest creature
 touhou makuka sai ~ fantastic danmaku festival part iii
 touhou mystias izakaya
-touhou: fearless frogslayer
-touhou: genso wanderer -foresight-
-touhou: genso wanderer -reloaded-
-touhou: new world
-touhou: nil soul
-touhou: scarlet curiosity
 toukiden 2
 toukiden: kiwami
 tour de france 2020
@@ -14538,7 +13444,6 @@ toy soldiers: war chest
 toy story
 toy story 3: the video game
 toy story mania!
-toy wars: invasion
 toybox turbos
 trackmania
 trackmania sunrise
@@ -14559,7 +13464,6 @@ trailer park tycoon
 trailer shop simulator
 trailmakers
 trails in the sky: 1st chapter
-train driver
 train empire
 train fever
 train manager
@@ -14570,11 +13474,6 @@ train sim world 3
 train sim world 4
 train sim world 5
 train sim world: csx heavy haul
-train simulator
-train simulator 2014
-train simulator 2015
-train simulator 2016
-train simulator 2017
 train station renovation
 train station simulator
 train valley
@@ -14583,7 +13482,6 @@ trains & trucks tycoon
 trainz
 trainz 2004
 trainz railroad simulator 2006
-trainz: a new era
 traitors gate
 traktor racer
 traktor zetor simulator 2009
@@ -14613,7 +13511,6 @@ trapped dead
 trapped dead: lockdown
 trash horror collection
 trash sailors
-traumhochzeit: las vegas
 travellers rest
 traverser
 travis strikes again: no more heroes
@@ -14627,7 +13524,6 @@ treasure island: tatr
 treasure mole: winter vacations
 treasure of cutuma 3rd
 treasure planet
-treibjagd 3d
 trek to yomi
 trenches: world war 1 horror survival game
 trepang2
@@ -14649,7 +13545,6 @@ tribes of midgard
 tribes vengeance
 trick style
 tricked n' tuned
-trickshot
 tricky towers
 tricolour lovestory
 trident's wake
@@ -14657,7 +13552,6 @@ tridonis
 trifox
 trigger
 trigger witch
-trigon: space story
 trillion: god of destruction
 trine
 trine 2
@@ -14677,21 +13571,16 @@ trivial pursuit me
 trivial pursuit unhinged
 trixie in toyland
 troja: gates of troy
-troll
 troll and i
 troll von troy
 trollhunters: defenders of arcadia
 tron 2.0
 tron run/r
-tron: catalyst
 tron: evolution
-tron: identity
-trooper 1
 trophy bass 2007
 trophy hunter 2003
 trophy hunter 2007
 trophy hunting 4
-tropical escape
 tropical liquor
 tropical swaps
 tropico
@@ -14705,11 +13594,9 @@ trouble witches
 trouble witches origin
 troublemaker
 troublemaker 2: beyond dream
-troubles land
 troubleshooter
 truck & logistics simulator
 truck driver
-truck life
 truck mechanic simulator 2015
 truck mechanic: dangerous paths
 truck racer
@@ -14765,14 +13652,10 @@ turtle odyssey
 turtle odyssey 2
 tv farm 2
 tv giant
-tv star
 twelve minutes
 twilight monk
 twilight town: a cyberpunk fps
 twin mind: ghost hunter
-twin mind: murderous jealousy
-twin mind: nobodys here
-twin mind: power of love
 twin mirror
 twin ruin
 twin sector
@@ -14799,13 +13682,11 @@ typical nightmare
 typing of the dead
 typing space harrier
 typoman: revised
-tyr: chains of valhalla
 tyranny
 tyrian
 tyto ecology
 tzar
 tzompantli
-téléfoot manager 99
 u.f.o. k.o. tower defense
 uayeb
 uaz 4x4 racing
@@ -14825,7 +13706,6 @@ ufo2: extraterrestrials
 ufo: afterlight
 ufo: aftermath
 ufo: aftershock
-ufo: extraterrestrials
 uk truck simulator
 ukhar
 ukrainian ninja
@@ -14842,7 +13722,6 @@ ultimate epic battle simulator
 ultimate epic battle simulator 2
 ultimate fishing simulator
 ultimate fishing simulator 2
-ultimate general: civil war
 ultimate general: gettysburg
 ultimate hunt challenge
 ultimate mahjongg 5
@@ -14867,7 +13746,6 @@ ultrawings flat
 ultreïa
 umbrella corps
 umiro
-un voisin d'enfer!
 una aventura de cine e.s.
 unaided: 1939
 unalive 010
@@ -14877,7 +13755,6 @@ unbox
 unbox: newbie's adventure
 uncharted tides: port royal
 uncharted waters iv
-uncharted: legacy of thieves collection
 unclaimed world
 uncommon valor
 uncrashed: fpv drone simulator
@@ -14915,9 +13792,7 @@ undertown
 underworld ascendant
 undetected
 undungeon
-undying
 undying lantern
-unearthed: trail of ibn battuta
 unending dusk
 unepic
 unexplored
@@ -14931,13 +13806,11 @@ unholy
 uninvited guest
 united assault: battle of the bulge
 united assault: normandy 44
-united chronicles
 unity of command
 unity of command ii
 unium
 universal combat
 universe at war
-universe sandbox 2
 university tycoon
 unknown 9: awakening
 unknown fate
@@ -14949,22 +13822,18 @@ uno [2016]
 unravel
 unravel two
 unreal
-unreal 2
 unreal tournament 2003
 unreal tournament 2004
 unreal tournament 3
-unreal: tournament
 unruly heroes
 unsighted
 unsolved case: fatal clue
 unsouled
-unstoppable
 unstoppable gorg
 unsung warriors: prologue
 until dawn
 until we die
 unto the end
-untold history: descendant of the sun
 untouchable
 unturned
 unworthy
@@ -14979,11 +13848,9 @@ urban assault
 urban chaos
 urban empire
 urban extreme
-urban fight
 urban freestyle soccer
 urban trial freestyle
 urban trial playground
-urg
 urizen: shadows of the cold
 uro
 uro2
@@ -15015,7 +13882,6 @@ v8 challenge
 va-11 hall-a: cyberpunk bartender action
 vacant planet
 vacation adventures: cruise director 6
-vacation adventures: park ranger 9
 vagante
 vagrant fury
 vagrus: the riven realms
@@ -15039,15 +13905,10 @@ valthirian arc: hero school story
 valthirian arc: hero school story 2
 vambrace: cold soul
 vampire
-vampire - bloodlines
 vampire hunters
 vampire legends: the true story of kisilova
 vampire survivors
 vampire's fall: origins
-vampire: the masquerade - bloodlines 2
-vampire: the masquerade - coteries of new york
-vampire: the masquerade - reckoning of new york
-vampire: the masquerade - swansong
 vampirem
 vampires vs zombies
 vampires' melody
@@ -15083,15 +13944,12 @@ vengeance
 vengeance of mr. peppermint
 venture kid
 venture to the vile
-venture tycoon
 ver
 verdant skies
-verge: lost chapter
 verkehrgigant
 verlet swing
 verliebt in berlin
 verlies ii
-vermeer 2
 vermillion watch 4: in blood
 vermillion watch 5: london howling
 verminest
@@ -15100,7 +13958,6 @@ vernäht und zugeflixt!
 versailles 2
 versus
 vertical drop heroes hd
-vertical mission
 vertical strike: endless challenge
 vertiginous golf
 vertigo
@@ -15114,7 +13971,6 @@ victor vran
 victoria 3
 victoria ii
 victoria: an empire under the sun
-victoria: revolutions
 victory and glory: napoleon
 victory at sea
 victory at sea: ironclad
@@ -15124,8 +13980,6 @@ videoball
 vietcong
 vietcong 2
 vietnam war
-vietnam: black ops 2
-vigil: the longest night
 vigilantes
 viking brothers
 viking brothers 2
@@ -15136,12 +13990,9 @@ viking saga: epic adventure
 viking saga: the cursed ring
 viking squad
 viking vengeance
-viking: battle for asgard
 vikings: wolves of midgard
 vilde
 village and the witch
-village feud
-villagers
 vinewing
 violett
 viper racing
@@ -15156,7 +14007,6 @@ virtua tennis
 virtua tennis 2009
 virtua tennis 3
 virtua tennis 4
-virtual city
 virtual city 2: paradise resort
 virtual life 4
 virtual pool 2
@@ -15179,8 +14029,6 @@ viscera cleanup detail: santa's rampage
 viscera cleanup detail: shadow warrior
 viscerafest
 visions of mana
-visitor
-viva football
 viva nonno
 viva pinata
 vivisector: beast within
@@ -15200,7 +14048,6 @@ voidborn
 voidigo
 voidtrain
 voin
-volcan: defend the tower
 volgarr the viking ii
 volgarr: the viking
 voltage
@@ -15220,7 +14067,6 @@ voxel blast
 voyage to farland
 voyage: inspired by jules verne
 vugluskr: zombie rampage
-vulture strike
 w.a.r. soldiers
 wacki: kosmiczna rozgrywka
 wacky race
@@ -15234,15 +14080,12 @@ waking knightmare
 waking mars
 waking the glares
 walkerman
-walking girl: dead parking
 walking heavy
 walking zombie 2
 wall hanger
 wall of insanity
 wall-e
 wallace and gromit in project zoo
-wallace and gromit: project zoo
-wallace and gromits grand adventures
 wally and the fantastic predators
 wandering sword
 wanderlust travel stories
@@ -15252,14 +14095,12 @@ wanna run again: sprite girl
 wanted
 wanted corp.
 wanted dead or alive
-wanted guns
 wanted shadows
 wanted: dead
 wanted: weapons of fate
 war and peace
 war for the overworld
 war front: turning point
-war games inc.
 war heroes: invasion
 war hospital
 war hunter
@@ -15281,41 +14122,28 @@ war world
 war, the game
 warawara invaders
 warbanners
-warbirds 3: hc - bob - wwii 1940
 warbirds dogfights 2016
 warbirds: dogfights
 warbirds: world war ii combat aviation
 warblade
 warcommander
 warcraft 2
-warcraft 3: ft
-warcraft 3: roc
 warden's will
 warden: melody of the undergrowth
 wardogs: reds return
 wardoves: secret weapon of world war i
 warfare: im auge des terrors
 warfire
-wargame: airland battle
 wargame: european escalation
-wargame: red dragon
 wargames
 wargasm
 wargroove
 warhammer 40,000: battlesector
 warhammer 40,000: boltgun
 warhammer 40,000: chaos gate - daemonhunters
-warhammer 40,000: dakka squadron - flyboyz edition
 warhammer 40,000: dawn of war iii
 warhammer 40,000: deathwatch
-warhammer 40,000: gladius - relics of war
-warhammer 40,000: inquisitor - martyr
 warhammer 40,000: mechanicus
-warhammer 40,000: rogue trader
-warhammer 40,000: sanctus reach
-warhammer 40,000: shootas, blood & teef
-warhammer 40,000: space marine 2
-warhammer 40,000: space wolf
 warhammer 40000: armageddon
 warhammer 40000: dark crusade
 warhammer 40000: dawn of war
@@ -15323,20 +14151,11 @@ warhammer 40000: dawn of war 2
 warhammer 40000: dow 2 - chaos rising
 warhammer 40000: dow 2 - retribution
 warhammer 40000: firewarrior
-warhammer 40000: kill team
 warhammer 40000: regicide
 warhammer 40000: soulstorm
-warhammer 40000: space marine
-warhammer 40000: storm of vengeance
 warhammer age of sigmar: storm ground
 warhammer quest
 warhammer quest 2: the end times
-warhammer: arcane magic
-warhammer: chaosbane
-warhammer: dark omen
-warhammer: mark of chaos
-warhammer: the end times - vermintide
-warhammer: vermintide 2
 warkanoid
 warlander
 warlock 2: the exiled
@@ -15365,7 +14184,6 @@ warriors of vilvatikta
 warriors orochi 3: ultimate - definitive edition
 warriors orochi 4
 warriors wrath
-warriors: abyss
 wars across the world
 wars across the world: russian battles
 warsaw | warsaw parasol
@@ -15374,7 +14192,6 @@ warstride challenges
 warsworn: dragon of japan
 wartales
 wartile
-wartime
 wartorn
 warzone
 warzone 2100
@@ -15427,7 +14244,6 @@ we need to go deeper
 we were here too
 we. the revolution
 weakless
-wealth travel: the world 3
 weapon shop fantasy
 weather lord: following the princess
 weather lord: graduation
@@ -15453,8 +14269,6 @@ welcome to the game ii
 wells
 wenjia
 wer wird millionaer - party edition
-werewolf: the apocalypse - earthblood
-werewolf: the apocalypse - heart of the forest
 west front
 west of dead
 west of loathing
@@ -15509,12 +14323,10 @@ who knocks
 who must die
 who wants to be a millionaire [2020]
 who's that flying?!
-wick
 wicked witches
 wickland
 widower's sky
 wife quest
-wiggles
 wigmund
 wigmund: the return of the hidden knights
 wik and the fable of souls
@@ -15530,7 +14342,6 @@ wild journey
 wild ride
 wild rides
 wild russia
-wild season
 wild unknown
 wild west and wizards
 wild west chase
@@ -15550,7 +14361,6 @@ wildwood down
 will glow the wisp
 will of steel
 will rock
-will: follow the light
 williams f1 team driver
 willy
 willy jetman: astromonkey's revenge
@@ -15565,7 +14375,6 @@ windforge
 winds of trade
 windstorm/ostwind: ari's arrival
 windward
-wine tycoon
 winexy
 wing commander saga
 wing metal country
@@ -15609,25 +14418,21 @@ witch thief
 witchaction
 witchcraft
 witches & vampires
-witches' legacy: secret enemy
 witches' legacy: the charleston curse
 witches, heroes and magic
 witchfire
 witching tower vr
 witchspring r
 withering rooms
-within the blade
 wizard & warriors
 wizard of legend
 wizard of legend 2
 wizard with a gun
 wizardas
 wizardry 8
-wizards: wand of epicosity
 wizordum
 wizrogue: labyrinth of wizardry
 wlatcy moch: wrzod na dopie
-wm-nationalspieler
 wms slots: quest for the fountain
 wo long: fallen dynasty
 wobbly life
@@ -15635,10 +14440,6 @@ wolcen: lords of mayhem
 wolf simulator
 wolfenstein
 wolfenstein ii: the new colossus
-wolfenstein: enemy territory
-wolfenstein: the new order
-wolfenstein: the old blood
-wolfenstein: youngblood
 wolfquest
 wolfschanze 1944
 wolfschanze 2
@@ -15674,7 +14475,6 @@ world championship snooker 2003
 world championship snooker 2004
 world class poker with t.j. cloutier
 world class soccer
-world dance
 world enduro rally
 world fables
 world football
@@ -15688,7 +14488,6 @@ world of horror
 world of one
 world of outlaws
 world of subways 4: new york line 7
-world of subways vol 1: ny underground
 world of subways vol 2: u7 - berlin
 world of undead
 world of warcraft
@@ -15707,9 +14506,6 @@ world war 1: centennial edition
 world war ii combat: road to berlin
 world war ii fighters
 world war ii: pacific heroes
-world war ii: panzer claws
-world war ii: panzer claws ii
-world war ii: time of wrath
 world war iii
 world war z
 world war zero
@@ -15737,7 +14533,6 @@ worst case z
 wotheguel
 wounded
 wrack
-wrath: aeon of ruin
 wrc 10: fia world rally championship
 wrc 2: fia world rally championship
 wrc 3: fia world rally championship
@@ -15757,18 +14552,12 @@ wrongworld
 wsc real 2009
 wuchang: fallen feathers
 wulverblade
-wunderland
 wuppo
 wushu chronicles 2
 wuxia master
-ww i: the great war
-ww ii: panzer claws
 ww2 rebuilder
 ww2 sniper
 ww2: bunker simulator
-ww2: combat iwo jima
-ww2: frontline command
-ww2: iwo jima
 ww3: black gold
 wwe 2k battlegrounds
 wwe 2k15
@@ -15781,12 +14570,8 @@ wwe 2k20
 wwe 2k22
 wwe 2k23
 wwe 2k24
-wwe raw: ultimate impact
-wwe: raw
-wwi: aces of the sky
 wwii battle tanks: t-34 vs. tiger
 wwii tank commander
-wwii: battle over the pacific
 wyvrn: dragon flight vr
 x rebirth
 x virus
@@ -15796,7 +14581,6 @@ x-change
 x-change 2
 x-com enforcer
 x-com interceptor
-x-men 2
 x-men legends ii: rise of apocalypse
 x-men origins: wolverine
 x-men: the offical game
@@ -15816,8 +14600,6 @@ xanadu next
 xblaze code: embryo
 xblaze lost: memories
 xcom 2
-xcom: chimera squad
-xcom: enemy unknown
 xel
 xenia's ark
 xeno assault
@@ -15827,23 +14609,18 @@ xenon racer
 xenon valkyrie
 xenonauts
 xenotilt: hostile pinball action
-xenus 2: white gold
 xfield paintball 3
 xiaoqing / cyan
 xibalba
 xiii
-xiii [2020]
 xiii century: death or glory
 xiii century: rusich
-xin jian xia chuan qi
-xing: the land beyond
 xmas shooting-scramble
 xmoon
 xotic
 xpand
 xpand rally extreme
 xross dreams
-xtom 3d
 xtreme accuracy shooting
 xtreme air racing
 xtreme air racing 2
@@ -15854,7 +14631,6 @@ xuan-yuan sword ex: the gate of firmament
 xuan-yuan sword vii
 xuanyuan sword 3
 xuanyuan sword 3 legend: rift in the sky
-xuanyuan sword: could of han dynasty
 xyanide resurrection
 yaengard
 yaga
@@ -15869,11 +14645,9 @@ yakuza kiwami
 yakuza kiwami 2
 yakuza kiwami 3 & dark ties
 yakuza revenge
-yakuza: like a dragon
 yama
 yanpai simulator
 yaoling: mythical journey
-yar: forgotten throne
 yasai ninja
 yasha: legends of the demon blade
 yatzy
@@ -15909,9 +14683,6 @@ yoot tower
 you are empty
 you arrive in a town
 you don't know jack
-you don't know jack 2
-you don't know jack 3
-you don't know jack 4
 you don't know jack 6
 you have to win the game
 you must build a boat
@@ -15939,12 +14710,10 @@ yu-gi-oh! legacy of the duelist
 yu-gi-oh: power of chaos
 yu-no: a girl who chants love at the bound of this world
 yuko: tragi love story
-yuletide legends: frozen hearts
 yuletide legends: the brothers claus
 yuletide legends: who framed santa claus
 yume miru kusuri
 yumenikki -dream diary-
-yummy puzzle
 yuoni
 yuppie psycho
 yuros fantasy adventure
@@ -15975,7 +14744,6 @@ zcrew
 zdsimulator
 zed
 zedfest
-zehnkampf
 zeit 2
 zemsky sobor
 zengeon
@@ -15986,7 +14754,6 @@ zenodeath
 zeon 25
 zephon
 zero escape: the nonary games
-zero escape: zero time dilemma
 zero gunner 2
 zero hour
 zero strain
@@ -16002,7 +14769,6 @@ zibbs: alien survival
 zic - zombies in city
 ziggurat
 ziggurat 2
-ziggys chase
 zil truck rallycross
 zimbo
 zinuru the great
@@ -16041,13 +14807,11 @@ zombie pirates
 zombie playground
 zombie road rider
 zombie school survival
-zombie shoot
 zombie shooter
 zombie shooter 2
 zombie survivors 1
 zombie tycoon 2: brainhov's revenge
 zombie vikings
-zombie war: new world
 zombie wars: invasion
 zombieland: double tap - road trip
 zombies don't drive
@@ -16070,7 +14834,6 @@ zoo tycoon 2: endangered species
 zoo tycoon: ultimate animal collection
 zookeeper simulator
 zooloretto
-zoom: paparazzi im einsatz
 zoria: age of shattering
 zorro the chronicles
 zotrix
@@ -16079,12 +14842,8 @@ zulu response
 zuma deluxe
 zuma's revenge
 zumbi blocks 2
-zusi 3: aerosoft edition
-zwei 2
 zwei: the arges adventure
 zwei: the ilvard insurrection
 zzed
 ~azur ring~ virgin and slave's phylacterie
-ägyptens geheimnisse
-√letter - root letter -
 ｈａｃｋｍｕｄ
