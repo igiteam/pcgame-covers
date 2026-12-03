@@ -8,6 +8,8 @@ name: Build PC Games JSON
 # - Safer substring / collapsed matching: Collapsed alphanumeric strings (postal2 vs postal 2,
 #   brixoutxp vs brixout-xp) still match, while short strings (less than 5 characters) cannot match
 #   via loose substring containment—preventing false hits like gun matching gunship or ra matching ratchet.
+# - Inflected / stem matching & clear NOT FOUND logs: Normalizes common word endings/stems (such as
+#   verlore vs verlorene) and prints explicit "-> NOT FOUND" lines for every unmatched title.
 # - Consistent default cover & merge safety: Uses pcgame-cover-default.png as the placeholder URL
 #   and reloads reset/updated entries from main during save_and_push() so matched.txt and missing.txt
 #   stay accurate.
@@ -159,7 +161,7 @@ jobs:
           def fetch_json(url: str, retries: int = 4):
               headers = {
                   "Accept": "application/json",
-                  "User-Agent": "igiteam-pcgames-matcher/4.6",
+                  "User-Agent": "igiteam-pcgames-matcher/4.7",
               }
               fallback_waits = [10.0, 20.0, 40.0, 60.0]
               saw_429 = False
@@ -225,7 +227,9 @@ jobs:
               return "".join(ch for ch in normalized if not unicodedata.combining(ch))
 
           def strip_leading_junk(s: str) -> str:
-              return re.sub(r"^[^a-zA-Z0-9]+", "", s or "").strip()
+              # Strip leading apostrophe/articles like "'n " or symbols before normalizing
+              cleaned = re.sub(r"^['’]?n\s+(?=[a-zA-Z])", "", (s or "").strip(), flags=re.IGNORECASE)
+              return re.sub(r"^[^a-zA-Z0-9]+", "", cleaned).strip()
 
           def norm_title(s: str) -> str:
               return re.sub(r"[^a-z0-9]+", " ", strip_leading_junk(strip_accents(s)).lower()).strip()
@@ -233,6 +237,10 @@ jobs:
           def normalize_token(tok: str) -> str:
               if tok in ROMAN_NUMERALS:
                   return ROMAN_NUMERALS[tok]
+              # Inflected / stem normalization for plural or adjectival endings
+              for suffix in ("ene", "ing", "ed", "er", "es", "e", "s"):
+                  if len(tok) - len(suffix) >= 5 and tok.endswith(suffix):
+                      return tok[: -len(suffix)]
               if len(tok) >= 5 and tok.endswith("s") and not tok.endswith(("ss", "us", "is")):
                   return tok[:-1]
               return tok
@@ -340,7 +348,6 @@ jobs:
                           val = line.strip().lower()
                           if val:
                               disk_checked.add(val)
-                  # Keep checked titles that are either still in disk_checked or matched in this run
                   matched_now = {
                       str(it.get("title") or "").strip().lower()
                       for it in full_list
@@ -461,6 +468,19 @@ jobs:
                               return val
               return ""
 
+          def shared_stem_count(t_set: set[str], c_set: set[str]) -> int:
+              if not t_set or not c_set:
+                  return 0
+              matched = set(t_set & c_set)
+              for tt in t_set:
+                  if tt in matched or len(tt) < 5:
+                      continue
+                  for ct in c_set:
+                      if len(ct) >= 5 and (tt.startswith(ct[:5]) or ct.startswith(tt[:5])):
+                          matched.add(tt)
+                          break
+              return len(matched)
+
           def search_moby_cover(raw_title: str) -> str:
               full_query = build_full_search_query(raw_title)
               fallback_query = build_fallback_query(full_query)
@@ -502,7 +522,7 @@ jobs:
                   if not target_tokens or not cand_tokens:
                       return (False, 0.0)
 
-                  shared = len(target_tokens & cand_tokens)
+                  shared = shared_stem_count(target_tokens, cand_tokens)
                   if shared == 0:
                       return (False, 0.0)
 
@@ -605,7 +625,7 @@ jobs:
                   else:
                       if not item.get("cover_url"):
                           item["cover_url"] = placeholder_url
-                      print(f"[{processed_this_run}] {title} (query: '{build_full_search_query(title)}') -> no cover", flush=True)
+                      print(f"[{processed_this_run}] {title} (query: '{build_full_search_query(title)}') -> NOT FOUND", flush=True)
 
                   if save_every > 0 and processed_this_run % save_every == 0:
                       save_and_push(full_games, checked_set, f"live checkpoint {processed_this_run}")
