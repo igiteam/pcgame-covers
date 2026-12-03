@@ -1,0 +1,210 @@
+name: Audit Mismatched Covers
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'pcgames.json'
+      - 'matched.txt'
+      - '.github/workflows/audit-mismatched-covers.yml'
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: audit-mismatched-covers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Audit pcgames.json and matched.txt for mismatched covers
+        run: |
+          python3 -u - <<'EOF'
+          import json
+          import os
+          import re
+          from urllib.parse import urlparse
+
+          STOPWORDS = {
+              "the", "a", "an", "and", "or", "of", "to", "in", "on", "for",
+              "with", "from", "at", "by", "vs", "edition", "remastered",
+              "remake", "definitive", "complete", "collection", "goty",
+              "game", "year", "deluxe", "gold", "standard", "special",
+              "enhanced", "directors", "cut", "hd", "pc", "windows", "dos"
+          }
+
+          ROMAN_MAP = {
+              "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6",
+              "vii": "7", "viii": "8", "ix": "9", "x": "10"
+          }
+
+          PLATFORM_SUFFIX_RE = re.compile(
+              r"-(?:windows|dos|linux|mac|macos|macintosh|amiga|atari|commodore|"
+              r"playstation|ps[1-5]|psp|ps-vita|xbox|nintendo|switch|wii|ds|3ds|"
+              r"game-boy|dreamcast|saturn|genesis|snes|nes|ios|android|browser|"
+              r"web|pc-booter|windows-3x|windows-apps|fm-towns|msx|pc-98|pc-88|"
+              r"sharp-x68000|zx-spectrum|cpc|bbcmicro)(?:-[a-z0-9]+)*-"
+              r"(?:front|back|media|inside|manual|other)-cover\.[a-z0-9]+$"
+          )
+
+          def normalize_token(tok: str) -> str:
+              tok = ROMAN_MAP.get(tok, tok)
+              if len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+                  tok = tok[:-1]
+              return tok
+
+          def tokenize_title(raw_title: str) -> list:
+              # Strip leading non-alphanumeric chars and bracketed tags like [GOG]
+              cleaned = re.sub(r"^\s*\[[^\]]+\]\s*", "", raw_title or "")
+              cleaned = re.sub(r"^[^a-zA-Z0-9]+", "", cleaned)
+              # Keep primary title if 'a.k.a.' is present
+              primary = re.split(r"\b(?:a\.?k\.?a\.?|aka)\b", cleaned, maxsplit=1, flags=re.IGNORECASE)[0]
+              raw_tokens = re.findall(r"[a-z0-9]+", primary.lower())
+              tokens = []
+              for t in raw_tokens:
+                  nt = normalize_token(t)
+                  if nt not in STOPWORDS and (len(nt) > 1 or nt.isdigit()):
+                      if nt not in tokens:
+                          tokens.append(nt)
+              return tokens
+
+          def extract_slug_tokens(cover_url: str) -> list:
+              path = urlparse(cover_url or "").path
+              filename = os.path.basename(path).lower()
+              # Strip leading MobyGames numeric cover ID (e.g., "4597980-")
+              slug = re.sub(r"^\d+-", "", filename)
+              # Strip trailing "-<platform>-front-cover.jpg"
+              slug = PLATFORM_SUFFIX_RE.sub("", slug)
+              slug = re.sub(r"\.[a-z0-9]+$", "", slug)
+              raw_tokens = re.findall(r"[a-z0-9]+", slug)
+              tokens = []
+              for t in raw_tokens:
+                  nt = normalize_token(t)
+                  if nt not in STOPWORDS and (len(nt) > 1 or nt.isdigit()):
+                      if nt not in tokens:
+                          tokens.append(nt)
+              return tokens
+
+          def is_placeholder(url: str) -> bool:
+              low = (url or "").strip().lower()
+              return (
+                  not low
+                  or low.endswith("pcgame-cover-default.png")
+                  or low.endswith("pc-no-cover.png")
+              )
+
+          with open("pcgames.json", "r", encoding="utf-8") as f:
+              games = json.load(f)
+
+          matched_set = set()
+          if os.path.exists("matched.txt"):
+              with open("matched.txt", "r", encoding="utf-8") as f:
+                  matched_set = {line.strip().lower() for line in f if line.strip()}
+
+          mismatched = []
+
+          for item in games:
+              if not isinstance(item, dict):
+                  continue
+
+              title = str(item.get("title") or "").strip()
+              cover_url = str(item.get("cover_url") or "").strip()
+
+              if not title or is_placeholder(cover_url):
+                  continue
+
+              if matched_set and title.lower() not in matched_set:
+                  continue
+
+              t_tokens = tokenize_title(title)
+              c_tokens = extract_slug_tokens(cover_url)
+
+              if not t_tokens:
+                  continue
+
+              t_set = set(t_tokens)
+              c_set = set(c_tokens)
+              shared = [t for t in t_tokens if t in c_set]
+              missing_from_cover = [t for t in t_tokens if t not in c_set]
+              extra_in_cover = [c for c in c_tokens if c not in t_set]
+
+              title_recall = len(shared) / len(t_set)
+              cover_precision = (len(shared) / len(c_set)) if c_set else 0.0
+
+              reasons = []
+              if len(shared) == 0:
+                  reasons.append("no_matching_title_words")
+              else:
+                  if title_recall < 0.75 and missing_from_cover:
+                      reasons.append("missing_title_or_subtitle_words")
+                  if cover_precision < 0.50 and len(extra_in_cover) >= 2:
+                      reasons.append("extra_unrelated_words_in_cover")
+
+              if reasons:
+                  mismatched.append({
+                      "title": title,
+                      "url": item.get("url", ""),
+                      "section": item.get("section", ""),
+                      "page": item.get("page", ""),
+                      "cover_url": cover_url,
+                      "reasons": reasons,
+                      "title_words": t_tokens,
+                      "cover_words": c_tokens,
+                      "missing_from_cover": missing_from_cover,
+                      "extra_in_cover": extra_in_cover,
+                      "title_match_ratio": round(title_recall, 2),
+                      "cover_match_ratio": round(cover_precision, 2),
+                  })
+
+          mismatched.sort(key=lambda x: (x["title_match_ratio"], x["cover_match_ratio"], x["title"].lower()))
+
+          report = {
+              "total_games": len(games),
+              "matched_checked": len(matched_set),
+              "mismatched_count": len(mismatched),
+              "mismatched": mismatched,
+          }
+
+          with open("mismatched-covers.json", "w", encoding="utf-8") as f:
+              json.dump(report, f, indent=2, ensure_ascii=False)
+
+          print(
+              f"Audit complete: {len(mismatched)} mismatched covers found out of {len(games)} games -> mismatched-covers.json",
+              flush=True,
+          )
+          EOF
+
+      - name: Commit mismatched-covers.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mismatched-covers.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update mismatched-covers.json"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git checkout --ours -- mismatched-covers.json 2>/dev/null || true
+              git add mismatched-covers.json
+              git rebase --continue
+            fi
+            git push origin main
+          else
+            echo "No changes to mismatched-covers.json."
+          fi
