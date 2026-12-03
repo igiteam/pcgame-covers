@@ -26,7 +26,7 @@ on:
       source_url:
         description: 'Raw JSON URL or local path to PC games JSON'
         required: false
-        default: 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgames.json.json'
+        default: 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json'
       batch_size:
         description: 'Max titles to query per run (0 = unlimited within 28m window)'
         required: false
@@ -83,7 +83,7 @@ jobs:
         env:
           MOBY_API_KEY: ${{ secrets.MOBY_API_KEY }}
           GH_TOKEN: ${{ github.token }}
-          SOURCE_URL: ${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgames.json.json' }}
+          SOURCE_URL: ${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}
           BATCH_SIZE: ${{ github.event.inputs.batch_size || '0' }}
           MAX_MINUTES: ${{ github.event.inputs.max_minutes || '28' }}
           SAVE_EVERY: ${{ github.event.inputs.save_every || '15' }}
@@ -96,6 +96,7 @@ jobs:
 
           python3 -u - <<'EOF'
           import copy
+          import http.client
           import json
           import os
           import re
@@ -112,7 +113,7 @@ jobs:
           if not api_key:
               raise RuntimeError("Missing MOBY_API_KEY secret.")
 
-          default_raw_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgames.json.json"
+          default_raw_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json"
           source = (os.environ.get("SOURCE_URL") or default_raw_url).strip()
           batch_size = int(os.environ.get("BATCH_SIZE", "0") or "0")
           max_minutes = float(os.environ.get("MAX_MINUTES", "28") or "28")
@@ -195,7 +196,14 @@ jobs:
                       except Exception:
                           pass
                       raise RuntimeError(f"HTTP {exc.code} for {url}: {err_body}") from exc
-                  except (urllib.error.URLError, ConnectionResetError, TimeoutError, OSError) as exc:
+                  except (
+                      urllib.error.URLError,
+                      ConnectionResetError,
+                      TimeoutError,
+                      OSError,
+                      http.client.IncompleteRead,
+                      json.JSONDecodeError,
+                  ) as exc:
                       wait = fallback_waits[min(attempt, len(fallback_waits) - 1)]
                       print(f"Network error ({exc}) — retrying in {wait:.1f}s (attempt {attempt + 1}/{retries})...", flush=True)
                       if (time.monotonic() - start_ts + wait) >= max_seconds:
@@ -227,7 +235,6 @@ jobs:
               return "".join(ch for ch in normalized if not unicodedata.combining(ch))
 
           def strip_leading_junk(s: str) -> str:
-              # Strip leading apostrophe/articles like "'n " or symbols before normalizing
               cleaned = re.sub(r"^['’]?n\s+(?=[a-zA-Z])", "", (s or "").strip(), flags=re.IGNORECASE)
               return re.sub(r"^[^a-zA-Z0-9]+", "", cleaned).strip()
 
@@ -237,7 +244,6 @@ jobs:
           def normalize_token(tok: str) -> str:
               if tok in ROMAN_NUMERALS:
                   return ROMAN_NUMERALS[tok]
-              # Inflected / stem normalization for plural or adjectival endings
               for suffix in ("ene", "ing", "ed", "er", "es", "e", "s"):
                   if len(tok) - len(suffix) >= 5 and tok.endswith(suffix):
                       return tok[: -len(suffix)]
@@ -324,7 +330,6 @@ jobs:
                   print(f"[trigger] Could not dispatch generate-covers.yml: {(res.stderr or res.stdout).strip()}", flush=True)
 
           def merge_disk_state(full_list: list, checked_set: set):
-              # Reload latest main after rebase so reset/updated entries are not clobbered
               disk_games = try_load_local_json("pcgames.json")
               if isinstance(disk_games, list):
                   disk_by_title = {}
@@ -506,11 +511,9 @@ jobs:
                   if norm_title(cand_title) in candidate_norms:
                       return (True, 2.0)
 
-                  # Subtitle & expansion awareness: require subtitle tokens when present on primary search
                   if sub_tokens and not is_fallback_pass and not (sub_tokens & cand_tokens):
                       return (False, 0.0)
 
-                  # Safer substring / collapsed matching: require >= 5 chars to prevent short false hits
                   if target_collapsed and cand_collapsed and len(target_collapsed) >= 5 and len(cand_collapsed) >= 5:
                       if target_collapsed == cand_collapsed:
                           return (True, 1.5)
@@ -528,7 +531,6 @@ jobs:
 
                   recall = shared / len(target_tokens)
                   precision = shared / len(cand_tokens)
-                  # Penalize candidates that add extra unmatched words/editions/sequels
                   score = (recall * 0.65) + (precision * 0.35)
 
                   if not is_fallback_pass and recall < 0.5:
@@ -664,7 +666,7 @@ jobs:
           echo "Remaining unchecked games: ${{ steps.matcher.outputs.remaining_unchecked }} — dispatching next 30-minute batch..."
           gh workflow run "build-pcgames-json.yml" \
             --ref main \
-            -f source_url="${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgames.json.json' }}" \
+            -f source_url="${{ github.event.inputs.source_url || 'https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc_games_winejs.json' }}" \
             -f batch_size="${{ github.event.inputs.batch_size || '0' }}" \
             -f max_minutes="${{ github.event.inputs.max_minutes || '28' }}" \
             -f save_every="${{ github.event.inputs.save_every || '15' }}" \
