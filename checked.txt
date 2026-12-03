@@ -2769,6 +2769,21 @@ combat core
 combat flight simulator
 combat flight simulator 2
 combat force
+combat helicopter: surgical strike
+combat machines
+combat medic
+combat mission 2
+combat mission: afghanistan '82
+combat mission: afrika korps
+combat mission: battle for normandy
+combat mission: final blitzkrieg
+combat mission: fortress italy
+combat mission: shock force
+combat wings
+combat zone: special forces
+combat: task force 121
+come see me tonight
+come see me tonight 2
 cronos: the new dawn
 destiny hunter
 ~azur ring~ virgin and slave's phylacterie
