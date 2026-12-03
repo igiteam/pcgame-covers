@@ -1,0 +1,201 @@
+name: Reset Mismatched Covers
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_ratio:
+        description: 'Reset entries with title_match_ratio <= this value (e.g., 0.0 or 0.74)'
+        required: false
+        default: '0.74'
+      skip_known_url_slugs:
+        description: 'Skip entries where the cover filename already matches the game url slug (true/false)'
+        required: false
+        default: 'true'
+      trigger_matcher:
+        description: 'Dispatch build-pcgames-json.yml right after resetting (true/false)'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: reset-mismatched-covers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reset-mismatched:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Reset flagged mismatches in pcgames.json and checked.txt
+        id: reset
+        env:
+          MAX_RATIO: ${{ github.event.inputs.max_ratio || '0.74' }}
+          SKIP_KNOWN_URL_SLUGS: ${{ github.event.inputs.skip_known_url_slugs || 'true' }}
+        run: |
+          python3 -u - <<'EOF'
+          import json
+          import os
+          import re
+          from urllib.parse import urlparse
+
+          DEFAULT_COVER = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgame-cover-default.png"
+          OLD_PLACEHOLDER = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
+
+          max_ratio = float(os.environ.get("MAX_RATIO", "0.74") or "0.74")
+          skip_known = (os.environ.get("SKIP_KNOWN_URL_SLUGS") or "true").strip().lower() == "true"
+
+          if not os.path.exists("mismatched-covers.json"):
+              raise RuntimeError("mismatched-covers.json not found.")
+          if not os.path.exists("pcgames.json"):
+              raise RuntimeError("pcgames.json not found.")
+
+          with open("mismatched-covers.json", "r", encoding="utf-8") as f:
+              audit_data = json.load(f)
+
+          entries = audit_data.get("mismatched") if isinstance(audit_data, dict) else audit_data
+          if not isinstance(entries, list):
+              entries = []
+
+          def url_slug_matches_cover(game_url: str, cover_url: str) -> bool:
+              if not game_url or not cover_url:
+                  return False
+              g_path = urlparse(game_url).path.lower()
+              # Extract slug after /pc_ or /pc- if present
+              m_url = re.search(r"/pc[_-]([a-z0-9_-]+)$", g_path)
+              if not m_url:
+                  return False
+              g_words = {w for w in re.findall(r"[a-z0-9]+", m_url.group(1)) if len(w) >= 2}
+              c_path = os.path.basename(urlparse(cover_url).path).lower()
+              c_words = {w for w in re.findall(r"[a-z0-9]+", c_path) if len(w) >= 2}
+              if not g_words or not c_words:
+                  return False
+              overlap = len(g_words & c_words) / len(g_words)
+              return overlap >= 0.6
+
+          titles_to_reset = set()
+          skipped_known = 0
+
+          for row in entries:
+              if not isinstance(row, dict):
+                  continue
+              t = str(row.get("title") or "").strip()
+              if not t:
+                  continue
+              ratio = float(row.get("title_match_ratio", 0.0) or 0.0)
+              if ratio > max_ratio:
+                  continue
+              if skip_known and url_slug_matches_cover(str(row.get("url") or ""), str(row.get("cover_url") or "")):
+                  skipped_known += 1
+                  continue
+              titles_to_reset.add(t.lower())
+
+          with open("pcgames.json", "r", encoding="utf-8") as f:
+              games = json.load(f)
+
+          reset_count = 0
+          matched_titles = []
+          missing_titles = []
+          seen_matched = set()
+          seen_missing = set()
+
+          def has_real_cover(item: dict) -> bool:
+              u = str(item.get("cover_url") or "").strip()
+              return bool(u) and u not in (DEFAULT_COVER, OLD_PLACEHOLDER) and u.startswith(("http://", "https://"))
+
+          for item in games:
+              if not isinstance(item, dict):
+                  continue
+              t = str(item.get("title") or "").strip()
+              key = t.lower()
+              if key in titles_to_reset and has_real_cover(item):
+                  item["cover_url"] = DEFAULT_COVER
+                  reset_count += 1
+
+              if t:
+                  if has_real_cover(item):
+                      if key not in seen_matched:
+                          seen_matched.add(key)
+                          matched_titles.append(t)
+                  else:
+                      if key not in seen_missing:
+                          seen_missing.add(key)
+                          missing_titles.append(t)
+
+          checked_set = set()
+          if os.path.exists("checked.txt"):
+              with open("checked.txt", "r", encoding="utf-8", errors="replace") as f:
+                  for line in f:
+                      val = line.strip().lower()
+                      if val and val not in titles_to_reset:
+                          checked_set.add(val)
+
+          with open("pcgames.json", "w", encoding="utf-8") as f:
+              json.dump(games, f, indent=2, ensure_ascii=False)
+
+          with open("checked.txt", "w", encoding="utf-8") as f:
+              if checked_set:
+                  f.write("\n".join(sorted(checked_set)) + "\n")
+
+          with open("matched.txt", "w", encoding="utf-8") as f:
+              if matched_titles:
+                  f.write("\n".join(matched_titles) + "\n")
+
+          with open("missing.txt", "w", encoding="utf-8") as f:
+              if missing_titles:
+                  f.write("\n".join(missing_titles) + "\n")
+
+          print(
+              f"Reset {reset_count} mismatched covers (skipped_known_url_slugs={skipped_known}). "
+              f"Now matched={len(matched_titles)}, missing={len(missing_titles)}, checked={len(checked_set)}.",
+              flush=True,
+          )
+
+          gh_out = os.environ.get("GITHUB_OUTPUT")
+          if gh_out:
+              with open(gh_out, "a", encoding="utf-8") as out_f:
+                  out_f.write(f"reset_count={reset_count}\n")
+          EOF
+
+      - name: Commit reset state to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pcgames.json checked.txt matched.txt missing.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Reset ${{ steps.reset.outputs.reset_count }} mismatched covers for re-query"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git checkout --ours -- pcgames.json checked.txt matched.txt missing.txt
+              git add pcgames.json checked.txt matched.txt missing.txt
+              git rebase --continue
+            fi
+            git push origin main
+          else
+            echo "No mismatched entries needed resetting."
+          fi
+
+      - name: Trigger build-pcgames-json.yml to re-query reset titles
+        if: >-
+          always() &&
+          (github.event.inputs.trigger_matcher || 'true') == 'true' &&
+          steps.reset.outputs.reset_count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Dispatching build-pcgames-json.yml to re-check ${{ steps.reset.outputs.reset_count }} reset titles..."
+          gh workflow run "build-pcgames-json.yml" \
+            --ref main \
+            -f auto_rerun="true"
