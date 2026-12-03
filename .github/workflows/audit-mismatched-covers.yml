@@ -98,7 +98,6 @@ jobs:
 
               ratio = round(len(matched_words) / len(title_set), 2) if title_set else 0.0
 
-              # Flag if title words are missing from the cover words or cover has extra unmatched words
               if missing_from_cover or (len(matched_words) == 0):
                   mismatched.append({
                       "title": title,
@@ -141,15 +140,26 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add mismatched-covers.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update mismatched-covers.json"
+          if git diff --cached --quiet; then
+            echo "No changes to mismatched-covers.json."
+            exit 0
+          fi
+          git commit -m "Update mismatched-covers.json"
+
+          for attempt in 1 2 3 4 5; do
             git fetch origin main
             if ! git rebase origin/main; then
               git checkout --ours -- mismatched-covers.json 2>/dev/null || true
               git add mismatched-covers.json
               git rebase --continue
             fi
-            git push origin main
-          else
-            echo "No changes to mismatched-covers.json."
-          fi
+            if git push origin HEAD:main; then
+              echo "Pushed mismatched-covers.json on attempt $attempt."
+              exit 0
+            fi
+            echo "Push race on attempt $attempt — rebasing on latest main and retrying..."
+            sleep $((attempt * 2))
+          done
+
+          echo "Failed to push mismatched-covers.json after 5 attempts."
+          exit 1
