@@ -1444,7 +1444,22 @@ battlestations: midway
 battlestations: pacific
 battlestorm
 battlestrike: der widerstand
+battlestrike: force of resistance
 battlestrike: secret weapons
+battlestrike: shadow of stalingrad
 battlestrike: the road to berlin
+battlestrike: the siege
+battletech
+battletoads
+battlevoid: sector siege
+battlezone
+battlezone 98 redux
+battlezone: combat commander
+battlezone: gold edition
+bau ag
+bayala: the game
+bayonetta
+bazmandeh
+bazooka cafe
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
