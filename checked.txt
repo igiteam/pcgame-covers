@@ -2816,7 +2816,22 @@ commandos 2: men of courage
 commandos 3: destination berlin
 commandos 3: hd remaster
 commandos 4: strike force
+commandos: b.t.c.o.d.
 commandos: behind enemy lines
+commandos: origins
+common'hood
+company of crime
+company of heroes
+company of heroes 2
+company of heroes 3
+company of heroes: eastern front
+company of heroes: opposing fronts
+company of heroes: tales of valor
+conan
+conan exiles
+conan unconquered
+conarium
+concealed intent
 cronos: the new dawn
 destiny hunter
 ~azur ring~ virgin and slave's phylacterie
