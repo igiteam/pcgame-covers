@@ -2790,15 +2790,29 @@ comixplay #1: the endless incident
 command & conquer
 command & conquer 3: kane's wrath
 command & conquer 3: tiberium wars
+command & conquer 4: tiberian twilight
 command & conquer: first decade
 command & conquer: generals
 command & conquer: generals - zero hour
 command & conquer: red alert
 command & conquer: red alert 2
 command & conquer: red alert 3
+command & conquer: remastered collection
 command & conquer: renegade
+command & conquer: the ultimate collection
 command & conquer: tiberian sun
 command & conquer: yuri's revenge
+command: chains of war
+command: desert storm
+command: modern operations
+command: shifting sands
+commander '85
+commander in chief
+commander: conquest of the americas
+commander: the great war
+commando hero
+commandos 2: men of courage
+commandos: behind enemy lines
 cronos: the new dawn
 destiny hunter
 ~azur ring~ virgin and slave's phylacterie
