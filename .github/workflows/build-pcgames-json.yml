@@ -87,6 +87,7 @@ jobs:
           import re
           import subprocess
           import time
+          import unicodedata
           import urllib.error
           import urllib.request
           from urllib.parse import urlencode
@@ -109,6 +110,17 @@ jobs:
           placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
 
           PC_PLATFORM_NAMES = {"windows", "dos", "windows 3.x", "pc booter"}
+          STOPWORDS = {
+              "the", "a", "an", "and", "or", "of", "to", "in", "on", "for",
+              "with", "from", "at", "by", "vs", "edition", "remastered",
+              "remake", "definitive", "complete", "collection", "goty",
+              "game", "year", "deluxe", "gold", "standard", "special",
+              "enhanced", "directors", "cut", "hd"
+          }
+          ROMAN_NUMERALS = {
+              "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6",
+              "vii": "7", "viii": "8", "ix": "9", "x": "10"
+          }
 
           class RateLimitExhausted(Exception):
               pass
@@ -130,7 +142,7 @@ jobs:
           def fetch_json(url: str, retries: int = 4):
               headers = {
                   "Accept": "application/json",
-                  "User-Agent": "igiteam-pcgames-matcher/4.4",
+                  "User-Agent": "igiteam-pcgames-matcher/4.5",
               }
               fallback_waits = [10.0, 20.0, 40.0, 60.0]
               saw_429 = False
@@ -191,12 +203,35 @@ jobs:
                   return parsed
               return None
 
+          def strip_accents(s: str) -> str:
+              normalized = unicodedata.normalize("NFKD", s or "")
+              return "".join(ch for ch in normalized if not unicodedata.combining(ch))
+
           def strip_leading_junk(s: str) -> str:
               """Remove leading symbols/punctuation like ., #, :, -, _, etc."""
               return re.sub(r"^[^a-zA-Z0-9]+", "", s or "").strip()
 
           def norm_title(s: str) -> str:
-              return re.sub(r"[^a-z0-9]+", " ", strip_leading_junk(s).lower()).strip()
+              return re.sub(r"[^a-z0-9]+", " ", strip_leading_junk(strip_accents(s)).lower()).strip()
+
+          def normalize_token(tok: str) -> str:
+              if tok in ROMAN_NUMERALS:
+                  return ROMAN_NUMERALS[tok]
+              if len(tok) >= 5 and tok.endswith("s") and not tok.endswith(("ss", "us", "is")):
+                  return tok[:-1]
+              return tok
+
+          def extract_match_features(s: str) -> tuple[set[str], str]:
+              raw_words = re.findall(r"[a-z0-9]+", strip_accents(s or "").lower())
+              tokens = set()
+              collapsed_parts = []
+              for w in raw_words:
+                  if w not in STOPWORDS:
+                      collapsed_parts.append(w)
+                  nt = normalize_token(w)
+                  if nt not in STOPWORDS and (len(nt) >= 2 or nt.isdigit()):
+                      tokens.add(nt)
+              return tokens, "".join(collapsed_parts)
 
           def split_aka_parts(raw_title: str) -> list:
               """Split title around a.k.a. / aka / ' / ' markers into candidate parts."""
@@ -209,23 +244,28 @@ jobs:
                       cleaned_parts.append(p_clean)
               return cleaned_parts
 
-          def build_search_query(raw_title: str) -> str:
-              """Produce a clean single search query for MobyGames (handles a.k.a., '/', tags, leading junk, subtitles)."""
+          def build_full_search_query(raw_title: str) -> str:
+              """Clean title while keeping subtitles intact for primary search."""
               aka_parts = split_aka_parts(raw_title)
               q = aka_parts[0] if aka_parts else raw_title.strip()
               q = re.sub(r"^\s*\[[^\]]+\]\s*", "", q)
               q = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", q)
               q = strip_leading_junk(q)
+              q = re.sub(r"\s+", " ", q).strip()
+              return q or strip_leading_junk(raw_title) or raw_title.strip()
+
+          def build_fallback_query(full_query: str) -> str:
+              """Trim subtitle after ':' or ' - ' only if full search returns nothing."""
+              q = full_query
               if ":" in q:
                   left = strip_leading_junk(q.split(":", 1)[0])
                   if len(left) >= 3:
-                      q = left
-              elif " - " in q:
+                      return re.sub(r"\s+", " ", left).strip()
+              if " - " in q:
                   left = strip_leading_junk(q.split(" - ", 1)[0])
                   if len(left) >= 3:
-                      q = left
-              q = re.sub(r"\s+", " ", q).strip()
-              return q or strip_leading_junk(raw_title) or raw_title.strip()
+                      return re.sub(r"\s+", " ", left).strip()
+              return ""
 
           def has_real_cover(item: dict) -> bool:
               url = str(item.get("cover_url") or "").strip()
@@ -362,43 +402,74 @@ jobs:
               return ""
 
           def search_moby_cover(raw_title: str) -> str:
-              query_title = build_search_query(raw_title)
-              params = {
-                  "include": "game_id,title,covers,platforms",
-                  "limit": 10,
-                  "offset": 0,
-                  "title": query_title,
-                  "fuzzy": "true" if use_fuzzy else "false",
-                  "api_key": api_key,
-              }
-              url = "https://api.mobygames.com/v2/games?" + urlencode(params)
-              data = fetch_json(url)
-              results = data.get("games") or []
-              if not results:
-                  return ""
+              full_query = build_full_search_query(raw_title)
+              fallback_query = build_fallback_query(full_query)
 
-              candidate_norms = {norm_title(raw_title), norm_title(query_title)}
+              queries_to_try = [full_query]
+              if fallback_query and fallback_query.lower() != full_query.lower():
+                  queries_to_try.append(fallback_query)
+
+              target_tokens, target_collapsed = extract_match_features(full_query)
+              candidate_norms = {norm_title(raw_title), norm_title(full_query)}
+              if fallback_query:
+                  candidate_norms.add(norm_title(fallback_query))
               for part in split_aka_parts(raw_title):
                   n = norm_title(part)
                   if n:
                       candidate_norms.add(n)
-                  if ":" in part:
-                      left_n = norm_title(part.split(":", 1)[0])
-                      if len(left_n) >= 3:
-                          candidate_norms.add(left_n)
+
+              def overlap_score(g: dict) -> float:
+                  cand_title = str(g.get("title") or "")
+                  cand_tokens, cand_collapsed = extract_match_features(cand_title)
+                  if norm_title(cand_title) in candidate_norms:
+                      return 2.0
+                  if target_collapsed and cand_collapsed and (
+                      target_collapsed == cand_collapsed
+                      or (len(target_collapsed) >= 5 and target_collapsed in cand_collapsed)
+                      or (len(cand_collapsed) >= 5 and cand_collapsed in target_collapsed)
+                  ):
+                      return 1.5
+                  if not target_tokens or not cand_tokens:
+                      return 0.0
+                  shared = len(target_tokens & cand_tokens)
+                  if shared == 0:
+                      return 0.0
+                  return shared / max(len(target_tokens), len(cand_tokens))
 
               def score_candidate(g: dict) -> tuple:
                   g_norm = norm_title(str(g.get("title", "")))
                   is_exact = 1 if g_norm in candidate_norms else 0
+                  ov = overlap_score(g)
                   g_plats = [str(p.get("name", "")).lower() for p in (g.get("platforms") or []) if isinstance(p, dict)]
                   is_pc = 1 if any(p in PC_PLATFORM_NAMES for p in g_plats) else 0
-                  return (is_exact, is_pc)
+                  return (is_exact, ov, is_pc)
 
-              ordered = sorted(results, key=score_candidate, reverse=True)
-              for cand in ordered:
-                  cover = extract_cover_from_v2(cand)
-                  if cover:
-                      return cover
+              for q_title in queries_to_try:
+                  params = {
+                      "include": "game_id,title,covers,platforms",
+                      "limit": 10,
+                      "offset": 0,
+                      "title": q_title,
+                      "fuzzy": "true" if use_fuzzy else "false",
+                      "api_key": api_key,
+                  }
+                  url = "https://api.mobygames.com/v2/games?" + urlencode(params)
+                  data = fetch_json(url)
+                  results = data.get("games") or []
+                  if not results:
+                      continue
+
+                  # Keep only candidates with real title/token overlap to block loose fuzzy mismatches
+                  relevant = [g for g in results if overlap_score(g) >= 0.4]
+                  if not relevant:
+                      continue
+
+                  ordered = sorted(relevant, key=score_candidate, reverse=True)
+                  for cand in ordered:
+                      cover = extract_cover_from_v2(cand)
+                      if cover:
+                          return cover
+
               return ""
 
           if not os.path.exists("pcgames.json"):
@@ -452,7 +523,7 @@ jobs:
                   else:
                       if not item.get("cover_url"):
                           item["cover_url"] = placeholder_url
-                      print(f"[{processed_this_run}] {title} (query: '{build_search_query(title)}') -> no cover", flush=True)
+                      print(f"[{processed_this_run}] {title} (query: '{build_full_search_query(title)}') -> no cover", flush=True)
 
                   if save_every > 0 and processed_this_run % save_every == 0:
                       save_and_push(full_games, checked_set, f"live checkpoint {processed_this_run}")
