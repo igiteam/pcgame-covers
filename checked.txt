@@ -2811,7 +2811,11 @@ commander in chief
 commander: conquest of the americas
 commander: the great war
 commando hero
+commandos 2: hd remaster
 commandos 2: men of courage
+commandos 3: destination berlin
+commandos 3: hd remaster
+commandos 4: strike force
 commandos: behind enemy lines
 cronos: the new dawn
 destiny hunter
