@@ -2253,5 +2253,20 @@ card city nights
 card dungeon
 cardaclysm
 caretaker
+caretaker retribution
+cargo 3
+cargo commander
+cargo: the quest for gravity
+caribbean
+caribbean legend
+caribbean legend: age of pirates
+caribbean odyssey
+carkour
+carmageddon 2
+carmageddon tdr-2000
+carmageddon: max damage
+carmageddon: reincarnation
+carmageddon: rogue shift
+carnage offering
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
