@@ -1,5 +1,17 @@
 name: Build PC Games JSON
 
+# Matching algorithm improvements:
+# - Subtitle & expansion awareness: When a game has a subtitle (like Half-Life: Opposing Force
+#   or S.T.A.L.K.E.R.: Lost Alpha), the matcher checks whether the candidate title actually includes
+#   the distinctive subtitle words instead of blindly accepting a base-game cover, and penalizes
+#   candidates that tack on unrelated words or extra sequel/edition labels not in the target title.
+# - Safer substring / collapsed matching: Collapsed alphanumeric strings (postal2 vs postal 2,
+#   brixoutxp vs brixout-xp) still match, while short strings (less than 5 characters) cannot match
+#   via loose substring containment—preventing false hits like gun matching gunship or ra matching ratchet.
+# - Consistent default cover & merge safety: Uses pcgame-cover-default.png as the placeholder URL
+#   and reloads reset/updated entries from main during save_and_push() so matched.txt and missing.txt
+#   stay accurate.
+
 on:
   schedule:
     - cron: '*/30 * * * *'
@@ -107,7 +119,12 @@ jobs:
           sleep_sec = float(os.environ.get("SLEEP_SECONDS", "10.5") or "10.5")
           use_fuzzy = (os.environ.get("USE_FUZZY") or "true").strip().lower() == "true"
           reset_progress = (os.environ.get("RESET_PROGRESS") or "false").strip().lower() == "true"
-          placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png"
+          # Consistent default cover URL used for unmatched/reset entries
+          placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgame-cover-default.png"
+          legacy_placeholders = {
+              placeholder_url,
+              "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png",
+          }
 
           PC_PLATFORM_NAMES = {"windows", "dos", "windows 3.x", "pc booter"}
           STOPWORDS = {
@@ -142,7 +159,7 @@ jobs:
           def fetch_json(url: str, retries: int = 4):
               headers = {
                   "Accept": "application/json",
-                  "User-Agent": "igiteam-pcgames-matcher/4.5",
+                  "User-Agent": "igiteam-pcgames-matcher/4.6",
               }
               fallback_waits = [10.0, 20.0, 40.0, 60.0]
               saw_429 = False
@@ -208,7 +225,6 @@ jobs:
               return "".join(ch for ch in normalized if not unicodedata.combining(ch))
 
           def strip_leading_junk(s: str) -> str:
-              """Remove leading symbols/punctuation like ., #, :, -, _, etc."""
               return re.sub(r"^[^a-zA-Z0-9]+", "", s or "").strip()
 
           def norm_title(s: str) -> str:
@@ -233,8 +249,14 @@ jobs:
                       tokens.add(nt)
               return tokens, "".join(collapsed_parts)
 
+          def extract_subtitle_tokens(s: str) -> set[str]:
+              parts = re.split(r"[:\-–—]", s or "", maxsplit=1)
+              if len(parts) < 2:
+                  return set()
+              sub_tokens, _ = extract_match_features(parts[1])
+              return sub_tokens
+
           def split_aka_parts(raw_title: str) -> list:
-              """Split title around a.k.a. / aka / ' / ' markers into candidate parts."""
               parts = re.split(r"\b(?:a\.?k\.?a\.?|aka)\b[:\s-]*|\s+/\s+", raw_title, flags=re.IGNORECASE)
               cleaned_parts = []
               for p in parts:
@@ -245,7 +267,6 @@ jobs:
               return cleaned_parts
 
           def build_full_search_query(raw_title: str) -> str:
-              """Clean title while keeping subtitles intact for primary search."""
               aka_parts = split_aka_parts(raw_title)
               q = aka_parts[0] if aka_parts else raw_title.strip()
               q = re.sub(r"^\s*\[[^\]]+\]\s*", "", q)
@@ -255,21 +276,19 @@ jobs:
               return q or strip_leading_junk(raw_title) or raw_title.strip()
 
           def build_fallback_query(full_query: str) -> str:
-              """Trim subtitle after ':' or ' - ' only if full search returns nothing."""
-              q = full_query
-              if ":" in q:
-                  left = strip_leading_junk(q.split(":", 1)[0])
+              if ":" in full_query:
+                  left = strip_leading_junk(full_query.split(":", 1)[0])
                   if len(left) >= 3:
                       return re.sub(r"\s+", " ", left).strip()
-              if " - " in q:
-                  left = strip_leading_junk(q.split(" - ", 1)[0])
+              if " - " in full_query:
+                  left = strip_leading_junk(full_query.split(" - ", 1)[0])
                   if len(left) >= 3:
                       return re.sub(r"\s+", " ", left).strip()
               return ""
 
           def has_real_cover(item: dict) -> bool:
               url = str(item.get("cover_url") or "").strip()
-              return bool(url) and url != placeholder_url and url.startswith(("http://", "https://"))
+              return bool(url) and url not in legacy_placeholders and url.startswith(("http://", "https://"))
 
           def load_checked_set() -> set:
               if reset_progress or not os.path.exists("checked.txt"):
@@ -296,7 +315,40 @@ jobs:
               else:
                   print(f"[trigger] Could not dispatch generate-covers.yml: {(res.stderr or res.stdout).strip()}", flush=True)
 
-          def save_and_push(full_list: list, checked_set: set, label: str):
+          def merge_disk_state(full_list: list, checked_set: set):
+              # Reload latest main after rebase so reset/updated entries are not clobbered
+              disk_games = try_load_local_json("pcgames.json")
+              if isinstance(disk_games, list):
+                  disk_by_title = {}
+                  for dg in disk_games:
+                      if isinstance(dg, dict):
+                          dt = str(dg.get("title") or "").strip().lower()
+                          if dt:
+                              disk_by_title[dt] = dg
+                  for item in full_list:
+                      if not isinstance(item, dict):
+                          continue
+                      key = str(item.get("title") or "").strip().lower()
+                      dg = disk_by_title.get(key)
+                      if dg and not has_real_cover(item) and not has_real_cover(dg):
+                          item["cover_url"] = dg.get("cover_url") or placeholder_url
+
+              if os.path.exists("checked.txt"):
+                  disk_checked = set()
+                  with open("checked.txt", "r", encoding="utf-8", errors="replace") as f:
+                      for line in f:
+                          val = line.strip().lower()
+                          if val:
+                              disk_checked.add(val)
+                  # Keep checked titles that are either still in disk_checked or matched in this run
+                  matched_now = {
+                      str(it.get("title") or "").strip().lower()
+                      for it in full_list
+                      if isinstance(it, dict) and has_real_cover(it)
+                  }
+                  checked_set.intersection_update(disk_checked | matched_now)
+
+          def write_outputs(full_list: list, checked_set: set):
               matched_titles = []
               missing_titles = []
               seen_matched = set()
@@ -333,23 +385,31 @@ jobs:
                   if checked_set:
                       f.write("\n".join(sorted(checked_set)) + "\n")
 
+              return len(matched_titles), len(missing_titles)
+
+          def save_and_push(full_list: list, checked_set: set, label: str):
+              write_outputs(full_list, checked_set)
               subprocess.run(["git", "add", "pcgames.json", "matched.txt", "missing.txt", "checked.txt"], check=True)
               diff_check = subprocess.run(["git", "diff", "--staged", "--quiet"])
               if diff_check.returncode == 0:
                   print(f"[{label}] No changes to push.", flush=True)
                   return
 
-              msg = f"Update pcgames.json ({len(matched_titles)} matched / {len(missing_titles)} missing) [{label}]"
-              subprocess.run(["git", "commit", "-m", msg], check=True)
+              subprocess.run(["git", "commit", "-m", f"Update pcgames.json [{label}]"], check=True)
               subprocess.run(["git", "fetch", "origin", "main"], check=True)
               rebase = subprocess.run(["git", "rebase", "origin/main"])
               if rebase.returncode != 0:
                   subprocess.run(["git", "checkout", "--ours", "--", "pcgames.json", "matched.txt", "missing.txt", "checked.txt"])
                   subprocess.run(["git", "add", "pcgames.json", "matched.txt", "missing.txt", "checked.txt"], check=True)
                   subprocess.run(["git", "rebase", "--continue"], check=True)
+
+              merge_disk_state(full_list, checked_set)
+              m_count, miss_count = write_outputs(full_list, checked_set)
+              subprocess.run(["git", "add", "pcgames.json", "matched.txt", "missing.txt", "checked.txt"], check=True)
+              subprocess.run(["git", "commit", "--amend", "-m", f"Update pcgames.json ({m_count} matched / {miss_count} missing) [{label}]"], check=True)
               subprocess.run(["git", "push", "origin", "main"], check=True)
               print(
-                  f"[{label}] Pushed pcgames.json — matched: {len(matched_titles)}, missing: {len(missing_titles)}, checked: {len(checked_set)}.",
+                  f"[{label}] Pushed pcgames.json — matched: {m_count}, missing: {miss_count}, checked: {len(checked_set)}.",
                   flush=True,
               )
               trigger_website_generator()
@@ -410,6 +470,7 @@ jobs:
                   queries_to_try.append(fallback_query)
 
               target_tokens, target_collapsed = extract_match_features(full_query)
+              sub_tokens = extract_subtitle_tokens(full_query)
               candidate_norms = {norm_title(raw_title), norm_title(full_query)}
               if fallback_query:
                   candidate_norms.add(norm_title(fallback_query))
@@ -418,33 +479,55 @@ jobs:
                   if n:
                       candidate_norms.add(n)
 
-              def overlap_score(g: dict) -> float:
+              def candidate_quality(g: dict, is_fallback_pass: bool) -> tuple[bool, float]:
                   cand_title = str(g.get("title") or "")
                   cand_tokens, cand_collapsed = extract_match_features(cand_title)
+
                   if norm_title(cand_title) in candidate_norms:
-                      return 2.0
-                  if target_collapsed and cand_collapsed and (
-                      target_collapsed == cand_collapsed
-                      or (len(target_collapsed) >= 5 and target_collapsed in cand_collapsed)
-                      or (len(cand_collapsed) >= 5 and cand_collapsed in target_collapsed)
-                  ):
-                      return 1.5
+                      return (True, 2.0)
+
+                  # Subtitle & expansion awareness: require subtitle tokens when present on primary search
+                  if sub_tokens and not is_fallback_pass and not (sub_tokens & cand_tokens):
+                      return (False, 0.0)
+
+                  # Safer substring / collapsed matching: require >= 5 chars to prevent short false hits
+                  if target_collapsed and cand_collapsed and len(target_collapsed) >= 5 and len(cand_collapsed) >= 5:
+                      if target_collapsed == cand_collapsed:
+                          return (True, 1.5)
+                      if target_collapsed in cand_collapsed or cand_collapsed in target_collapsed:
+                          ratio = min(len(target_collapsed), len(cand_collapsed)) / max(len(target_collapsed), len(cand_collapsed))
+                          if ratio >= 0.65:
+                              return (True, 1.1 + ratio * 0.3)
+
                   if not target_tokens or not cand_tokens:
-                      return 0.0
+                      return (False, 0.0)
+
                   shared = len(target_tokens & cand_tokens)
                   if shared == 0:
-                      return 0.0
-                  return shared / max(len(target_tokens), len(cand_tokens))
+                      return (False, 0.0)
 
-              def score_candidate(g: dict) -> tuple:
+                  recall = shared / len(target_tokens)
+                  precision = shared / len(cand_tokens)
+                  # Penalize candidates that add extra unmatched words/editions/sequels
+                  score = (recall * 0.65) + (precision * 0.35)
+
+                  if not is_fallback_pass and recall < 0.5:
+                      return (False, score)
+                  if precision < 0.34 and shared < 2:
+                      return (False, score)
+
+                  return (score >= 0.45, score)
+
+              def score_candidate(g: dict, is_fallback_pass: bool) -> tuple:
+                  _, q_score = candidate_quality(g, is_fallback_pass)
                   g_norm = norm_title(str(g.get("title", "")))
                   is_exact = 1 if g_norm in candidate_norms else 0
-                  ov = overlap_score(g)
                   g_plats = [str(p.get("name", "")).lower() for p in (g.get("platforms") or []) if isinstance(p, dict)]
                   is_pc = 1 if any(p in PC_PLATFORM_NAMES for p in g_plats) else 0
-                  return (is_exact, ov, is_pc)
+                  return (is_exact, round(q_score, 4), is_pc)
 
-              for q_title in queries_to_try:
+              for idx, q_title in enumerate(queries_to_try):
+                  is_fallback_pass = idx > 0
                   params = {
                       "include": "game_id,title,covers,platforms",
                       "limit": 10,
@@ -459,12 +542,11 @@ jobs:
                   if not results:
                       continue
 
-                  # Keep only candidates with real title/token overlap to block loose fuzzy mismatches
-                  relevant = [g for g in results if overlap_score(g) >= 0.4]
+                  relevant = [g for g in results if candidate_quality(g, is_fallback_pass)[0]]
                   if not relevant:
                       continue
 
-                  ordered = sorted(relevant, key=score_candidate, reverse=True)
+                  ordered = sorted(relevant, key=lambda g: score_candidate(g, is_fallback_pass), reverse=True)
                   for cand in ordered:
                       cover = extract_cover_from_v2(cand)
                       if cover:
