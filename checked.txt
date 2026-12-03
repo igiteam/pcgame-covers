@@ -411,4 +411,19 @@ agent hugo
 agent hugo: hula holiday
 agent hugo: operation lemoon twist
 agent hugo: roborumble
+agent intercept
+agent roswell
+agent roy: zombie hunt
+agent walker: secret journey
+agents of mayhem
 ages of empires 2
+ages of mages: the last keeper
+aggression: reign over europe
+aggressors: ancient rome
+agharta
+agon: the lost sword of toledo
+agony
+agrar simulator 2012
+agricultural simulator 2011
+agricultural simulator 2012
+agricultural simulator 2013
