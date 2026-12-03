@@ -1232,3 +1232,14 @@ BattleLore: Command
 Battlepaths
 Battlepillars: Gold Edition
 BattleRush: Ardennes Assault
+Battles of the Ancient World
+Battleship
+Battleship: Pirates Of The Caribbean
+Battleship 2
+Battleship Thunder
+Battlestar Galactica
+Battlestar Galactica: Deadlock
+BattleStorm
+Battlestations: Midway
+Battlestations: Pacific
+Battlestrike: The Road To Berlin

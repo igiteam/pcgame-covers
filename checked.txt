@@ -1431,5 +1431,20 @@ battlepaths
 battlepillars: gold edition
 battlerace 3d
 battlerush: ardennes assault
+battles of the ancient world
+battleship
+battleship 2
+battleship thunder
+battleship: pirates of the caribbean
+battlestar 2000
+battlestar galactica
+battlestar galactica: deadlock
+battlestar mazay
+battlestations: midway
+battlestations: pacific
+battlestorm
+battlestrike: der widerstand
+battlestrike: secret weapons
+battlestrike: the road to berlin
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
