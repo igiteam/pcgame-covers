@@ -1407,6 +1407,7 @@ battle: los angeles
 battleblock theater
 battleborn
 battlecruiser millenium
+battlefield 1
 battlefield 1942
 battlefield 2
 battlefield 2142
@@ -1415,6 +1416,20 @@ battlefield 2: euro force
 battlefield 2: special forces
 battlefield 3
 battlefield 4
+battlefield 6
+battlefield hardline
+battlefield v
 battlefield vietnam
+battlefield: bad company 2
+battlefleet gothic: armada
+battlefleet gothic: armada 2
+battleforge
+battleheart legacy
+battlelore: command
+battlemore
+battlepaths
+battlepillars: gold edition
+battlerace 3d
+battlerush: ardennes assault
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
