@@ -1531,21 +1531,7 @@ Pamir Saga
 Pandemic Heart
 Pandemic Violence
 Pandora: Eclipse of Nashira
-Panzer Campaigns: Kharkov '42
-Panzer Campaigns: Kursk '43
-Panzer Campaigns: Korsun '44
-Panzer Campaigns: Market Garden '44
-Panzer Campaigns: Moscow '41
-Panzer Campaigns: Normandy '44
-Panzer Campaigns: Rzhev '42
-Panzer Campaigns: Salerno '43
-Panzer Campaigns: Sicily '43
-Panzer Campaigns: Smolensk '41
-Panzer Campaigns: Stalingrad '42
-Panzer Campaigns: Tobruk '41
 Panzer Campaigns 6
-Panzer Corps
-Panzer Corps 2
 Panzer Dragoon
 Panzer Dragoon: Remake
 Panzer Elite Action: Fields Of Glory
