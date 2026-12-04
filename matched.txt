@@ -3121,3 +3121,6 @@ Delivery From The Pain
 Delivery Truck Simulator
 Delta Force
 Delta Force 2
+Delta Force: BHD
+Delta Force: TFD
+Delta Force: Xtreme
