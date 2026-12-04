@@ -6500,3 +6500,6 @@ KryptCrawler
 KSTG
 Ku: Shroud of the Morrigan
 Kubifaktorium
+Kudos
+Kult
+Kung Fu Panda
