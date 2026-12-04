@@ -7995,3 +7995,5 @@ Night Slashers: Remake
 Night Stone
 Night Trap: 25th Anniversary Edition
 Night Vigil
+Night Watch
+NightCry
