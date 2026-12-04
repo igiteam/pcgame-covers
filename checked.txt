@@ -9995,6 +9995,21 @@ panzer campaigns: stalingrad '42
 panzer campaigns: tobruk '41
 panzer corps
 panzer corps 2
+panzer dragoon
+panzer dragoon: remake
+panzer elite action: fields of glory
+panzer general 3d
+panzer general 4
+panzer girls
+panzer knights
+panzer paladin
+panzer strategy
+panzer tactics hd
+panzer-elite
+panzerjagd
+panzerkrieg: burning horizon 2
+panzerschlacht
+paper beast - folded edition
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
 √letter - root letter -
