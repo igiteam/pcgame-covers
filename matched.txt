@@ -6609,3 +6609,5 @@ Leap of Fate
 Lethal Company
 Led It Rain
 Left 4 Dead
+Left 4 Dead 2
+LEFT ALIVE
