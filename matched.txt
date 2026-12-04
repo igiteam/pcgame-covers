@@ -8781,3 +8781,6 @@ Polar Fox
 Polaris Sector
 Polarity
 Police 2
+Police Car Chase
+Police Force
+Police Helicopter Simulator
