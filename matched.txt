@@ -3928,3 +3928,4 @@ Endless Space: Disharmony
 Endless Space 2
 Endless Voyage
 Endocrisis
+EndWar
