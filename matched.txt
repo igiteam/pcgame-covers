@@ -4152,3 +4152,16 @@ F1 2020
 F1 2021
 F1 22
 F1 24
+F1 25
+F1 Manager
+F1 Manager 2022
+F1 Manager 2023
+F1 Manager 2024
+F1 Championship Season 2000
+F1 Official Team Manager
+F1 Race Stars
+F1 Racing
+F1 Racing Championship
+F1 World Grand Prix
+F1 World Grand Prix 2000
+F-16 Aggressor
