@@ -6530,6 +6530,7 @@ hidden & dangerous
 hidden & dangerous 2
 hidden deep
 hidden dragon: legend
+hidden expedition: midgards end
 hidden expedition: smithsonian hope diamond
 homm5
 homm5 tribes of the east
