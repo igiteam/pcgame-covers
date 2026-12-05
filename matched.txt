@@ -13691,3 +13691,6 @@ WRC: FIA World Rally Championship
 WRC 2: FIA World Rally Championship
 WRC 3: FIA World Rally Championship
 WRC 4 FIA World Rally Championship
+WRC 5 FIA World Rally Championship
+WRC 9: FIA World Rally Championship
+WRC 10: FIA World Rally Championship
