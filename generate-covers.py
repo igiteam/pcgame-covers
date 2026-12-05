@@ -134,7 +134,7 @@ def generate_html(games):
       top: 4px;
       z-index: 1000;
       background-color: #1a1a1a;
-      margin: 4px 10px;
+      margin: 4px 24px 4px 10px;
       padding: 0;
       width: auto;
     }}
@@ -179,17 +179,66 @@ def generate_html(games):
       padding-bottom: 0;
     }}
 
-    /* Separate grid container below top bar */
+    /* Separate grid container below top bar; margin-right keeps scrollbar & scroll area clear */
     #results {{
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(calc(200px * var(--zoom)), 1fr));
       gap: calc(10px * var(--zoom));
       max-width: 1400px;
-      margin: 4px auto 0;
+      margin: 4px 22px 0 auto;
       padding: 0 14px;
       background-color: #1a1a1a;
       position: relative;
       z-index: 1;
+    }}
+
+    /* Right-side A-Z scroll jump buttons */
+    #alpha-nav {{
+      position: fixed;
+      right: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10002;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      pointer-events: none;
+    }}
+
+    .alpha-btn {{
+      pointer-events: auto;
+      width: 15px;
+      height: 15px;
+      padding: 0;
+      border: none;
+      border-radius: 2px;
+      background: rgba(66, 153, 27, 0.85);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s, transform 0.12s;
+    }}
+
+    .alpha-btn:hover {{
+      background: #42991b;
+      transform: scale(1.15);
+    }}
+
+    .alpha-btn:active {{
+      background: #357a15;
+      transform: scale(0.95);
+    }}
+
+    .alpha-btn.disabled {{
+      opacity: 0.25;
+      pointer-events: none;
     }}
 
     .title-card {{
@@ -330,7 +379,7 @@ def generate_html(games):
       right: 0;
       width: 100%;
       min-height: calc(46px + env(safe-area-inset-bottom, 0px));
-      padding: 6px 14px calc(6px + env(safe-area-inset-bottom, 0px)) 14px;
+      padding: 6px 26px calc(6px + env(safe-area-inset-bottom, 0px)) 14px;
       z-index: 10001;
       background: rgba(20, 20, 20, 0.95);
       backdrop-filter: blur(10px);
@@ -402,6 +451,7 @@ def generate_html(games):
 
     @media (max-width: 560px) {{
       #results {{
+        margin-right: 20px;
         padding: 0 8px;
       }}
       #zoom-slider {{
@@ -435,6 +485,7 @@ def generate_html(games):
   </div>
 
   <div id="results"></div>
+  <nav id="alpha-nav" aria-label="Jump to letter"></nav>
 
   <div class="bottom-bar">
     <div class="bottom-zoom">
@@ -453,6 +504,7 @@ def generate_html(games):
     const ITEMS_PER_PAGE = {ITEMS_PER_PAGE};
     const ZOOM_STORAGE_KEY = 'pcgames-grid-zoom';
     const SCROLL_STORAGE_KEY = 'pcgames-scroll-y';
+    const ALPHABET = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
 
     let currentIndex = 0;
     let isLoading = false;
@@ -463,11 +515,54 @@ def generate_html(games):
     let scrollSaveTimer = null;
 
     const resultsContainer = document.getElementById('results');
+    const alphaNav = document.getElementById('alpha-nav');
     const searchInput = document.getElementById('saved-search-input');
     const resultsCount = document.getElementById('saved-results-count');
     const scrollTopBtn = document.getElementById('scroll-top');
     const zoomSlider = document.getElementById('zoom-slider');
     const zoomValueEl = document.getElementById('zoom-value');
+
+    function getBucketForTitle(title) {{
+      const trimmed = String(title || '').trim();
+      if (!trimmed) return '#';
+      const firstChar = trimmed[0].toUpperCase();
+      return (firstChar >= 'A' && firstChar <= 'Z') ? firstChar : '#';
+    }}
+
+    function buildAlphaNav() {{
+      const availableBuckets = new Set(filteredGames.map(g => getBucketForTitle(g.title)));
+      alphaNav.innerHTML = '';
+      for (const letter of ALPHABET) {{
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'alpha-btn' + (availableBuckets.has(letter) ? '' : ' disabled');
+        btn.textContent = letter;
+        btn.title = `Jump to ${{letter}}`;
+        btn.addEventListener('click', () => jumpToLetter(letter));
+        alphaNav.appendChild(btn);
+      }}
+    }}
+
+    function jumpToLetter(letter) {{
+      const targetIndex = filteredGames.findIndex(g => getBucketForTitle(g.title) === letter);
+      if (targetIndex === -1) return;
+
+      isRestoringScroll = true;
+      while (currentIndex <= targetIndex && currentIndex < filteredGames.length) {{
+        appendBatchSync();
+      }}
+
+      requestAnimationFrame(() => {{
+        const targetCard = resultsContainer.querySelector(`.title-card[data-original-index="${{targetIndex}}"]`);
+        if (targetCard) {{
+          const stickyTop = (document.getElementById('saved-search-container')?.offsetHeight || 52) + 12;
+          const y = Math.max(0, targetCard.getBoundingClientRect().top + window.scrollY - stickyTop);
+          window.scrollTo({{ top: y, behavior: 'auto' }});
+        }}
+        isRestoringScroll = false;
+        saveScrollPosition();
+      }});
+    }}
 
     function loadSavedZoom() {{
       try {{
@@ -673,6 +768,7 @@ def generate_html(games):
         );
       }}
 
+      buildAlphaNav();
       currentIndex = 0;
       resultsContainer.innerHTML = '';
       if (!searchTerm) {{
@@ -746,6 +842,7 @@ def generate_html(games):
 
     // Initial load (?search= takes priority if present)
     loadSavedZoom();
+    buildAlphaNav();
     if (!applySearchFromUrl()) {{
       restoreSavedScroll();
     }}
