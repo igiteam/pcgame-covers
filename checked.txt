@@ -12592,6 +12592,7 @@ south park: the stick of truth
 sovereignty: crown of kings
 soviet city
 soviet monsters: ekranoplans
+sp!te
 space accident
 space adventure cobra: the awakening
 space ark
@@ -12755,7 +12756,12 @@ spirit of the north
 spirit of the north 2
 spirit of the wolf
 spiritfarer
+spirits chronicles: born in flames
 spirits chronicles: flower of hope
+spirits of xanadu
+splasher
+splatter
+splatter: zombiecalypse now
 strategic mind: spirit of liberty
 s�bastien loeb rally evo
 ~azur ring~ virgin and slave's phylacterie
