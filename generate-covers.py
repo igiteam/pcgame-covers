@@ -179,14 +179,15 @@ def generate_html(games):
       padding-bottom: 0;
     }}
 
-    /* Separate grid container below top bar; margin-right keeps scrollbar & scroll area clear */
+    /* Separate grid container below top bar; padding-right clears the A-Z bar without shrinking width */
     #results {{
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(calc(200px * var(--zoom)), 1fr));
       gap: calc(10px * var(--zoom));
       max-width: 1400px;
-      margin: 4px 22px 0 auto;
-      padding: 0 14px;
+      width: 100%;
+      margin: 4px auto 0;
+      padding: 0 24px 0 14px;
       background-color: #1a1a1a;
       position: relative;
       z-index: 1;
