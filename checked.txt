@@ -12652,6 +12652,21 @@ space station sprint
 space taxi ii
 space trader
 space tripper
+space trucker
+space tycoon
+space tyrant
+space warp
+space xonix
+space-fright
+spacebase df-9
+spacebase startopia
+spacebourne
+spacebourne 2
+spacecom
+spaceforce captains
+spaceforce constellations
+spaceforce: rogue universe
+spaceland
 s�bastien loeb rally evo
 ~azur ring~ virgin and slave's phylacterie
 ägyptens geheimnisse
