@@ -2444,8 +2444,6 @@ Yaengard
 Yama
 Yanpai Simulator
 YAR: Forgotten Throne
-YesterMorrow
-Yet Another Hero Story
 Yet Another Tower Defence
 Yet Another Zombie Defense
 Yet Another Zombie Defense HD
