@@ -12837,6 +12837,21 @@ star prospector
 star renegades
 star ruler
 star ruler 2
+star saviors
+star sentinel tactics
+star stable
+star traders: frontiers
+star trek ds9: dominion wars
+star trek ds9: the fallen
+star trek: armada
+star trek: armada 2
+star trek: away team
+star trek: bridge commander
+star trek: elite force 2
+star trek: klingon academy
+star trek: legacy
+star trek: new worlds
+star trek: starfleet command
 strategic mind: spirit of liberty
 s�bastien loeb rally evo
 ~azur ring~ virgin and slave's phylacterie
