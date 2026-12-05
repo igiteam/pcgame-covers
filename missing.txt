@@ -1772,12 +1772,7 @@ Rome Defenders: The First Wave
 Roncalli Circus Tycoon
 Room 54
 RPG Fighter League
-RPG Tycoon
 RTL Beachvolleyball
-RTL Biathlon 2007
-RTL Biathlon 2008
-RTL Biathlon 2009
-RTL Racing Team Manager
 RTL Ski Alpine 2005
 RTL Ski Alpin 2006
 RTL Ski Jump 2005
@@ -1785,8 +1780,6 @@ RTL Ski Jump Challenge 2001
 RTL Ski Jump Challenge 2002
 RTL Ski Jump Challenge 2003
 RTL Ski Jump Challenge 2004
-RTL Skispringen 2006
-RTL Ski Jumping 2007
 RTL Winter Games 2007
 RTL Winter Sports 2008
 RTS Commander: Smash the Rebels
