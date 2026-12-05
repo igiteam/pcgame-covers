@@ -1989,21 +1989,7 @@ STCC
 STCC 2
 STCC - The Game
 Steampunk Tower 2
-SteamWorld Heist: The Outsider
-SteamWorld Quest: Hand of Gilgamech
-Steal Beasts
-Steamland
-Steel Arena: Robot War
-Steel Armor: Blaze of War
-Steel Assault
-Steel Division: Normandy 44
 Steel Division 2
-Steel Fury: Kharkov 1942
-Steel Panthers
-Steel Rain
-Steel Rain: Dawn of the Machines
-Steel Rats
-Steel Saviour
 Steel Seed
 Steel Storm: Burning Retribution
 Steel Tide
