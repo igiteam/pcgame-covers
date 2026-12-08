@@ -1,0 +1,306 @@
+name: Audit & Quarantine Cover Mismatches
+
+on:
+  workflow_dispatch:
+    inputs:
+      quarantine:
+        description: 'Reset flagged cover mismatches to default cover & remove from checked.txt (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audit-cover-mismatches-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mismatch-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Audit cover_url against title and optionally quarantine mismatches
+        env:
+          QUARANTINE: ${{ github.event.inputs.quarantine || 'false' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          python3 -u - <<'EOF'
+          from collections import defaultdict
+          import json
+          import os
+          import re
+          import subprocess
+          import unicodedata
+          from urllib.parse import urlparse
+
+          quarantine = (os.environ.get("QUARANTINE") or "false").strip().lower() == "true"
+          placeholder_url = "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pcgame-cover-default.png"
+          legacy_placeholders = {
+              placeholder_url,
+              "https://raw.githubusercontent.com/igiteam/pcgame-covers/refs/heads/main/pc-no-cover.png",
+          }
+
+          STOPWORDS = {
+              "the", "a", "an", "and", "or", "of", "to", "in", "on", "for",
+              "with", "from", "at", "by", "vs", "edition", "remastered",
+              "remake", "definitive", "complete", "collection", "goty",
+              "game", "year", "deluxe", "gold", "standard", "special",
+              "enhanced", "directors", "cut", "hd"
+          }
+          ROMAN_NUMERALS = {
+              "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6",
+              "vii": "7", "viii": "8", "ix": "9", "x": "10"
+          }
+
+          def strip_accents(s: str) -> str:
+              normalized = unicodedata.normalize("NFKD", s or "")
+              return "".join(ch for ch in normalized if not unicodedata.combining(ch))
+
+          def strip_leading_junk(s: str) -> str:
+              cleaned = re.sub(r"^['’]?n\s+(?=[a-zA-Z])", "", (s or "").strip(), flags=re.IGNORECASE)
+              return re.sub(r"^[^a-zA-Z0-9]+", "", cleaned).strip()
+
+          def normalize_token(tok: str) -> str:
+              if tok in ROMAN_NUMERALS:
+                  return ROMAN_NUMERALS[tok]
+              for suffix in ("ene", "ing", "ed", "er", "es", "e", "s"):
+                  if len(tok) - len(suffix) >= 5 and tok.endswith(suffix):
+                      return tok[: -len(suffix)]
+              if len(tok) >= 5 and tok.endswith("s") and not tok.endswith(("ss", "us", "is")):
+                  return tok[:-1]
+              return tok
+
+          def extract_match_features(s: str) -> tuple[set[str], str]:
+              raw_words = re.findall(r"[a-z0-9]+", strip_accents(s or "").lower())
+              tokens = set()
+              collapsed_parts = []
+              for w in raw_words:
+                  if w not in STOPWORDS:
+                      collapsed_parts.append(w)
+                  nt = normalize_token(w)
+                  if nt not in STOPWORDS and (len(nt) >= 2 or nt.isdigit()):
+                      tokens.add(nt)
+              return tokens, "".join(collapsed_parts)
+
+          def extract_subtitle_tokens(s: str) -> set[str]:
+              parts = re.split(r"[:\-–—]", s or "", maxsplit=1)
+              if len(parts) < 2:
+                  return set()
+              sub_tokens, _ = extract_match_features(parts[1])
+              return sub_tokens
+
+          def build_clean_title(raw_title: str) -> str:
+              q = re.split(r"\b(?:a\.?k\.?a\.?|aka)\b[:\s-]*|\s+/\s+", raw_title, maxsplit=1, flags=re.IGNORECASE)[0]
+              q = re.sub(r"^\s*\[[^\]]+\]\s*", "", q)
+              q = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", q)
+              q = strip_leading_junk(q)
+              return re.sub(r"\s+", " ", q).strip() or raw_title.strip()
+
+          def has_real_cover(item: dict) -> bool:
+              url = str(item.get("cover_url") or "").strip()
+              return bool(url) and url not in legacy_placeholders and url.startswith(("http://", "https://"))
+
+          def shared_stem_count(t_set: set[str], c_set: set[str]) -> int:
+              if not t_set or not c_set:
+                  return 0
+              matched = set(t_set & c_set)
+              for tt in t_set:
+                  if tt in matched or len(tt) < 5:
+                      continue
+                  for ct in c_set:
+                      if len(ct) >= 5 and (tt.startswith(ct[:5]) or ct.startswith(tt[:5])):
+                          matched.add(tt)
+                          break
+              return len(matched)
+
+          def extract_cover_slug_tokens(cover_url: str) -> tuple[str, set[str]]:
+              if not cover_url or not cover_url.startswith(("http://", "https://")):
+                  return "", set()
+              path = urlparse(cover_url).path.lower()
+              filename = path.rsplit("/", 1)[-1]
+              slug = re.sub(r"^\d+[-_]", "", filename)
+              slug = re.sub(
+                  r"[-_](?:windows|dos|linux|mac|macos|amiga|atari|c64|snes|nes|ps1|ps2|ps3|ps4|ps5|xbox|wii|switch|front|back|inside|media|cover|box|art|thumb|\d+x\d+)+(?:[-_a-z0-9]*)?\.[a-z0-9]+$",
+                  "",
+                  slug,
+              )
+              slug = re.sub(r"\.[a-z0-9]+$", "", slug)
+              slug_norm = re.sub(r"[^a-z0-9]+", " ", slug).strip()
+              tokens, _ = extract_match_features(slug_norm)
+              return slug_norm, tokens
+
+          if not os.path.exists("pcgames.json"):
+              raise FileNotFoundError("pcgames.json not found in repository.")
+
+          with open("pcgames.json", "r", encoding="utf-8") as f:
+              full_games = json.load(f)
+
+          if not isinstance(full_games, list):
+              raise ValueError("pcgames.json must contain a JSON array.")
+
+          by_cover = defaultdict(list)
+          for idx, item in enumerate(full_games):
+              if isinstance(item, dict) and has_real_cover(item):
+                  by_cover[str(item.get("cover_url") or "").strip()].append((idx, item))
+
+          mismatches = []
+          flagged_titles_lower = set()
+
+          for idx, item in enumerate(full_games):
+              if not isinstance(item, dict) or not has_real_cover(item):
+                  continue
+
+              title = str(item.get("title") or "").strip()
+              cover_url = str(item.get("cover_url") or "").strip()
+              reasons = []
+
+              q_title = build_clean_title(title)
+              title_tokens, title_collapsed = extract_match_features(q_title)
+              sub_tokens = extract_subtitle_tokens(q_title)
+              slug_norm, slug_tokens = extract_cover_slug_tokens(cover_url)
+              _, slug_collapsed = extract_match_features(slug_norm)
+
+              if slug_tokens and title_tokens:
+                  shared = shared_stem_count(title_tokens, slug_tokens)
+                  missing_from_slug = {
+                      t for t in (sub_tokens or title_tokens)
+                      if shared_stem_count({t}, slug_tokens) == 0 and not t.isdigit()
+                  }
+                  if shared >= 1 and len(missing_from_slug) >= 2:
+                      reasons.append(
+                          f"cover_slug_missing_subtitle_words (slug='{slug_norm}', missing={sorted(missing_from_slug)})"
+                      )
+
+                  title_nums = {t for t in title_tokens if t.isdigit()}
+                  slug_nums = {t for t in slug_tokens if t.isdigit()}
+                  if title_nums and slug_nums and title_nums != slug_nums:
+                      reasons.append(
+                          f"number_mismatch (title_nums={sorted(title_nums)}, slug_nums={sorted(slug_nums)})"
+                      )
+                  elif title_nums and not slug_nums and shared >= 1 and len(slug_tokens) <= 3:
+                      reasons.append(
+                          f"sequel_number_missing_in_slug (title_nums={sorted(title_nums)}, slug='{slug_norm}')"
+                      )
+
+                  if shared == 0 and title_collapsed and slug_collapsed:
+                      if title_collapsed not in slug_collapsed and slug_collapsed not in title_collapsed:
+                          reasons.append(
+                              f"zero_token_overlap (title='{q_title}', slug='{slug_norm}')"
+                          )
+
+              peers = by_cover.get(cover_url, [])
+              if len(peers) > 1:
+                  peer_titles = [
+                      str(p_item.get("title") or "").strip()
+                      for p_idx, p_item in peers
+                      if p_idx != idx
+                  ]
+                  distinct_from_peers = True
+                  for pt in peer_titles:
+                      p_tokens, _ = extract_match_features(build_clean_title(pt))
+                      if title_tokens and p_tokens:
+                          overlap = shared_stem_count(title_tokens, p_tokens) / max(1, len(title_tokens | p_tokens))
+                          if overlap >= 0.75:
+                              distinct_from_peers = False
+                              break
+                  if distinct_from_peers:
+                      reasons.append(
+                          f"shared_cover_url_with_different_title (peers={peer_titles[:3]})"
+                      )
+
+              if reasons:
+                  mismatches.append({
+                      "index": idx,
+                      "title": title,
+                      "cover_url": cover_url,
+                      "reasons": reasons,
+                  })
+                  flagged_titles_lower.add(title.lower())
+
+          with open("mismatches.json", "w", encoding="utf-8") as f:
+              json.dump(mismatches, f, indent=2, ensure_ascii=False)
+
+          with open("mismatches.txt", "w", encoding="utf-8") as f:
+              for m in mismatches:
+                  f.write(f"{m['title']} | {m['cover_url']} | {'; '.join(m['reasons'])}\n")
+
+          print(f"Found {len(mismatches)} potential cover mismatches.", flush=True)
+
+          if quarantine and flagged_titles_lower:
+              for item in full_games:
+                  if isinstance(item, dict):
+                      t_key = str(item.get("title") or "").strip().lower()
+                      if t_key in flagged_titles_lower:
+                          item["cover_url"] = placeholder_url
+
+              checked_set = set()
+              if os.path.exists("checked.txt"):
+                  with open("checked.txt", "r", encoding="utf-8", errors="replace") as f:
+                      for line in f:
+                          val = line.strip().lower()
+                          if val and val not in flagged_titles_lower:
+                              checked_set.add(val)
+
+              matched_titles = []
+              missing_titles = []
+              seen_m = set()
+              seen_u = set()
+              for it in full_games:
+                  if not isinstance(it, dict):
+                      continue
+                  t = str(it.get("title") or "").strip()
+                  if not t:
+                      continue
+                  k = t.lower()
+                  if has_real_cover(it):
+                      if k not in seen_m:
+                          seen_m.add(k)
+                          matched_titles.append(t)
+                  else:
+                      if k not in seen_u:
+                          seen_u.add(k)
+                          missing_titles.append(t)
+
+              with open("pcgames.json", "w", encoding="utf-8") as f:
+                  json.dump(full_games, f, indent=2, ensure_ascii=False)
+              with open("matched.txt", "w", encoding="utf-8") as f:
+                  if matched_titles:
+                      f.write("\n".join(matched_titles) + "\n")
+              with open("missing.txt", "w", encoding="utf-8") as f:
+                  if missing_titles:
+                      f.write("\n".join(missing_titles) + "\n")
+              with open("checked.txt", "w", encoding="utf-8") as f:
+                  if checked_set:
+                      f.write("\n".join(sorted(checked_set)) + "\n")
+
+              print(
+                  f"Quarantined {len(flagged_titles_lower)} entries -> matched: {len(matched_titles)}, missing: {len(missing_titles)}",
+                  flush=True,
+              )
+
+          subprocess.run(
+              ["git", "add", "mismatches.json", "mismatches.txt", "pcgames.json", "matched.txt", "missing.txt", "checked.txt"],
+              check=False,
+          )
+          diff_check = subprocess.run(["git", "diff", "--staged", "--quiet"])
+          if diff_check.returncode != 0:
+              action_word = "Quarantine" if quarantine else "Audit"
+              subprocess.run(["git", "commit", "-m", f"{action_word}: {len(mismatches)} cover mismatches"], check=True)
+              subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=True)
+              subprocess.run(["git", "push", "origin", "main"], check=True)
+              print("Committed and pushed mismatch report.", flush=True)
+          else:
+              print("No changes to commit.", flush=True)
+          EOF
