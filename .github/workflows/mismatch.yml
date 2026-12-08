@@ -71,7 +71,7 @@ jobs:
               "playstation", "xbox", "wii", "switch", "nintendo", "ds", "3ds",
               "gba", "gb", "gameboy", "advance", "front", "back", "inside",
               "media", "cover", "cove", "cov", "box", "art", "thumb", "jpg",
-              "jpeg", "png", "webp"
+              "jpeg", "png", "webp", "apps"
           }
           ROMAN_NUMERALS = {
               "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6",
@@ -97,11 +97,8 @@ jobs:
               return tok
 
           def extract_numbers(s: str) -> set[str]:
-              # Join slash-separated year/season pairs like 03/04 -> 0304 so both match
               cleaned = re.sub(r"\b(\d{2})/(\d{2})\b", r"\1\2", strip_accents(s or "").lower())
-              nums = set(re.findall(r"\b\d+\b", cleaned))
-              # Remove obvious console model numbers like 360 or 64 if not in raw title
-              return nums
+              return set(re.findall(r"\b\d+\b", cleaned))
 
           def extract_match_features(s: str, extra_noise: set[str] | None = None) -> tuple[set[str], str]:
               noise = STOPWORDS | (extra_noise or set())
@@ -148,7 +145,6 @@ jobs:
               return len(matched)
 
           def extract_cover_slug_tokens(cover_url: str) -> tuple[str, set[str], set[str]]:
-              """Returns (clean_slug, content_tokens, numbers) with platform/cover noise stripped."""
               if not cover_url or not cover_url.startswith(("http://", "https://")):
                   return "", set(), set()
               path = urlparse(cover_url).path.lower()
@@ -156,19 +152,18 @@ jobs:
               slug = re.sub(r"^\d+[-_]", "", filename)
               slug = re.sub(r"\.[a-z0-9]+$", "", slug)
 
-              # Trim trailing platform/cover segments iteratively (handles truncated filenames)
               trailing_words = PLATFORM_NOISE | {"360", "64", "1", "2", "3", "4", "5", "one"}
               parts = re.split(r"[-_]+", slug)
               while parts and parts[-1] in trailing_words:
                   parts.pop()
-              # Also drop standalone "playstation 2" / "xbox 360" / "game boy" / "front cove" tail pairs
               for tail_len in (3, 2):
                   if len(parts) > tail_len:
                       tail = " ".join(parts[-tail_len:])
                       if tail in {
                           "playstation 2", "playstation 3", "playstation 4", "playstation 5",
                           "xbox 360", "xbox one", "game boy", "game boy advance",
-                          "nintendo 3ds", "nintendo ds", "front cove", "front cov", "back cove"
+                          "nintendo 3ds", "nintendo ds", "windows apps",
+                          "front cove", "front cov", "back cove"
                       }:
                           parts = parts[:-tail_len]
 
@@ -176,6 +171,24 @@ jobs:
               slug_nums = extract_numbers(slug_clean)
               tokens, _ = extract_match_features(slug_clean, extra_noise=PLATFORM_NOISE)
               return slug_clean, tokens, slug_nums
+
+          def cover_fit_score(title_tokens: set[str], title_collapsed: str, title_nums: set[str],
+                              slug_tokens: set[str], slug_collapsed: str, slug_nums: set[str]) -> float:
+              if not title_tokens or not slug_tokens:
+                  return 0.0
+              if title_collapsed and slug_collapsed and title_collapsed == slug_collapsed:
+                  return 1.0
+              shared = shared_stem_count(title_tokens, slug_tokens)
+              if shared == 0:
+                  return 0.0
+              recall = shared / len(title_tokens)
+              precision = shared / len(slug_tokens)
+              score = (recall * 0.6) + (precision * 0.4)
+              non_year_t = {n for n in title_nums if len(n) < 4}
+              non_year_s = {n for n in slug_nums if len(n) < 4}
+              if non_year_t and non_year_s and non_year_t != non_year_s:
+                  score *= 0.25
+              return score
 
           if not os.path.exists("pcgames.json"):
               raise FileNotFoundError("pcgames.json not found in repository.")
@@ -186,64 +199,79 @@ jobs:
           if not isinstance(full_games, list):
               raise ValueError("pcgames.json must contain a JSON array.")
 
+          # Precompute metadata & cover-fit scores for all matched items
+          entry_meta = {}
           by_cover = defaultdict(list)
-          for idx, item in enumerate(full_games):
-              if isinstance(item, dict) and has_real_cover(item):
-                  by_cover[str(item.get("cover_url") or "").strip()].append((idx, item))
-
-          mismatches = []
-          flagged_titles_lower = set()
 
           for idx, item in enumerate(full_games):
               if not isinstance(item, dict) or not has_real_cover(item):
                   continue
-
               title = str(item.get("title") or "").strip()
               cover_url = str(item.get("cover_url") or "").strip()
+              q_title = build_clean_title(title)
+              t_tokens, t_collapsed = extract_match_features(q_title)
+              sub_tokens = extract_subtitle_tokens(q_title)
+              t_nums = extract_numbers(q_title)
+              slug_norm, s_tokens, s_nums = extract_cover_slug_tokens(cover_url)
+              _, s_collapsed = extract_match_features(slug_norm)
+              fit = cover_fit_score(t_tokens, t_collapsed, t_nums, s_tokens, s_collapsed, s_nums)
+
+              meta = {
+                  "idx": idx,
+                  "title": title,
+                  "q_title": q_title,
+                  "cover_url": cover_url,
+                  "t_tokens": t_tokens,
+                  "t_collapsed": t_collapsed,
+                  "sub_tokens": sub_tokens,
+                  "t_nums": t_nums,
+                  "slug_norm": slug_norm,
+                  "s_tokens": s_tokens,
+                  "s_collapsed": s_collapsed,
+                  "s_nums": s_nums,
+                  "fit": fit,
+              }
+              entry_meta[idx] = meta
+              by_cover[cover_url].append(meta)
+
+          mismatches = []
+          flagged_titles_lower = set()
+
+          for idx, meta in entry_meta.items():
+              title = meta["title"]
+              q_title = meta["q_title"]
+              cover_url = meta["cover_url"]
+              t_tokens = meta["t_tokens"]
+              t_collapsed = meta["t_collapsed"]
+              sub_tokens = meta["sub_tokens"]
+              t_nums = meta["t_nums"]
+              slug_norm = meta["slug_norm"]
+              s_tokens = meta["s_tokens"]
+              s_collapsed = meta["s_collapsed"]
+              s_nums = meta["s_nums"]
+              fit = meta["fit"]
+
               reasons = []
               confidence = "low"
 
-              q_title = build_clean_title(title)
-              title_tokens, title_collapsed = extract_match_features(q_title)
-              sub_tokens = extract_subtitle_tokens(q_title)
-              title_nums = extract_numbers(q_title)
-              slug_norm, slug_tokens, slug_nums = extract_cover_slug_tokens(cover_url)
-              _, slug_collapsed = extract_match_features(slug_norm)
-
-              peers = by_cover.get(cover_url, [])
-              distinct_peer_titles = []
-              if len(peers) > 1:
-                  for p_idx, p_item in peers:
-                      if p_idx == idx:
-                          continue
-                      pt = str(p_item.get("title") or "").strip()
-                      p_tokens, _ = extract_match_features(build_clean_title(pt))
-                      if title_tokens and p_tokens:
-                          overlap = shared_stem_count(title_tokens, p_tokens) / max(1, len(title_tokens | p_tokens))
-                          if overlap < 0.75:
-                              distinct_peer_titles.append(pt)
-                      elif pt:
-                          distinct_peer_titles.append(pt)
-
-              if slug_tokens and title_tokens:
-                  shared = shared_stem_count(title_tokens, slug_tokens)
+              if s_tokens and t_tokens:
+                  shared = shared_stem_count(t_tokens, s_tokens)
                   extra_slug_words = {
-                      s for s in slug_tokens
-                      if shared_stem_count({s}, title_tokens) == 0 and not s.isdigit()
+                      s for s in s_tokens
+                      if shared_stem_count({s}, t_tokens) == 0 and not s.isdigit()
                   }
                   missing_sub_words = {
                       t for t in sub_tokens
-                      if shared_stem_count({t}, slug_tokens) == 0 and not t.isdigit()
+                      if shared_stem_count({t}, s_tokens) == 0 and not t.isdigit()
                   }
 
                   # High confidence: cover slug has completely different game/subtitle words
-                  if shared == 0 and title_collapsed and slug_collapsed:
-                      if title_collapsed not in slug_collapsed and slug_collapsed not in title_collapsed:
+                  if shared == 0 and t_collapsed and s_collapsed:
+                      if t_collapsed not in s_collapsed and s_collapsed not in t_collapsed:
                           reasons.append(f"zero_token_overlap (title='{q_title}', slug='{slug_norm}')")
                           confidence = "high"
 
                   # High confidence: title has explicit subtitle words, and cover slug has extra non-matching words
-                  # (e.g. Call of Duty 6: Modern Warfare 2 -> slug 'call of duty black ops 6')
                   if len(missing_sub_words) >= 1 and len(extra_slug_words) >= 1:
                       reasons.append(
                           f"conflicting_subtitle_slug (slug='{slug_norm}', missing_sub={sorted(missing_sub_words)}, extra_slug={sorted(extra_slug_words)})"
@@ -251,34 +279,47 @@ jobs:
                       confidence = "high"
 
                   # High confidence: explicit numeric mismatch on non-year/non-season numbers
-                  non_year_t_nums = {n for n in title_nums if len(n) < 4}
-                  non_year_s_nums = {n for n in slug_nums if len(n) < 4}
+                  non_year_t_nums = {n for n in t_nums if len(n) < 4}
+                  non_year_s_nums = {n for n in s_nums if len(n) < 4}
                   if non_year_t_nums and non_year_s_nums and non_year_t_nums != non_year_s_nums:
                       reasons.append(
                           f"sequel_number_mismatch (title_nums={sorted(non_year_t_nums)}, slug_nums={sorted(non_year_s_nums)})"
                       )
                       confidence = "high"
 
-                  # Lower confidence: cover slug omits subtitle words or sequel numbers (might just be base cover)
+                  # Lower confidence: cover slug omits subtitle words or sequel numbers
                   if len(missing_sub_words) >= 2 and "conflicting_subtitle_slug" not in " ".join(reasons):
                       reasons.append(
                           f"slug_missing_subtitle_words (slug='{slug_norm}', missing={sorted(missing_sub_words)})"
                       )
-                  if non_year_t_nums and not non_year_s_nums and shared >= 1 and len(slug_tokens) <= 3:
+                  if non_year_t_nums and not non_year_s_nums and shared >= 1 and len(s_tokens) <= 3:
                       reasons.append(
                           f"sequel_number_missing_in_slug (title_nums={sorted(non_year_t_nums)}, slug='{slug_norm}')"
                       )
 
-              if distinct_peer_titles:
-                  reasons.append(
-                      f"shared_cover_url_with_different_title (peers={distinct_peer_titles[:3]})"
-                  )
-                  confidence = "high"
+              # Shared cover_url analysis: only flag entries that fit the cover noticeably worse than peers
+              peers = [p for p in by_cover.get(cover_url, []) if p["idx"] != idx]
+              if peers:
+                  best_peer_fit = max((p["fit"] for p in peers), default=0.0)
+                  peer_titles = [p["title"] for p in peers[:3]]
+                  # If another peer matches the cover slug much better than this entry does, this entry is likely wrong
+                  if fit < 0.65 and best_peer_fit >= fit + 0.25:
+                      reasons.append(
+                          f"weaker_cover_fit_than_peer (fit={fit:.2f}, best_peer_fit={best_peer_fit:.2f}, peers={peer_titles})"
+                      )
+                      confidence = "high"
+                  # If neither this entry nor any peer fits the cover slug well, flag as ambiguous shared cover
+                  elif fit < 0.5 and best_peer_fit < 0.5:
+                      reasons.append(
+                          f"ambiguous_shared_cover (fit={fit:.2f}, peers={peer_titles})"
+                      )
+                      confidence = "high"
 
               if reasons:
                   mismatches.append({
                       "index": idx,
                       "confidence": confidence,
+                      "fit": round(fit, 3),
                       "title": title,
                       "cover_url": cover_url,
                       "reasons": reasons,
